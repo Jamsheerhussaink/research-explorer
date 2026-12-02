@@ -4,7 +4,7 @@ Minimalist pure black-and-white research and learning explorer modeled after `ar
 
 ## Features
 
-- **Pure Black & White Minimal UI**: Switch cleanly between crisp White (`#FFFFFF`) and OLED Black (`#000000`) monochrome themes (`◐`), including monochrome grayscale Chart.js visuals and an interactive `Area × Method` matrix.
+- **Pure Black & White Minimal UI (React + TypeScript + Tailwind + shadcn/ui)**: Built in `web/` with Radix UI + shadcn/ui components, supporting crisp White (`#FFFFFF`) and OLED Black (`#000000`) monochrome themes (`◐`), monochrome Chart.js visuals, and an interactive `Area × Method` matrix.
 - **Automated Multi-Source Sync** (`scripts/sync.py`, zero pip dependencies):
   - **arXiv RSS** (`cs.RO`, `cs.LG`, `cs.CV`, `cs.AI`, `cs.SY`) filtered by configurable research tracks
   - **Hugging Face Daily Papers** (upvotes, project pages, linked GitHub repos)
@@ -21,18 +21,23 @@ Minimalist pure black-and-white research and learning explorer modeled after `ar
 
 ## Local Usage
 
+Requirements: Python 3.12+ and Node.js 20+.
+
 ```bash
-# 1. Fetch fresh papers and repositories, classify, and store JSON
+# 1. Install React/shadcn frontend dependencies (first time only)
+npm --prefix web install
+
+# 2. Fetch fresh papers and repositories, classify, and store JSON
 python3 scripts/sync.py
 
-# 2. Build self-contained static bundle -> dist/index.html
+# 3. Build React + shadcn/ui static bundle -> dist/
 python3 scripts/build.py
 
-# 3. Preview locally
+# 4. Preview locally
 python3 -m http.server -d dist 8080
 ```
 
-Open `http://localhost:8080/` in your browser (or open `dist/index.html` directly).
+For hot-reloading UI development inside `web/`, run `npm --prefix web run dev` after running `python3 scripts/build.py` once (so `web/public/data/` is populated).
 
 ## Adding Manual Items (Blogs, Videos, Papers, Docs)
 

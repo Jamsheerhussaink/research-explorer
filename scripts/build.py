@@ -1,64 +1,55 @@
 #!/usr/bin/env python3
-"""Bundle site templates and synced JSON data into a self-contained static build in dist/."""
+"""Copy synced JSON data into web/public/data and build the React + shadcn/ui static site into dist/."""
 
 from __future__ import annotations
 
-import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE_DIR = ROOT / "site"
 DATA_DIR = ROOT / "data"
+WEB_DIR = ROOT / "web"
+PUBLIC_DATA_DIR = WEB_DIR / "public" / "data"
 DIST_DIR = ROOT / "dist"
 
 
-def safe_json_for_html(obj: object) -> str:
-    """Serialize JSON safely for inline <script type="application/json"> embedding."""
-    raw = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-    return raw.replace("</", "<\\/")
-
-
 def main() -> None:
-    template_path = SITE_DIR / "template.html"
-    styles_path = SITE_DIR / "styles.css"
-    app_js_path = SITE_DIR / "app.js"
-    items_path = DATA_DIR / "items.json"
-    meta_path = DATA_DIR / "meta.json"
+    npm_bin = shutil.which("npm")
+    if not npm_bin:
+        print("Error: 'npm' executable not found in PATH.", file=sys.stderr)
+        sys.exit(1)
 
-    items = json.loads(items_path.read_text(encoding="utf-8")) if items_path.exists() else []
-    meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
+    PUBLIC_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for filename in ("items.json", "meta.json"):
+        src = DATA_DIR / filename
+        if src.exists():
+            shutil.copy2(src, PUBLIC_DATA_DIR / filename)
 
-    template = template_path.read_text(encoding="utf-8")
-    styles = styles_path.read_text(encoding="utf-8")
-    app_js = app_js_path.read_text(encoding="utf-8")
+    if not (WEB_DIR / "node_modules").exists():
+        print("Installing frontend dependencies in web/ ...")
+        subprocess.run([npm_bin, "--prefix", str(WEB_DIR), "ci"], check=True)
 
-    payload = {
-        "meta": meta,
-        "items": items,
-    }
-
-    site_title = meta.get("site", {}).get("title") or "Research Radar"
-    html_out = (
-        template.replace("{{SITE_TITLE}}", site_title)
-        .replace("{{INLINE_CSS}}", styles)
-        .replace("{{INLINE_DATA}}", safe_json_for_html(payload))
-        .replace("{{INLINE_JS}}", app_js)
-    )
+    subprocess.run([npm_bin, "--prefix", str(WEB_DIR), "run", "build"], check=True)
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    (DIST_DIR / "index.html").write_text(html_out, encoding="utf-8")
     (DIST_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
+    # Ensure data files are also present directly in dist/data/
     dist_data = DIST_DIR / "data"
     dist_data.mkdir(parents=True, exist_ok=True)
-    if items_path.exists():
-        shutil.copy2(items_path, dist_data / "items.json")
-    if meta_path.exists():
-        shutil.copy2(meta_path, dist_data / "meta.json")
+    for filename in ("items.json", "meta.json"):
+        src = DATA_DIR / filename
+        if src.exists():
+            shutil.copy2(src, dist_data / filename)
 
-    size_kb = (DIST_DIR / "index.html").stat().st_size / 1024.0
-    print(f"Built {DIST_DIR / 'index.html'} ({size_kb:.1f} KB, {len(items)} items)")
+    index_path = DIST_DIR / "index.html"
+    if index_path.exists():
+        size_kb = index_path.stat().st_size / 1024
+        print(f"Built {index_path} ({size_kb:.1f} KB)")
+    else:
+        print(f"Warning: {index_path} was not created.", file=sys.stderr)
 
 
 if __name__ == "__main__":

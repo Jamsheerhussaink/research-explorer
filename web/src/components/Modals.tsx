@@ -1,0 +1,246 @@
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
+import { Textarea } from "@/components/ui/textarea";
+import { downloadBlob } from "@/lib/research";
+import type { ResearchItem, UserState } from "@/lib/types";
+
+interface AddModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  onSaveItem: (item: ResearchItem) => void;
+}
+
+export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps) {
+  const today = new Date().toISOString().slice(0, 10);
+  const [kind, setKind] = useState("paper");
+  const [date, setDate] = useState(today);
+  const [title, setTitle] = useState("");
+  const [url, setUrl] = useState("");
+  const [authors, setAuthors] = useState("");
+  const [venue, setVenue] = useState("");
+  const [code, setCode] = useState("");
+  const [tags, setTags] = useState("");
+  const [abstract, setAbstract] = useState("");
+  const [jsonSnippet, setJsonSnippet] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!title.trim() || !url.trim()) return;
+    const tagList = tags.split(",").map((s) => s.trim()).filter(Boolean);
+    const entry: ResearchItem = {
+      id: `manual:${Date.now()}`,
+      kind,
+      title: title.trim(),
+      authors: authors.split(",").map((s) => s.trim()).filter(Boolean),
+      abstract: abstract.trim(),
+      published: date || today,
+      updated: date || today,
+      added_at: today,
+      url: url.trim(),
+      code: code.trim(),
+      venue: venue.trim(),
+      manual_tags: tagList,
+      tags: tagList,
+      source: "manual",
+      sources: ["Manual"],
+    };
+    onSaveItem(entry);
+    setJsonSnippet(JSON.stringify(entry, null, 2));
+    setTitle("");
+    setUrl("");
+    setAuthors("");
+    setVenue("");
+    setCode("");
+    setTags("");
+    setAbstract("");
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Add Research Item</DialogTitle>
+          <DialogDescription>
+            Saves immediately in your browser and generates a JSON block you can commit to <code>data/manual_items.json</code>.
+          </DialogDescription>
+        </DialogHeader>
+
+        <form onSubmit={handleSubmit} className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Kind</label>
+              <Select value={kind} onValueChange={setKind}>
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="paper">Paper</SelectItem>
+                  <SelectItem value="blog">Blog / Article</SelectItem>
+                  <SelectItem value="repo">GitHub Repo</SelectItem>
+                  <SelectItem value="video">Talk / Video</SelectItem>
+                  <SelectItem value="resource">Docs / Resource</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Date</label>
+              <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="font-mono text-[11px] text-muted-foreground">Title *</label>
+            <Input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Physical Intelligence π0.5 Blog / Notes" />
+          </div>
+
+          <div className="space-y-1">
+            <label className="font-mono text-[11px] text-muted-foreground">Primary URL *</label>
+            <Input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Authors (comma-separated)</label>
+              <Input value={authors} onChange={(e) => setAuthors(e.target.value)} placeholder="Author A, Author B" />
+            </div>
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Venue / Source</label>
+              <Input value={venue} onChange={(e) => setVenue(e.target.value)} placeholder="CoRL 2026, RSS, Blog…" />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Code URL (optional)</label>
+              <Input type="url" value={code} onChange={(e) => setCode(e.target.value)} placeholder="https://github.com/..." />
+            </div>
+            <div className="space-y-1">
+              <label className="font-mono text-[11px] text-muted-foreground">Tags (comma-separated)</label>
+              <Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="VLA, Flow Matching, Sim2Real" />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <label className="font-mono text-[11px] text-muted-foreground">Summary / Abstract</label>
+            <Textarea value={abstract} onChange={(e) => setAbstract(e.target.value)} placeholder="Key idea, summary, or why you saved this…" />
+          </div>
+
+          <div className="pt-1">
+            <Button type="submit">Save to Explorer</Button>
+          </div>
+        </form>
+
+        {jsonSnippet && (
+          <div className="rounded-xl border border-border bg-muted/50 p-3 space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span>
+                Snippet for <code className="font-mono">data/manual_items.json</code>
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(jsonSnippet);
+                    setCopied(true);
+                    setTimeout(() => setCopied(false), 1500);
+                  } catch {}
+                }}
+              >
+                {copied ? "Copied ✓" : "Copy JSON"}
+              </Button>
+            </div>
+            <pre className="font-mono text-[11px] whitespace-pre-wrap overflow-x-auto">{jsonSnippet}</pre>
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+interface BackupModalProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  userState: UserState;
+  onExportMd: () => void;
+  onImportBackup: (parsed: Partial<UserState>) => void;
+  onResetState: () => void;
+}
+
+export function BackupDialog({
+  open,
+  onOpenChange,
+  userState,
+  onExportMd,
+  onImportBackup,
+  onResetState,
+}: BackupModalProps) {
+  const [feedback, setFeedback] = useState("");
+
+  const handleImport = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const parsed = JSON.parse(await file.text());
+      onImportBackup(parsed);
+      setFeedback("Backup imported and merged successfully.");
+    } catch {
+      setFeedback("Invalid backup JSON file.");
+    }
+    e.target.value = "";
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Study State Backup &amp; Export</DialogTitle>
+          <DialogDescription>
+            Reading statuses, stars, collections, study notes, and browser-added items are saved locally in{" "}
+            <code>localStorage</code>. Export backups anytime to sync across browsers.
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="flex flex-wrap gap-2">
+          <Button
+            onClick={() => {
+              downloadBlob("research_radar_backup.json", JSON.stringify(userState, null, 2), "application/json");
+              setFeedback("Backup JSON downloaded.");
+            }}
+          >
+            Download State Backup (.json)
+          </Button>
+          <Button variant="outline" onClick={onExportMd}>
+            Download Study Digest (.md)
+          </Button>
+          <label className="inline-flex h-9 items-center justify-center rounded-full border border-input bg-background px-4 py-2 text-sm font-medium cursor-pointer hover:bg-accent">
+            Import Backup (.json)
+            <input type="file" accept=".json,application/json" onChange={handleImport} className="hidden" />
+          </label>
+        </div>
+
+        {feedback && <p className="text-xs font-mono text-muted-foreground">{feedback}</p>}
+        <Separator />
+        <div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              if (!window.confirm("Clear all local study notes, stars, statuses, and custom browser items?")) return;
+              onResetState();
+              setFeedback("Local study state cleared.");
+            }}
+          >
+            Clear Local Notes &amp; Statuses
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 dist/
+web/node_modules/
+web/public/data/
