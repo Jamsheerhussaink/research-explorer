@@ -249,47 +249,68 @@ def extract_links(text: str) -> tuple[str, str]:
     return project, code
 
 
+PHYSICAL_AI_PATTERNS: list[str] = [
+    r"\bphysical ai\b", r"\bembodied\b", r"\bvla\b", r"\bvision[- ]language[- ]action\b",
+    r"\bworld model\b", r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bdigital twin\b",
+    r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bphysics[- ]?(?:informed|grounded|based)\b",
+    r"\bvisuomotor\b", r"\baction[- ]conditioned\b", r"\bopenvla\b", r"\brt-2\b",
+    r"\bpi0\b", r"\bπ0\b", r"\bgr00t\b", r"\bwhole[- ]body\b", r"\bteleoperat",
+]
+
+AI_ML_PATTERNS: list[str] = [
+    r"\btransformer\b", r"\battention\b", r"\bllm\b", r"\blarge language model\b",
+    r"\bvlm\b", r"\bvision[- ]language model\b", r"\bdiffusion\b", r"\bflow matching\b",
+    r"\bmultimodal\b", r"\breasoning\b", r"\bagent(?:ic|s)?\b", r"\bneural network\b",
+    r"\bdeep learning\b", r"\bbert\b", r"\bgpt\b", r"\bclip\b", r"\blora\b",
+    r"\bfoundation model\b", r"\bpost[- ]training\b", r"\bgenerative\b",
+    r"\bimage synthesis\b", r"\bvision transformer\b", r"\bcontrastive learning\b",
+]
+
 ROBOTICS_DOMAIN_PATTERNS: list[str] = [
     r"\brobot", r"\bmanipulat", r"\bhumanoid\b", r"\bbimanual\b", r"\bdual[- ]arm\b",
     r"\bdexterous\b", r"\btactile\b", r"\bgrasp", r"\blocomo", r"\bquadruped\b",
-    r"\bteleoperat", r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bisaac\s?(?:sim|lab|gym)\b",
-    r"\bmujoco\b", r"\blerobot\b", r"\bvla\b", r"\bvision[- ]language[- ]action\b",
-    r"\bembodied\b", r"\bmpc\b", r"\bmodel predictive control\b", r"\bgripper\b",
-    r"\bactuator\b", r"\bvisuomotor polic", r"\bimle policy\b", r"\bwhole[- ]body\b",
-    r"\bautonomous driving\b", r"\bnavigation\b",
+    r"\bteleoperat", r"\blerobot\b", r"\bimitation learning\b", r"\bbehavior cloning\b",
+    r"\baction chunk", r"\bimle policy\b", r"\bgripper\b", r"\bactuator\b",
+    r"\bautonomous driving\b", r"\bnavigation\b", r"\bobstacle avoidance\b",
+    r"\bmotion planning\b", r"\boccupancy grid\b",
 ]
 
-AI_DOMAIN_PATTERNS: list[str] = [
-    r"\btransformer\b", r"\battention\b", r"\bllm\b", r"\blarge language model\b",
-    r"\bvlm\b", r"\bvision[- ]language\b", r"\bdiffusion\b", r"\bflow matching\b",
-    r"\breinforcement learning\b", r"\bworld model\b", r"\bmultimodal\b", r"\breasoning\b",
-    r"\bagent(?:ic|s)?\b", r"\bneural network\b", r"\bdeep learning\b", r"\bimitation learning\b",
-    r"\bbehavior cloning\b", r"\bppo\b", r"\bsac\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b",
-    r"\bimle\b", r"\bimplicit maximum likelihood\b", r"\bbert\b", r"\bgpt\b", r"\bclip\b",
-    r"\blora\b", r"\bfoundation model\b", r"\bpost[- ]training\b", r"\bgenerative\b",
+RL_DOMAIN_PATTERNS: list[str] = [
+    r"\breinforcement learning\b", r"\bppo\b", r"\bproximal policy optimization\b",
+    r"\bsac\b", r"\bsoft actor[- ]critic\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b",
+    r"\boffline rl\b", r"\bsafe rl\b", r"\bactor[- ]critic\b", r"\bpolicy gradient\b",
+    r"\bq[- ]learning\b", r"\bdqn\b", r"\bdreamer\b", r"\breward\b", r"\bpolicy optimization\b",
+    r"\bmarl\b", r"\bmulti[- ]agent\b",
 ]
 
 
 def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str]) -> list[str]:
-    """Assign high-level domain labels ('Robotics' and/or 'AI')."""
+    """Assign top-level categories: Physical AI, AI and ML, Robotics, Reinforcement Learning."""
     cats = set(item.get("categories") or [])
+    is_physical_ai = any(re.search(pat, combined, re.I) for pat in PHYSICAL_AI_PATTERNS)
+    is_ai_ml = (
+        bool(cats & {"cs.AI", "cs.LG", "cs.CL", "cs.CV"})
+        or "Foundation Models & VLMs" in matched_tracks
+        or any(re.search(pat, combined, re.I) for pat in AI_ML_PATTERNS)
+    )
     is_robotics = (
         "cs.RO" in cats
         or "Robot Learning & Embodied AI" in matched_tracks
         or any(re.search(pat, combined, re.I) for pat in ROBOTICS_DOMAIN_PATTERNS)
     )
-    is_ai = (
-        bool(cats & {"cs.AI", "cs.LG", "cs.CL", "cs.CV"})
-        or "Foundation Models & VLMs" in matched_tracks
-        or any(re.search(pat, combined, re.I) for pat in AI_DOMAIN_PATTERNS)
-    )
+    is_rl = any(re.search(pat, combined, re.I) for pat in RL_DOMAIN_PATTERNS)
+
     domains: list[str] = []
+    if is_physical_ai:
+        domains.append("Physical AI")
+    if is_ai_ml:
+        domains.append("AI and ML")
     if is_robotics:
         domains.append("Robotics")
-    if is_ai:
-        domains.append("AI")
+    if is_rl:
+        domains.append("Reinforcement Learning")
     if not domains:
-        domains.append("AI")
+        domains.append("AI and ML")
     return domains
 
 

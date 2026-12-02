@@ -52,7 +52,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ],
     "citations": 0,
     "keywords": []
@@ -113,7 +114,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -200,7 +201,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -252,8 +253,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "citations": 0,
     "keywords": []
@@ -314,7 +316,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Reinforcement Learning"
     ],
     "citations": 0,
     "keywords": []
@@ -366,8 +368,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -422,8 +424,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ],
     "citations": 0,
     "keywords": []
@@ -476,7 +478,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -541,8 +543,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -600,7 +603,8 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -663,8 +667,10 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ],
     "citations": 0,
     "keywords": []
@@ -722,8 +728,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -779,7 +786,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "announce_type": "new",
     "citations": 0,
@@ -832,7 +839,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -892,8 +899,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -949,7 +957,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1001,7 +1009,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1048,7 +1056,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1103,7 +1111,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1155,7 +1163,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -1201,7 +1210,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1253,8 +1262,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -1318,7 +1328,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -1364,7 +1375,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1425,7 +1436,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -1478,7 +1490,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1519,7 +1531,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1561,7 +1573,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1618,7 +1630,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1667,7 +1679,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1711,7 +1723,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1767,8 +1779,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -1817,7 +1830,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -1874,8 +1887,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -2039,8 +2053,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -2087,6 +2101,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ],
     "upvotes": 0,
@@ -2142,8 +2157,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -2187,6 +2203,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -2234,8 +2251,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -2291,8 +2309,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -2339,8 +2358,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Robotics"
     ]
   },
   {
@@ -2392,8 +2411,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -2445,8 +2465,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -2643,8 +2664,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -2703,6 +2725,7 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -2753,7 +2776,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -2794,8 +2817,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -2836,7 +2859,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -2876,7 +2899,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -2913,8 +2936,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -2961,7 +2985,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3000,7 +3024,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3037,7 +3061,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3081,7 +3105,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3120,8 +3144,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -3163,7 +3188,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3217,8 +3242,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -3259,7 +3286,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3312,8 +3339,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -3369,8 +3397,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -3412,7 +3440,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3464,7 +3492,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -3502,7 +3531,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3546,7 +3575,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3596,7 +3625,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3637,7 +3666,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3679,7 +3708,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3726,7 +3755,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -3770,7 +3800,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3829,7 +3859,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3880,7 +3910,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3922,7 +3952,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -3970,7 +4000,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4025,8 +4055,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -4071,7 +4102,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4116,7 +4147,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4162,7 +4193,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4210,7 +4241,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -4251,7 +4283,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4305,8 +4337,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -4349,7 +4382,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4391,7 +4424,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4431,7 +4464,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4470,7 +4503,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4520,8 +4553,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -4563,7 +4596,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -4617,8 +4651,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -4669,7 +4704,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4715,7 +4750,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -4756,7 +4792,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4811,8 +4847,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -4864,8 +4900,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -4906,7 +4942,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4947,7 +4983,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -4997,8 +5033,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -5043,8 +5079,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -5088,7 +5124,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5144,8 +5180,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -5192,7 +5229,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5237,7 +5274,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5294,8 +5331,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -5337,7 +5375,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5384,7 +5422,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -5424,7 +5463,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5470,7 +5509,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5508,7 +5547,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5553,7 +5592,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -5613,8 +5653,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -5663,8 +5704,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -5704,7 +5745,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5744,7 +5785,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5791,7 +5832,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5832,7 +5873,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -5882,7 +5923,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -5930,7 +5972,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -5975,7 +6018,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6029,7 +6072,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6072,7 +6115,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6117,7 +6160,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6168,8 +6211,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -6228,7 +6273,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6274,7 +6319,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6316,7 +6361,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6355,7 +6400,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6397,7 +6442,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6450,8 +6495,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -6494,7 +6539,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6544,7 +6589,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6593,7 +6638,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6631,7 +6676,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6674,7 +6719,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6723,7 +6768,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6776,7 +6821,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -6819,7 +6865,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6857,7 +6903,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6910,7 +6956,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -6954,8 +7000,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -6995,7 +7041,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7054,7 +7100,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7101,7 +7147,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7147,7 +7193,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7194,7 +7240,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7238,7 +7284,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -7279,8 +7326,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -7324,7 +7371,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7372,7 +7419,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7413,7 +7460,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7464,7 +7511,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7512,8 +7559,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -7556,7 +7604,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7602,8 +7650,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -7644,7 +7692,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7700,7 +7748,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -7746,7 +7795,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7788,7 +7837,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -7839,8 +7889,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -7885,7 +7936,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7939,7 +7990,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -7990,8 +8041,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -8033,7 +8086,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8080,7 +8133,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8128,7 +8181,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8170,7 +8223,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -8209,7 +8263,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8246,7 +8300,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8297,8 +8351,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -8348,8 +8403,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -8386,7 +8442,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8430,7 +8486,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8477,7 +8533,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -8517,7 +8574,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8555,7 +8612,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -8599,8 +8657,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -8642,7 +8700,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8682,7 +8740,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8723,8 +8781,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -8773,7 +8831,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8821,7 +8879,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8865,7 +8923,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8910,7 +8968,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -8955,8 +9013,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -9008,8 +9067,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -9056,8 +9116,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -9099,8 +9160,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -9157,8 +9218,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -9198,7 +9259,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -9238,7 +9299,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -9280,7 +9341,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -9333,8 +9395,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -9382,7 +9445,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -9486,7 +9549,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ],
     "announce_type": "new",
     "citations": 0,
@@ -9535,7 +9599,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -9591,7 +9655,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "announce_type": "cross",
     "citations": 0,
@@ -9658,8 +9722,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -9711,7 +9776,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -9801,8 +9867,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ],
     "citations": 0,
     "keywords": [],
@@ -9863,7 +9929,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "announce_type": "cross",
     "citations": 0,
@@ -9918,7 +9984,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -9975,7 +10042,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10040,7 +10107,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10101,7 +10168,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -10151,7 +10219,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10203,7 +10271,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10280,7 +10348,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML"
     ]
   },
   {
@@ -10333,7 +10402,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "announce_type": "new",
     "citations": 0,
@@ -10382,7 +10451,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -10436,8 +10505,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -10496,8 +10566,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -10577,7 +10648,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10626,7 +10697,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -10679,8 +10751,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -10746,8 +10818,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -10799,8 +10872,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -10852,7 +10926,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -10906,8 +10980,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -10968,8 +11042,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -11017,7 +11092,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11073,7 +11148,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -11130,8 +11205,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -11178,7 +11253,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "citations": 0,
     "keywords": []
@@ -11228,7 +11303,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11280,7 +11355,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -11336,7 +11411,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11420,7 +11495,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "announce_type": "new",
     "citations": 0,
@@ -11496,8 +11571,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ],
     "citations": 0,
     "keywords": []
@@ -11550,7 +11627,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11598,7 +11675,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11652,7 +11729,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -11700,7 +11778,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -11749,7 +11828,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11809,7 +11888,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11858,8 +11937,8 @@
       "General AI & ML"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -11901,7 +11980,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -11948,8 +12027,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -12004,7 +12083,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -12047,7 +12127,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12092,7 +12172,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12142,7 +12222,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12188,7 +12268,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12234,7 +12314,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12345,6 +12425,7 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ],
     "upvotes": 0,
@@ -12402,6 +12483,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -12456,8 +12538,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -12603,8 +12687,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -12659,8 +12744,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -12712,8 +12798,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -12762,8 +12849,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "citations": 0
@@ -12823,8 +12910,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -12874,8 +12962,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -12934,7 +13024,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -12999,8 +13089,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -13056,7 +13147,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -13121,8 +13212,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Robotics"
     ]
   },
   {
@@ -13187,6 +13278,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -13238,6 +13330,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -13281,8 +13374,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13327,8 +13421,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13394,6 +13489,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -13455,8 +13551,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -13519,8 +13616,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13572,8 +13670,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13624,8 +13723,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13678,8 +13778,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13734,7 +13835,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -13856,8 +13957,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13913,8 +14014,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -13969,8 +14071,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14028,8 +14131,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14088,8 +14192,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14149,8 +14254,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14211,8 +14317,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14261,8 +14368,10 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -14317,8 +14426,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14365,8 +14475,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14432,8 +14543,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ],
     "upvotes": 0,
     "stars": 0
@@ -14484,8 +14597,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14551,8 +14664,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -14630,8 +14744,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14689,8 +14804,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14748,8 +14864,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -14905,7 +15022,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -14954,7 +15072,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -15001,7 +15119,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -15049,6 +15167,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -15107,8 +15226,10 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -15166,8 +15287,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -15227,8 +15349,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15290,8 +15413,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15346,8 +15470,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15403,8 +15528,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15456,8 +15582,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15513,8 +15640,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15565,8 +15693,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15615,8 +15743,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15667,8 +15796,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15731,8 +15861,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -15779,8 +15910,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15835,8 +15966,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15899,8 +16031,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -15947,7 +16080,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -16000,8 +16133,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16066,7 +16199,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -16119,7 +16252,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -16179,8 +16312,10 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -16233,8 +16368,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16302,8 +16438,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -16365,8 +16502,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ],
     "upvotes": 0,
     "stars": 0
@@ -16437,6 +16576,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -16499,8 +16639,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16555,8 +16696,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16609,8 +16751,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16666,8 +16809,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16727,8 +16870,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16782,8 +16926,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16843,8 +16988,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16904,8 +17049,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -16957,8 +17102,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -17016,8 +17162,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -17069,7 +17216,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -17128,8 +17275,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -17176,7 +17323,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -17246,8 +17393,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -17432,8 +17580,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -17501,7 +17650,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -17572,8 +17721,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -17630,8 +17781,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -17699,8 +17850,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -17743,7 +17896,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -17988,7 +18141,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -18128,7 +18281,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -18181,7 +18334,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -18239,8 +18393,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18297,8 +18451,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18362,8 +18517,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18445,8 +18601,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -18501,8 +18659,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18571,7 +18730,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -18627,8 +18786,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -18695,8 +18855,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -18752,8 +18914,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18815,8 +18977,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -18875,6 +19038,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -18938,8 +19102,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -18986,7 +19151,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -19054,6 +19219,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -19113,8 +19279,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19160,8 +19326,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19220,8 +19386,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19279,8 +19446,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19344,8 +19511,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19404,8 +19572,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19477,8 +19646,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19532,8 +19702,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19591,8 +19762,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19654,8 +19825,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19710,8 +19882,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19766,6 +19939,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -19816,7 +19990,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -19873,7 +20047,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -19932,8 +20106,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -19999,8 +20174,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -20066,8 +20242,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -20129,8 +20306,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -20184,7 +20362,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -20251,8 +20430,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -20310,8 +20490,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -20375,8 +20556,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -20490,7 +20672,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20589,7 +20771,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -20643,7 +20826,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20695,7 +20878,7 @@
       "General AI & ML"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20750,7 +20933,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20804,7 +20987,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20888,7 +21071,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -20954,7 +21137,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -21021,6 +21206,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -21087,8 +21273,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Robotics"
     ]
   },
   {
@@ -21142,8 +21328,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -21206,7 +21393,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics"
+      "Physical AI",
+      "Robotics",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -21276,8 +21465,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -21341,8 +21531,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -21401,6 +21592,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -21466,6 +21658,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -21531,8 +21724,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -21609,8 +21803,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -21662,7 +21857,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -21732,8 +21927,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -21804,8 +22000,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -21880,8 +22077,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -21976,8 +22174,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22043,8 +22242,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22087,8 +22286,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Robotics"
     ]
   },
   {
@@ -22143,7 +22342,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -22236,8 +22435,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22305,8 +22505,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22387,8 +22588,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22448,8 +22650,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "project": "https://imle-policy.github.io/",
     "code": "https://github.com/krishanrana/imle_policy",
@@ -22519,8 +22722,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22562,8 +22766,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Robotics"
     ]
   },
   {
@@ -22640,8 +22843,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -22706,8 +22910,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -22773,8 +22978,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -22842,8 +23048,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -22892,7 +23099,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -23052,8 +23259,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23156,8 +23364,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23227,8 +23436,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23305,8 +23515,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -23369,8 +23580,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "Robotics"
     ]
   },
   {
@@ -23434,8 +23645,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23494,8 +23705,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23559,8 +23770,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -23624,8 +23836,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23667,8 +23880,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Robotics"
     ]
   },
   {
@@ -23724,7 +23936,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -23790,8 +24002,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -23858,8 +24071,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -23922,8 +24136,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -23982,7 +24197,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24051,8 +24266,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "AI and ML",
+      "Robotics"
     ],
     "upvotes": 0,
     "stars": 0
@@ -24135,6 +24350,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics"
     ]
   },
@@ -24204,7 +24420,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -24252,7 +24469,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24315,7 +24532,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -24365,7 +24583,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24417,7 +24635,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24523,8 +24741,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -24585,8 +24804,9 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {
@@ -24657,8 +24877,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -24712,7 +24933,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24779,7 +25000,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "upvotes": 0,
     "stars": 0
@@ -24849,7 +25070,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24908,7 +25129,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -24960,7 +25181,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25015,7 +25236,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -25071,7 +25293,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25120,7 +25342,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25175,7 +25397,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25236,8 +25458,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -25288,7 +25511,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25352,8 +25575,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -25407,7 +25631,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25459,7 +25683,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25514,7 +25738,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25563,7 +25787,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25620,8 +25844,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -25671,7 +25896,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25753,7 +25978,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -25815,8 +26040,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -25876,7 +26103,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "upvotes": 0,
     "stars": 0
@@ -25942,7 +26169,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "upvotes": 0,
     "stars": 0
@@ -26005,7 +26232,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26065,8 +26294,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26127,7 +26358,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "upvotes": 0,
     "stars": 0
@@ -26195,8 +26426,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26250,7 +26483,7 @@
     ],
     "domains": [
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26308,8 +26541,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26363,7 +26597,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ],
     "upvotes": 0,
     "stars": 0
@@ -26435,7 +26669,7 @@
     ],
     "domains": [
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26492,7 +26726,7 @@
     ],
     "domains": [
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26549,7 +26783,7 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26614,8 +26848,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26675,8 +26910,10 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
+      "AI and ML",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26732,7 +26969,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26792,7 +27031,7 @@
     ],
     "domains": [
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26847,7 +27086,7 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI"
+      "AI and ML"
     ]
   },
   {
@@ -26912,8 +27151,9 @@
       "RL, Control & Simulation"
     ],
     "domains": [
+      "Physical AI",
       "Robotics",
-      "AI"
+      "Reinforcement Learning"
     ]
   },
   {
@@ -26967,8 +27207,9 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "Robotics",
-      "AI"
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
     ]
   },
   {

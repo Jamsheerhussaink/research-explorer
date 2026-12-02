@@ -23,7 +23,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="topbar-left">
-        <a href="#overview" class="brand" id="brandTitle">{{SITE_TITLE}}</a>
+        <button class="btn btn-icon" id="menuToggle" type="button" title="Open navigation menu" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+        <a href="#dashboard" class="brand" id="brandTitle">{{SITE_TITLE}}</a>
         <span class="topbar-meta" id="topbarMeta">Syncing…</span>
       </div>
       <div class="topbar-right">
@@ -37,308 +38,335 @@
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar" aria-label="Section navigation">
-      <nav class="side-nav" id="sideNav">
-        <div class="nav-label">INDEX</div>
-        <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
-        <a href="#search" class="nav-link" data-section="search">Explore &amp; Feed</a>
-        <a href="#learning" class="nav-link" data-section="learning">Learning Queue</a>
-        <a href="#taxonomy" class="nav-link" data-section="taxonomy">Taxonomy</a>
-        <div class="nav-label nav-label-gap">ANALYTICS</div>
-        <a href="#topics" class="nav-link" data-section="topics">Areas &amp; Methods</a>
-        <a href="#timeline" class="nav-link" data-section="timeline">Timeline</a>
-        <a href="#authors" class="nav-link" data-section="authors">Authors &amp; Code</a>
-      </nav>
-    </aside>
+  <!-- SLIDE-OVER NAVIGATION DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="nav-drawer" id="navDrawer" aria-label="Section navigation" hidden>
+    <div class="drawer-head">
+      <span class="brand">Menu</span>
+      <button class="btn btn-sm" id="closeDrawer" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <nav class="side-nav" id="sideNav">
+      <div class="nav-label">WORKSPACE</div>
+      <a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a>
+      <a href="#search" class="nav-link" data-section="search">Explore &amp; Feed</a>
+      <a href="#learning" class="nav-link" data-section="learning">Learning Queue</a>
+      <a href="#taxonomy" class="nav-link" data-section="taxonomy">Taxonomy</a>
+      <div class="nav-label nav-label-gap">ANALYTICS</div>
+      <a href="#topics" class="nav-link" data-section="topics">Areas &amp; Methods</a>
+      <a href="#timeline" class="nav-link" data-section="timeline">Timeline</a>
+      <a href="#authors" class="nav-link" data-section="authors">Authors &amp; Code</a>
+    </nav>
+  </aside>
 
-    <main class="main">
-      <!-- OVERVIEW -->
-      <section id="overview" class="section hero">
-        <div class="eyebrow" id="heroEyebrow">PERSONAL RESEARCH &amp; LEARNING INDEX</div>
-        <h1 id="heroTitle">{{SITE_TITLE}}</h1>
-        <p class="lede" id="heroSubtitle"></p>
+  <main class="page-shell">
+    <!-- TOP CATEGORY BAR & CENTERED DASHBOARD HUB -->
+    <section id="dashboard" class="section dashboard-hub">
+      <div class="domain-bar" id="domainBar" aria-label="Research category selector"></div>
 
-        <div class="kpis" id="heroKpis"></div>
-      </section>
+      <div class="hub-center">
+        <h1 class="hub-title">Dashboard</h1>
+        <p class="hub-sub" id="heroSubtitle"></p>
 
-      <!-- EXPLORE & SEARCH (ONE UNIFIED FRAME) -->
-      <section id="search" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">CHOOSE CATEGORY &amp; VIEW</div>
-            <h2>Explore Feed</h2>
-          </div>
-          <div class="sec-meta" id="resultCount">0 items</div>
-        </div>
-
-        <div class="domain-bar" id="domainBar" aria-label="Category filter"></div>
-        <div class="queue-bar" id="queueBar" aria-label="View and ranking selector"></div>
-
-        <div class="search-panel">
-          <div class="search-row">
-            <input type="search" id="q" class="input search-input" placeholder="Search 1: diffusion policy, VLA, IMLE, humanoid…" autocomplete="off" />
-            <input type="search" id="q2" class="input search-input" placeholder="Search 2 (optional)" autocomplete="off" />
-            <input type="search" id="q3" class="input search-input" placeholder="Search 3 (optional)" autocomplete="off" />
-            <select id="searchMode" class="select select-mode" aria-label="Search combination mode">
-              <option value="and">AND</option>
-              <option value="or">OR</option>
-            </select>
-          </div>
-
-          <div class="filter-grid">
-            <select id="scopeFilter" class="select" aria-label="Track scope"></select>
-            <select id="kindFilter" class="select" aria-label="Content kind">
-              <option value="">All kinds</option>
-              <option value="paper">Papers</option>
-              <option value="repo">GitHub Repos</option>
-              <option value="blog">Blogs &amp; Articles</option>
-              <option value="video">Talks &amp; Videos</option>
-              <option value="resource">Resources &amp; Docs</option>
-            </select>
-            <select id="sourceFilter" class="select" aria-label="Source filter"></select>
-            <select id="yearFilter" class="select" aria-label="Year filter"></select>
-            <select id="monthFilter" class="select" aria-label="Month filter"></select>
-            <select id="areaFilter" class="select" aria-label="Area filter"></select>
-            <select id="topicFilter" class="select" aria-label="Subtopic filter"></select>
-            <select id="methodFilter" class="select" aria-label="Method filter"></select>
-            <select id="statusFilter" class="select" aria-label="Learning status">
-              <option value="">All statuses</option>
-              <option value="new">New (recent)</option>
-              <option value="unreviewed">Unreviewed</option>
-              <option value="to_read">To Read</option>
-              <option value="reading">Reading</option>
-              <option value="read">Read</option>
-              <option value="implemented">Implemented</option>
-            </select>
-            <select id="collectionFilter" class="select" aria-label="Collection filter"></select>
-            <select id="linkFilter" class="select" aria-label="Rankings &amp; filters">
-              <option value="">Any links / ranking</option>
-              <option value="months_top">Month's Top</option>
-              <option value="all_time">All-Time Best</option>
+        <div class="hub-controls">
+          <label class="hub-select-wrap">
+            <span class="hub-select-label">Feed</span>
+            <select id="dashboardViewSelect" class="select hub-view-select" aria-label="Choose ranking view">
+              <option value="">Latest Feed</option>
               <option value="popular">Most Popular</option>
+              <option value="monthly_top">Monthly Top</option>
+              <option value="yearly_top">Yearly Top</option>
               <option value="rated">Most Rated</option>
-              <option value="code">Has code repo</option>
-              <option value="project">Has project page</option>
-              <option value="pdf">Has PDF</option>
-              <option value="notes">Has study notes</option>
-              <option value="starred">Starred ★</option>
+              <option value="all_time">All-Time Best</option>
+              <option value="trending">Monthly Trending</option>
             </select>
-            <select id="sortFilter" class="select" aria-label="Sort order">
-              <option value="newest">Sort: newest first</option>
-              <option value="months_top">Sort: month's top</option>
-              <option value="all_time">Sort: all-time best</option>
-              <option value="popular">Sort: most popular</option>
-              <option value="rated">Sort: most rated</option>
-              <option value="oldest">Sort: oldest first</option>
-              <option value="priority">Sort: starred &amp; status</option>
-              <option value="title_az">Sort: title A–Z</option>
-              <option value="title_za">Sort: title Z–A</option>
-              <option value="authors_desc">Sort: # authors</option>
-            </select>
-            <select id="pageSizeFilter" class="select" aria-label="Items per page">
-              <option value="25">25 / page</option>
-              <option value="50">50 / page</option>
-              <option value="100">100 / page</option>
-              <option value="500">500 / page</option>
-            </select>
-            <button id="clearFilters" class="btn btn-clear" type="button">Clear</button>
-          </div>
-
-          <div class="tag-cloud" id="tagCloud"></div>
-          <div class="active-filters" id="activeFilters"></div>
+          </label>
+          <select id="dashYearSelect" class="select hub-sub-select" aria-label="Choose year"></select>
+          <select id="dashMonthSelect" class="select hub-sub-select" aria-label="Choose month"></select>
         </div>
 
-        <div class="pager-bar">
-          <div class="pager-summary" id="pagerSummary"></div>
-          <div class="pager" id="pagerTop"></div>
-        </div>
+        <div class="top10-grid" id="top10Grid"></div>
+      </div>
+    </section>
 
-        <div class="papers" id="paperList"></div>
-
-        <div class="pager-bar pager-bar-bottom">
-          <div class="pager-summary" id="pagerSummaryBottom"></div>
-          <div class="pager" id="pagerBottom"></div>
-        </div>
-      </section>
-
-      <!-- LEARNING PROGRESS -->
-      <section id="learning" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">STUDY WORKSPACE</div>
-            <h2>Learning Queue &amp; Collections</h2>
-          </div>
-          <span class="badge-outline">LOCAL + EXPORTABLE</span>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Reading Progress</span>
-            <span class="panel-note" id="learningSummaryText"></span>
-          </div>
-          <div class="stacked-bar" id="learningBar"></div>
-          <div class="legend-row" id="learningLegend"></div>
-        </div>
-
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Collections</span>
-            <form class="inline-form" id="newCollectionForm">
-              <input type="text" id="newCollectionInput" class="input input-sm" placeholder="New collection name…" />
-              <button class="btn btn-sm" type="submit">+ Create</button>
-            </form>
-          </div>
-          <div class="collections-grid" id="collectionsGrid"></div>
-        </div>
-      </section>
-
-      <!-- TAXONOMY -->
-      <section id="taxonomy" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">KNOWLEDGE MAP</div>
-            <h2>Topic Taxonomy</h2>
-          </div>
-          <span class="badge-outline">AUTO-TAGGED · <span class="scope-label">All tracks</span></span>
-        </div>
-
-        <div class="tree-panel">
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Area Tree</span>
-              <span class="panel-note">Click area to inspect · click subtopic to filter</span>
-            </div>
-            <div class="tree-list" id="taxonomyTree"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title" id="selectedAreaTitle">Selected Area</span>
-              <button class="btn-link" id="showAllAreaBtn" type="button">Show all →</button>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="areaDetailChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- AREAS & METHODS -->
-      <section id="topics" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">TRENDS &amp; METHODS</div>
-            <h2>Areas &amp; Methods</h2>
-          </div>
-          <span class="badge-outline scope-label">All tracks</span>
-        </div>
-
-        <div class="two-col">
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Top Subtopics</span>
-              <span class="panel-note">Click bar to filter</span>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="subtopicsChart"></canvas>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Methods</span>
-              <span class="panel-note">Click bar to filter</span>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="methodsChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Top Tags</span>
-              <span class="panel-note">Click bar to filter</span>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="tagsChart"></canvas>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Area × Method Matrix</span>
-              <span class="panel-note">Click cell or header to cross-filter</span>
-            </div>
-            <div class="heatmap-wrap" id="heatmapWrap"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TIMELINE -->
-      <section id="timeline" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">CADENCE</div>
-            <h2>Publication Timeline</h2>
-          </div>
-          <span class="badge-outline scope-label">All tracks</span>
-        </div>
-        <div class="panel">
-          <div class="panel-head">
-            <span class="panel-title">Monthly Activity by Source</span>
-            <span class="panel-note">arXiv · HF Daily · Conference · GitHub · Manual</span>
-          </div>
-          <div class="chart-wrap chart-med">
-            <canvas id="timelineChart"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- AUTHORS & CODE -->
-      <section id="authors" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">CONTRIBUTORS &amp; ARTIFACTS</div>
-            <h2>Authors &amp; Code Coverage</h2>
-          </div>
-          <span class="badge-outline scope-label">All tracks</span>
-        </div>
-
-        <div class="kpis kpis-compact" id="authorKpis"></div>
-
-        <div class="two-col">
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Most Frequent Authors</span>
-              <span class="panel-note">Click bar to filter author</span>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="topAuthorsChart"></canvas>
-            </div>
-          </div>
-          <div class="panel">
-            <div class="panel-head">
-              <span class="panel-title">Authors per Item</span>
-              <span class="panel-note">Distribution across tracked papers</span>
-            </div>
-            <div class="chart-wrap chart-tall">
-              <canvas id="authorDistChart"></canvas>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <footer class="footer">
+    <!-- ONE UNIFIED EXPLORE & FEED FRAME -->
+    <section id="search" class="section">
+      <div class="sec-head">
         <div>
-          Sources: arXiv RSS (<code>cs.RO</code>, <code>cs.LG</code>, <code>cs.CV</code>, <code>cs.AI</code>, <code>cs.SY</code>),
-          Hugging Face Daily Papers, OpenAlex, GitHub Search, and manual entries.
-          Auto-tagged via weighted keyword rules in <code>scripts/taxonomy.py</code>.
+          <div class="eyebrow" id="feedEyebrow">UNIFIED FEED</div>
+          <h2 id="feedHeading">All Research</h2>
         </div>
-        <div class="footer-meta" id="footerMeta"></div>
-      </footer>
-    </main>
-  </div>
+        <div class="sec-meta" id="resultCount">0 items</div>
+      </div>
+
+      <div class="queue-bar" id="queueBar" aria-label="Quick views and learning status"></div>
+
+      <div class="search-panel">
+        <div class="search-row">
+          <input type="search" id="q" class="input search-input" placeholder="Search 1: Attention Is All You Need, IMLE Policy, VLA…" autocomplete="off" />
+          <input type="search" id="q2" class="input search-input" placeholder="Search 2 (optional)" autocomplete="off" />
+          <input type="search" id="q3" class="input search-input" placeholder="Search 3 (optional)" autocomplete="off" />
+          <select id="searchMode" class="select select-mode" aria-label="Search combination mode">
+            <option value="and">AND</option>
+            <option value="or">OR</option>
+          </select>
+        </div>
+
+        <div class="filter-grid">
+          <select id="yearFilter" class="select" aria-label="Year filter"></select>
+          <select id="monthFilter" class="select" aria-label="Month filter"></select>
+          <select id="scopeFilter" class="select" aria-label="Track scope"></select>
+          <select id="kindFilter" class="select" aria-label="Content kind">
+            <option value="">All kinds</option>
+            <option value="paper">Papers</option>
+            <option value="repo">GitHub Repos</option>
+            <option value="blog">Blogs &amp; Articles</option>
+            <option value="video">Talks &amp; Videos</option>
+            <option value="resource">Resources &amp; Docs</option>
+          </select>
+          <select id="sourceFilter" class="select" aria-label="Source filter"></select>
+          <select id="areaFilter" class="select" aria-label="Area filter"></select>
+          <select id="topicFilter" class="select" aria-label="Subtopic filter"></select>
+          <select id="methodFilter" class="select" aria-label="Method filter"></select>
+          <select id="statusFilter" class="select" aria-label="Learning status">
+            <option value="">All statuses</option>
+            <option value="new">New (recent)</option>
+            <option value="unreviewed">Unreviewed</option>
+            <option value="to_read">To Read</option>
+            <option value="reading">Reading</option>
+            <option value="read">Read</option>
+            <option value="implemented">Implemented</option>
+          </select>
+          <select id="collectionFilter" class="select" aria-label="Collection filter"></select>
+          <select id="linkFilter" class="select" aria-label="Rankings &amp; filters">
+            <option value="">Any view / link</option>
+            <option value="monthly_top">Monthly Top</option>
+            <option value="yearly_top">Yearly Top</option>
+            <option value="all_time">All Time</option>
+            <option value="trending">Trending</option>
+            <option value="popular">Most Popular</option>
+            <option value="rated">Most Rated</option>
+            <option value="code">Has code repo</option>
+            <option value="project">Has project page</option>
+            <option value="pdf">Has PDF</option>
+            <option value="notes">Has study notes</option>
+            <option value="starred">Starred ★</option>
+          </select>
+          <select id="sortFilter" class="select" aria-label="Sort order">
+            <option value="newest">Sort: newest first</option>
+            <option value="monthly_top">Sort: monthly top</option>
+            <option value="yearly_top">Sort: yearly top</option>
+            <option value="all_time">Sort: all time</option>
+            <option value="trending">Sort: trending</option>
+            <option value="popular">Sort: most popular</option>
+            <option value="rated">Sort: most rated</option>
+            <option value="oldest">Sort: oldest first</option>
+            <option value="priority">Sort: starred &amp; status</option>
+            <option value="title_az">Sort: title A–Z</option>
+            <option value="title_za">Sort: title Z–A</option>
+            <option value="authors_desc">Sort: # authors</option>
+          </select>
+          <select id="pageSizeFilter" class="select" aria-label="Items per page">
+            <option value="25">25 / page</option>
+            <option value="50">50 / page</option>
+            <option value="100">100 / page</option>
+            <option value="500">500 / page</option>
+          </select>
+          <button id="clearFilters" class="btn btn-clear" type="button">Clear</button>
+        </div>
+
+        <div class="tag-cloud" id="tagCloud"></div>
+        <div class="active-filters" id="activeFilters"></div>
+      </div>
+
+      <div class="pager-bar">
+        <div class="pager-summary" id="pagerSummary"></div>
+        <div class="pager" id="pagerTop"></div>
+      </div>
+
+      <div class="papers" id="paperList"></div>
+
+      <div class="pager-bar pager-bar-bottom">
+        <div class="pager-summary" id="pagerSummaryBottom"></div>
+        <div class="pager" id="pagerBottom"></div>
+      </div>
+    </section>
+
+    <!-- LEARNING PROGRESS -->
+    <section id="learning" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">STUDY WORKSPACE</div>
+          <h2>Learning Queue &amp; Collections</h2>
+        </div>
+        <span class="badge-outline">LOCAL + EXPORTABLE</span>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Reading Progress</span>
+          <span class="panel-note" id="learningSummaryText"></span>
+        </div>
+        <div class="stacked-bar" id="learningBar"></div>
+        <div class="legend-row" id="learningLegend"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Collections</span>
+          <form class="inline-form" id="newCollectionForm">
+            <input type="text" id="newCollectionInput" class="input input-sm" placeholder="New collection name…" />
+            <button class="btn btn-sm" type="submit">+ Create</button>
+          </form>
+        </div>
+        <div class="collections-grid" id="collectionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAXONOMY -->
+    <section id="taxonomy" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">KNOWLEDGE MAP</div>
+          <h2>Topic Taxonomy</h2>
+        </div>
+        <span class="badge-outline">AUTO-TAGGED · <span class="scope-label">All</span></span>
+      </div>
+
+      <div class="tree-panel">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Area Tree</span>
+            <span class="panel-note">Click area to inspect · click subtopic to filter</span>
+          </div>
+          <div class="tree-list" id="taxonomyTree"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title" id="selectedAreaTitle">Selected Area</span>
+            <button class="btn-link" id="showAllAreaBtn" type="button">Show all →</button>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="areaDetailChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREAS & METHODS -->
+    <section id="topics" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">TRENDS &amp; METHODS</div>
+          <h2>Areas &amp; Methods</h2>
+        </div>
+        <span class="badge-outline scope-label">All</span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Top Subtopics</span>
+            <span class="panel-note">Click bar to filter</span>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="subtopicsChart"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Methods</span>
+            <span class="panel-note">Click bar to filter</span>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="methodsChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Top Tags</span>
+            <span class="panel-note">Click bar to filter</span>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="tagsChart"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Area × Method Matrix</span>
+            <span class="panel-note">Click cell or header to cross-filter</span>
+          </div>
+          <div class="heatmap-wrap" id="heatmapWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">CADENCE</div>
+          <h2>Publication Timeline</h2>
+        </div>
+        <span class="badge-outline scope-label">All</span>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-title">Monthly Activity by Source</span>
+          <span class="panel-note">Click any month bar to filter feed</span>
+        </div>
+        <div class="chart-wrap chart-med">
+          <canvas id="timelineChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHORS & CODE -->
+    <section id="authors" class="section">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">CONTRIBUTORS &amp; ARTIFACTS</div>
+          <h2>Authors &amp; Code Coverage</h2>
+        </div>
+        <span class="badge-outline scope-label">All</span>
+      </div>
+
+      <div class="kpis kpis-compact" id="authorKpis"></div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Most Frequent Authors</span>
+            <span class="panel-note">Click bar to filter author</span>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="topAuthorsChart"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <span class="panel-title">Authors per Item</span>
+            <span class="panel-note">Distribution across tracked papers</span>
+          </div>
+          <div class="chart-wrap chart-tall">
+            <canvas id="authorDistChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        Sources: arXiv RSS (<code>cs.RO</code>, <code>cs.LG</code>, <code>cs.CV</code>, <code>cs.AI</code>, <code>cs.SY</code>),
+        Hugging Face Daily Papers, OpenAlex, GitHub Search, and manual entries.
+        Auto-tagged via weighted keyword rules in <code>scripts/taxonomy.py</code>.
+      </div>
+      <div class="footer-meta" id="footerMeta"></div>
+    </footer>
+  </main>
 
   <!-- ADD ITEM MODAL -->
   <div class="modal-backdrop" id="addModal" hidden>

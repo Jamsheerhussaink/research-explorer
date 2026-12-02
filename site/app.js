@@ -179,12 +179,19 @@
     if (!tracks.length) tracks.push('Manual & Custom');
 
     const domains = [];
-    if (/robot|manipulat|humanoid|bimanual|dexterous|tactile|grasp|sim2real|sim-to-real|isaac|mujoco|lerobot|vla|imle policy/.test(text)) {
+    if (/physical ai|embodied|vla|vision-language-action|world model|sim2real|sim-to-real|digital twin|isaac|mujoco|visuomotor/.test(text)) {
+      domains.push('Physical AI');
+    }
+    if (/transformer|attention|llm|vlm|vision-language|diffusion|flow|multimodal|reasoning|bert|gpt|clip|lora|foundation model|generative/.test(text)) {
+      domains.push('AI and ML');
+    }
+    if (/robot|manipulat|humanoid|bimanual|dexterous|tactile|grasp|lerobot|imitation|behavior cloning|imle policy/.test(text)) {
       domains.push('Robotics');
     }
-    if (/transformer|attention|llm|vlm|vision-language|diffusion|flow|reinforcement|world model|multimodal|reasoning|imle|bert|gpt|clip/.test(text) || !domains.length) {
-      domains.push('AI');
+    if (/reinforcement|ppo|sac|grpo|rlhf|dpo|offline rl|actor-critic|dreamer|policy gradient|q-learning/.test(text)) {
+      domains.push('Reinforcement Learning');
     }
+    if (!domains.length) domains.push('AI and ML');
 
     return {
       ...raw,
@@ -387,9 +394,16 @@
     const st = Number(item.stars) || 0;
     const ci = Number(item.citations) || 0;
     const starBoost = u && u.starred ? 1 : 0;
+    const recBoost = isRecentDate(item.published || item.added_at, 14)
+      ? 120
+      : isRecentDate(item.published || item.added_at, 45)
+        ? 40
+        : 0;
     return {
-      months_top: up * 12 + ci * 20 + Math.round(Math.sqrt(st) * 4) + starBoost * 50,
+      monthly_top: up * 12 + ci * 20 + Math.round(Math.sqrt(st) * 4) + starBoost * 50,
+      yearly_top: ci * 25 + up * 15 + Math.round(st / 15) + starBoost * 100,
       all_time: ci * 25 + up * 12 + Math.round(st / 25) + starBoost * 100,
+      trending: up * 20 + Math.round(Math.sqrt(st) * 6) + recBoost + starBoost * 50,
       popular: st + ci * 15 + up * 25 + starBoost * 500,
       rated: up * 100 + starBoost * 50000 + Math.round(st / 10),
     };
@@ -402,11 +416,15 @@
     if (mode === 'rated' && up > 0) return `▲ ${up}`;
     if (mode === 'all_time' && ci > 0) return `${ci.toLocaleString()} cites`;
     if (mode === 'popular' && st > 0 && st >= ci * 5) return `★ ${st.toLocaleString()}`;
+    if (mode === 'trending' && up > 0) return `▲ ${up}`;
     if (ci >= 10) return `${ci.toLocaleString()} cites`;
     if (up > 0) return `▲ ${up}`;
     if (st > 0) return `★ ${st.toLocaleString()}`;
     return (item.published || '').slice(0, 7);
   }
+
+  const RANK_VIEW_KEYS = new Set(['monthly_top', 'yearly_top', 'all_time', 'trending', 'popular', 'rated']);
+  const DEFAULT_YEAR = (META.generated_date || '2026').slice(0, 4);
 
   function filterItems(ignoreTagCloud) {
     const queries = [state.q, state.q2, state.q3].map((s) => s.trim()).filter(Boolean);
@@ -432,9 +450,13 @@
       if (state.collection && !(u.collections || []).includes(state.collection)) continue;
 
       const scores = rankingScores(item, u);
-      if (state.link === 'months_top') {
-        if (!state.year && !state.month && !isRecentDate(item.published || item.added_at, 31)) continue;
-        if (!state.year && !state.month && scores.months_top <= 0) continue;
+      if (state.link === 'monthly_top' || state.link === 'trending') {
+        const winDays = state.link === 'trending' ? 45 : 31;
+        if (!state.year && !state.month && !isRecentDate(item.published || item.added_at, winDays)) continue;
+        if (!state.year && !state.month && scores[state.link] <= 0) continue;
+      }
+      if (state.link === 'yearly_top' && !state.year) {
+        if (!(item.published || '').startsWith(DEFAULT_YEAR)) continue;
       }
       if (state.link === 'all_time' && !state.year) {
         if (!((item.citations || 0) > 0 || (item.stars || 0) >= 50 || (item.upvotes || 0) >= 15 || u.starred)) continue;
@@ -476,8 +498,10 @@
           if (sb !== sa) return sb - sa;
           return (b.published || '').localeCompare(a.published || '');
         }
-        case 'months_top':
+        case 'monthly_top':
+        case 'yearly_top':
         case 'all_time':
+        case 'trending':
         case 'popular':
         case 'rated': {
           const sa = rankingScores(a, ua)[state.sort];
@@ -531,22 +555,36 @@
         monthCounts.set(m, (monthCounts.get(m) || 0) + 1);
       }
     }
-    const yearEl = document.getElementById('yearFilter');
-    yearEl.innerHTML = '<option value="">All years</option>' +
+    const yearOptionsHtml = '<option value="">All years</option>' +
       [...yearCounts.entries()]
         .sort((a, b) => b[0].localeCompare(a[0]))
         .map(([y, cnt]) => `<option value="${y}">${y} (${cnt})</option>`)
         .join('');
+    const yearEl = document.getElementById('yearFilter');
+    yearEl.innerHTML = yearOptionsHtml;
     yearEl.value = state.year;
 
-    const monthEl = document.getElementById('monthFilter');
-    monthEl.innerHTML = '<option value="">All months</option>' +
+    const dashYearEl = document.getElementById('dashYearSelect');
+    if (dashYearEl) {
+      dashYearEl.innerHTML = yearOptionsHtml;
+      dashYearEl.value = state.year;
+    }
+
+    const monthOptionsHtml = '<option value="">All months</option>' +
       MONTH_NAMES.map((name, idx) => {
         const code = String(idx + 1).padStart(2, '0');
         const cnt = monthCounts.get(code) || 0;
         return `<option value="${code}">${code} · ${name}${cnt ? ` (${cnt})` : ''}</option>`;
       }).join('');
+    const monthEl = document.getElementById('monthFilter');
+    monthEl.innerHTML = monthOptionsHtml;
     monthEl.value = state.month;
+
+    const dashMonthEl = document.getElementById('dashMonthSelect');
+    if (dashMonthEl) {
+      dashMonthEl.innerHTML = monthOptionsHtml;
+      dashMonthEl.value = state.month;
+    }
 
     const areaEl = document.getElementById('areaFilter');
     areaEl.innerHTML = '<option value="">All areas</option>' +
@@ -586,8 +624,6 @@
   }
 
   function renderHeaderAndOverview() {
-    document.getElementById('heroSubtitle').textContent =
-      SITE_CFG.subtitle || 'Minimalist black-and-white research & learning radar.';
     document.getElementById('topbarMeta').textContent =
       META.generated_at ? `Updated ${META.generated_at}` : 'Local Mode';
     document.getElementById('footerMeta').textContent =
@@ -595,78 +631,45 @@
 
     let newCount = 0;
     let queueCount = 0;
+    let ratedCount = 0;
     let codeCount = 0;
-    let notesCount = 0;
-    let starredCount = 0;
 
     for (const item of ALL_ITEMS) {
       if (item._isNew) newCount++;
       if (item.code) codeCount++;
+      if ((item.upvotes || 0) > 0) ratedCount++;
       const u = getItemMeta(item.id);
       if (u.status === 'to_read' || u.status === 'reading') queueCount++;
-      if ((u.notes || '').trim()) notesCount++;
-      if (u.starred) starredCount++;
     }
+
+    document.getElementById('heroSubtitle').textContent =
+      `${ALL_ITEMS.length} tracked · ${ratedCount} rated · ${codeCount} with open code · ${newCount} new this week`;
 
     document.getElementById('topbarPills').innerHTML = `
       <span class="pill-stat">${ALL_ITEMS.length} tracked</span>
       <span class="pill-stat">${newCount} new</span>
       <span class="pill-stat">${queueCount} queue</span>
     `;
-
-    document.getElementById('heroKpis').innerHTML = `
-      <button class="kpi" type="button" data-kpi="all">
-        <div class="kpi-label">TRACKED ITEMS</div>
-        <div class="kpi-value">${ALL_ITEMS.length}</div>
-        <div class="kpi-sub">Papers, repos &amp; manual links</div>
-      </button>
-      <button class="kpi" type="button" data-kpi="new">
-        <div class="kpi-label">NEW (${NEW_DAYS}D)</div>
-        <div class="kpi-value">${newCount}</div>
-        <div class="kpi-sub">Click to filter newest drops</div>
-      </button>
-      <button class="kpi" type="button" data-kpi="queue">
-        <div class="kpi-label">READING QUEUE</div>
-        <div class="kpi-value">${queueCount}</div>
-        <div class="kpi-sub">${starredCount} starred · click to focus</div>
-      </button>
-      <button class="kpi" type="button" data-kpi="code">
-        <div class="kpi-label">WITH CODE · NOTES</div>
-        <div class="kpi-value">${codeCount} · ${notesCount}</div>
-        <div class="kpi-sub">${Math.round((codeCount / Math.max(1, ALL_ITEMS.length)) * 100)}% open source code</div>
-      </button>
-    `;
-
-    document.querySelectorAll('#heroKpis .kpi').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-kpi');
-        clearAllFilters(true);
-        if (mode === 'new') state.status = 'new';
-        if (mode === 'queue') state.status = 'to_read';
-        if (mode === 'code') state.link = 'code';
-        applyStateToControls();
-        renderAll();
-        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
   }
 
   function renderDomainAndQueueBars() {
-    const aiCount = ALL_ITEMS.filter((it) => (it.domains || []).includes('AI')).length;
-    const roboCount = ALL_ITEMS.filter((it) => (it.domains || []).includes('Robotics')).length;
+    const domainList = [
+      { key: '', label: 'All' },
+      { key: 'Physical AI', label: 'Physical AI' },
+      { key: 'AI and ML', label: 'AI and ML' },
+      { key: 'Robotics', label: 'Robotics' },
+      { key: 'Reinforcement Learning', label: 'Reinforcement Learning' },
+    ];
 
     const domainBar = document.getElementById('domainBar');
     if (domainBar) {
-      const domainDefs = [
-        { key: '', label: 'All Categories', count: ALL_ITEMS.length },
-        { key: 'AI', label: 'AI', count: aiCount },
-        { key: 'Robotics', label: 'Robotics', count: roboCount },
-      ];
-      domainBar.innerHTML = domainDefs
-        .map(
-          (d) =>
-            `<button class="domain-pill ${state.domain === d.key ? 'active' : ''}" data-domain="${d.key}" type="button">${d.label} <span class="cnt">${d.count}</span></button>`
-        )
+      domainBar.innerHTML = domainList
+        .map((d) => {
+          const cnt = d.key
+            ? ALL_ITEMS.filter((it) => (it.domains || []).includes(d.key)).length
+            : ALL_ITEMS.length;
+          return `<button class="domain-pill ${state.domain === d.key ? 'active' : ''}" data-domain="${escHtml(d.key)}" type="button">${escHtml(d.label)} <span class="cnt">${cnt}</span></button>`;
+        })
         .join('');
 
       domainBar.querySelectorAll('.domain-pill').forEach((btn) => {
@@ -678,12 +681,131 @@
       });
     }
 
+    // Update feed heading
+    const viewLabels = {
+      popular: 'Most Popular',
+      monthly_top: 'Monthly Top',
+      yearly_top: `Yearly Top (${state.year || DEFAULT_YEAR})`,
+      all_time: 'All-Time Best',
+      trending: 'Monthly Trending',
+      rated: 'Most Rated',
+    };
+    const catName = state.domain || 'All Research';
+    const viewName = viewLabels[state.link] || (state.status ? STATUS_LABELS[state.status] || state.status : 'Latest Feed');
+    const headEl = document.getElementById('feedHeading');
+    if (headEl) headEl.textContent = `${catName} · ${viewName}`;
+
+    // Permanent Top 10 Lists (All-Time Best & Monthly Trending)
+    const top10El = document.getElementById('top10Grid');
+    if (top10El) {
+      const catItems = ALL_ITEMS.filter((it) => !state.domain || (it.domains || []).includes(state.domain));
+      const allTime10 = catItems
+        .filter((it) => !state.year || (it.published || '').startsWith(state.year))
+        .filter((it) => (it.citations || 0) > 0 || (it.stars || 0) >= 50 || (it.upvotes || 0) >= 15 || getItemMeta(it.id).starred)
+        .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
+        .slice(0, 10);
+
+      const fallbackAllTime = allTime10.length >= 10
+        ? allTime10
+        : catItems
+            .filter((it) => !state.year || (it.published || '').startsWith(state.year))
+            .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
+            .slice(0, 10);
+
+      const trendPool = catItems.filter((it) => {
+        if (state.year && !(it.published || '').startsWith(state.year)) return false;
+        if (state.month && (it.published || '').slice(5, 7) !== state.month) return false;
+        if (!state.year && !state.month && !isRecentDate(it.published || it.added_at, 45)) return false;
+        return true;
+      });
+      const monthlyTrending10 = (trendPool.length >= 10 ? trendPool : catItems)
+        .sort((a, b) => rankingScores(b, getItemMeta(b.id)).trending - rankingScores(a, getItemMeta(a.id)).trending)
+        .slice(0, 10);
+
+      const periodDesc = state.year || state.month
+        ? [state.year || 'All years', state.month ? MONTH_NAMES[Number(state.month) - 1] : ''].filter(Boolean).join(' · ')
+        : 'Last 30–45 days';
+
+      const cards = [
+        {
+          mode: 'all_time',
+          title: 'All-Time Best · Top 10',
+          sub: `${state.domain || 'All categories'} · Citations & landmark impact`,
+          list: fallbackAllTime,
+        },
+        {
+          mode: 'trending',
+          title: 'Monthly Trending · Top 10',
+          sub: `${state.domain || 'All categories'} · ${periodDesc}`,
+          list: monthlyTrending10,
+        },
+      ];
+
+      top10El.innerHTML = cards
+        .map(
+          (card) => `
+        <div class="top10-card">
+          <div class="top10-head">
+            <div>
+              <h3 class="top10-title">${escHtml(card.title)}</h3>
+              <div class="top10-sub">${escHtml(card.sub)}</div>
+            </div>
+            <button type="button" class="btn-link" data-top10-all="${card.mode}">View all →</button>
+          </div>
+          <div class="top10-list">
+            ${
+              card.list.length
+                ? card.list
+                    .map(
+                      (it, idx) => `
+              <button type="button" class="top10-row" data-top10-item="${escHtml(it.id)}">
+                <span class="top10-num">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="top10-name">${escHtml(it.title)}</span>
+                <span class="top10-metric">${escHtml(formatMetricBadge(it, card.mode))}</span>
+              </button>`
+                    )
+                    .join('')
+                : '<div class="modal-note">No matching items in this slice.</div>'
+            }
+          </div>
+        </div>`
+        )
+        .join('');
+
+      top10El.querySelectorAll('[data-top10-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-top10-all');
+          state.link = mode;
+          state.sort = mode;
+          state.status = '';
+          state.page = 1;
+          applyStateToControls();
+          renderAll();
+          document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      top10El.querySelectorAll('[data-top10-item]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-top10-item');
+          const item = ALL_ITEMS.find((x) => x.id === id);
+          if (!item) return;
+          clearAllFilters(true);
+          state.q = item.title;
+          state.expandedIds.add(item.id);
+          applyStateToControls();
+          renderAll();
+          document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
     const queueDefs = [
       { key: '', label: 'Latest' },
       { key: 'status:new', label: 'New' },
-      { key: 'link:months_top', label: "Month's Top" },
-      { key: 'link:all_time', label: 'All-Time Best' },
       { key: 'link:popular', label: 'Most Popular' },
+      { key: 'link:monthly_top', label: 'Monthly Top' },
+      { key: 'link:yearly_top', label: 'Yearly Top' },
       { key: 'link:rated', label: 'Most Rated' },
       { key: 'status:to_read', label: 'To Read' },
       { key: 'status:reading', label: 'Reading' },
@@ -692,7 +814,7 @@
       { key: 'link:starred', label: 'Starred ★' },
       { key: 'link:notes', label: 'Has Notes' },
     ];
-    const rankLinks = new Set(['months_top', 'all_time', 'popular', 'rated', 'starred', 'notes']);
+    const rankLinks = new Set(['monthly_top', 'yearly_top', 'all_time', 'trending', 'popular', 'rated', 'starred', 'notes']);
     const currentQuick = state.status
       ? `status:${state.status}`
       : rankLinks.has(state.link)
@@ -717,7 +839,7 @@
         } else if (val.startsWith('link:')) {
           const lk = val.slice(5);
           state.link = lk;
-          if (['months_top', 'all_time', 'popular', 'rated'].includes(lk)) {
+          if (RANK_VIEW_KEYS.has(lk)) {
             state.sort = lk;
           }
         } else {
@@ -1714,6 +1836,12 @@
     document.getElementById('sourceFilter').value = state.source;
     document.getElementById('yearFilter').value = state.year;
     document.getElementById('monthFilter').value = state.month;
+    const dashYearEl = document.getElementById('dashYearSelect');
+    if (dashYearEl) dashYearEl.value = state.year;
+    const dashMonthEl = document.getElementById('dashMonthSelect');
+    if (dashMonthEl) dashMonthEl.value = state.month;
+    const dashViewEl = document.getElementById('dashboardViewSelect');
+    if (dashViewEl) dashViewEl.value = RANK_VIEW_KEYS.has(state.link) ? state.link : '';
     document.getElementById('areaFilter').value = state.area;
     document.getElementById('topicFilter').value = state.topic;
     document.getElementById('methodFilter').value = state.method;
@@ -1749,6 +1877,7 @@
 
   function renderAll(rebuildCharts) {
     syncQueryParams();
+    renderHeaderAndOverview();
     renderDomainAndQueueBars();
     const baseForTags = filterItems(true);
     renderTagCloud(baseForTags);
@@ -1966,6 +2095,7 @@
       document.getElementById(id).addEventListener('change', (e) => {
         state[key] = key === 'pageSize' ? Number(e.target.value) : e.target.value;
         state.page = 1;
+        applyStateToControls();
         renderAll(Boolean(rebuildCharts));
       });
     };
@@ -1982,15 +2112,74 @@
     bindSelect('collectionFilter', 'collection', false);
     document.getElementById('linkFilter').addEventListener('change', (e) => {
       state.link = e.target.value;
-      if (['months_top', 'all_time', 'popular', 'rated'].includes(state.link)) {
+      if (RANK_VIEW_KEYS.has(state.link)) {
         state.sort = state.link;
         document.getElementById('sortFilter').value = state.sort;
       }
       state.page = 1;
+      applyStateToControls();
       renderAll();
     });
     bindSelect('sortFilter', 'sort', false);
     bindSelect('pageSizeFilter', 'pageSize', false);
+
+    // Dashboard hub dropdowns
+    const dashViewEl = document.getElementById('dashboardViewSelect');
+    if (dashViewEl) {
+      dashViewEl.addEventListener('change', (e) => {
+        const v = e.target.value;
+        state.status = '';
+        state.link = v;
+        state.sort = RANK_VIEW_KEYS.has(v) ? v : 'newest';
+        if (v === 'yearly_top' && !state.year) {
+          state.year = DEFAULT_YEAR;
+        }
+        state.page = 1;
+        applyStateToControls();
+        renderAll();
+      });
+    }
+    const dashYearEl = document.getElementById('dashYearSelect');
+    if (dashYearEl) {
+      dashYearEl.addEventListener('change', (e) => {
+        state.year = e.target.value;
+        state.page = 1;
+        applyStateToControls();
+        renderAll();
+      });
+    }
+    const dashMonthEl = document.getElementById('dashMonthSelect');
+    if (dashMonthEl) {
+      dashMonthEl.addEventListener('change', (e) => {
+        state.month = e.target.value;
+        state.page = 1;
+        applyStateToControls();
+        renderAll();
+      });
+    }
+
+    // Slide-over navigation drawer (≡)
+    const drawer = document.getElementById('navDrawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const menuBtn = document.getElementById('menuToggle');
+    const setDrawerOpen = (open) => {
+      if (!drawer || !backdrop || !menuBtn) return;
+      drawer.hidden = !open;
+      backdrop.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    if (menuBtn && drawer && backdrop) {
+      menuBtn.addEventListener('click', () => setDrawerOpen(drawer.hidden));
+      backdrop.addEventListener('click', () => setDrawerOpen(false));
+      const closeBtn = document.getElementById('closeDrawer');
+      if (closeBtn) closeBtn.addEventListener('click', () => setDrawerOpen(false));
+      drawer.querySelectorAll('.nav-link').forEach((link) => {
+        link.addEventListener('click', () => setDrawerOpen(false));
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !drawer.hidden) setDrawerOpen(false);
+      });
+    }
 
     document.getElementById('clearFilters').addEventListener('click', () => clearAllFilters(false));
 
