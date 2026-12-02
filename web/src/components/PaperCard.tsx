@@ -318,7 +318,7 @@ export function PaperCard({
 
       {/* EXPANDED +/− ACCORDION DRAWER (ABSTRACT, NOTES, COLLECTIONS & BIBTEX CODE BLOCK) */}
       {isExpanded && (
-        <div className="mt-4 ml-0 sm:ml-[58px] space-y-4 rounded-[8px] border border-hb-line bg-hb-inset p-4 sm:p-5">
+        <div className="hb-accordion-open mt-4 ml-0 sm:ml-[58px] space-y-4 rounded-[8px] border border-hb-line bg-hb-inset p-4 sm:p-5">
           <p className="text-[14.5px] leading-[1.6] text-hb-ink/95">
             <Highlighted text={item.abstract || "No abstract provided."} terms={highlightTerms} />
           </p>

@@ -114,17 +114,20 @@
   flex: 1;
 }
 
-/* Signature HexBrain vertical tick-comb bar chart */
+/* Signature HexBrain vertical tick-comb bar chart with staggered scale-in entrance */
 .hb-comb-track {
   position: relative;
   height: 14px;
   display: flex;
   align-items: center;
+  overflow: hidden;
 }
 .hb-comb-bar {
   height: 14px;
   background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4px);
   opacity: 0.62;
+  transform-origin: left center;
+  animation: hb-comb-grow 700ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
   transition: opacity 150ms ease, background 150ms ease;
 }
 .group:hover .hb-comb-bar {
@@ -152,10 +155,21 @@
   transform-origin: center;
 }
 
+@keyframes hb-comb-grow {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 0.62;
+  }
+}
+
 @keyframes hb-view-enter {
   from {
-    opacity: 0;
-    transform: translateY(6px);
+    opacity: 0.94;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -164,6 +178,123 @@
 }
 .hb-view-enter {
   animation: hb-view-enter 280ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hb-accordion-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hb-accordion-open {
+  animation: hb-accordion-down 240ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Signature HexBrain Radial Spoke Dial (_1NKySG) */
+@keyframes hb-dial-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hb-dial-signal {
+  0%,
+  18% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.92;
+  }
+  56% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.hb-dial-turn {
+  transform-origin: 0 0;
+  transition: transform 0.9s cubic-bezier(0.3, 0, 0.15, 1);
+}
+
+.hb-dial-link {
+  fill: none;
+  stroke: #4a4536;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hb-dial-draw 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--i, 0) * 26ms) forwards;
+  transition: stroke 180ms ease;
+}
+
+.hb-dial-line {
+  stroke: var(--ink);
+  stroke-opacity: 0.56;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hb-dial-draw 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) calc(var(--i, 0) * 26ms + 90ms) forwards;
+  transition: stroke 180ms ease, stroke-opacity 180ms ease;
+}
+
+.hb-dial-signal {
+  fill: var(--hot);
+  opacity: 0;
+  offset-path: path("M 0 0 L 96 0");
+  offset-rotate: 0deg;
+  animation: hb-dial-signal 3.4s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i, 0) * 95ms + 0.95s) infinite;
+}
+
+.hb-dial-spoke {
+  cursor: pointer;
+}
+.hb-dial-spoke.is-dim .hb-dial-line,
+.hb-dial-spoke.is-dim .hb-dial-node,
+.hb-dial-spoke.is-dim .hb-dial-label {
+  opacity: 0.24;
+}
+.hb-dial-spoke.is-on .hb-dial-link {
+  stroke: var(--hot);
+}
+.hb-dial-spoke.is-on .hb-dial-line {
+  stroke: var(--hot);
+  stroke-opacity: 0.95;
+}
+.hb-dial-spoke.is-on .hb-dial-node {
+  fill: var(--hot);
+  stroke: var(--hot);
+}
+.hb-dial-spoke.is-on .hb-dial-label {
+  fill: var(--hot);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-spin-slow,
+  .hb-comb-bar,
+  .hb-view-enter,
+  .hb-accordion-open,
+  .hb-dial-signal {
+    animation: none !important;
+  }
+  .hb-dial-link,
+  .hb-dial-line {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .hb-dial-turn {
+    transition: none !important;
+  }
 }
 
 mark {

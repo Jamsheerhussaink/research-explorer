@@ -2,12 +2,14 @@ import { useMemo } from "react";
 import { RESEARCH_STREAMS, matchesStream } from "@/lib/research";
 import type { ResearchItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { ResearchSurfaceDial } from "@/components/ResearchSurfaceDial";
 
 interface GlobalStreamsProps {
   allItems: ResearchItem[];
   activeStream: string;
   onSelectStream: (streamId: string) => void;
   onFilterLab?: (labQuery: string) => void;
+  onSelectItem?: (item: ResearchItem) => void;
 }
 
 const TRACKED_LABS = [
@@ -25,7 +27,7 @@ const TRACKED_LABS = [
   "TU Munich",
 ];
 
-export function GlobalStreams({ allItems, activeStream, onSelectStream, onFilterLab }: GlobalStreamsProps) {
+export function GlobalStreams({ allItems, activeStream, onSelectStream, onFilterLab, onSelectItem }: GlobalStreamsProps) {
   const { counts, labCounts } = useMemo(() => {
     const map = new Map<string, number>();
     for (const s of RESEARCH_STREAMS) {
@@ -92,6 +94,14 @@ export function GlobalStreams({ allItems, activeStream, onSelectStream, onFilter
           foundation models, simulation, and open implementations.
         </p>
       </div>
+
+      {/* HEXBRAIN ANIMATED SVG SPOKE DIAL (_1NKySG) */}
+      <ResearchSurfaceDial
+        allItems={allItems}
+        onFilterLab={onFilterLab}
+        onSelectStream={onSelectStream}
+        onSelectItem={onSelectItem}
+      />
 
       {/* REGIONAL HUBS — OPEN TOP-BORDER GRID */}
       <div className="flex items-center justify-between gap-4 mb-2">

@@ -579,6 +579,11 @@ export default function App() {
                 setFilter({ ...INITIAL_FILTER, q: labQuery });
                 navigateView("browse");
               }}
+              onSelectItem={(item) => {
+                setFilter({ ...INITIAL_FILTER, q: item.title });
+                setExpandedIds(new Set([item.id]));
+                navigateView("browse");
+              }}
             />
           )}
 

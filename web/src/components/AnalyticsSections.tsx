@@ -48,7 +48,10 @@ function CombBarList({
               {r.label}
             </span>
             <span className="hb-comb-track">
-              <span className="hb-comb-bar" style={{ width: `${pct}%` }} />
+              <span
+                className="hb-comb-bar"
+                style={{ width: `${pct}%`, animationDelay: `${idx * 36}ms` }}
+              />
             </span>
             <span className="text-[12px] text-hb-dim group-hover:text-hb-hot hb-mono">
               {r.count.toLocaleString()}

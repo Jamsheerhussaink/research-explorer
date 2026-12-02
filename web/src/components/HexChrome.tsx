@@ -123,12 +123,12 @@ export function HexHeader({
   return (
     <header
       className={cn(
-        "z-30 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 md:gap-3 px-4 sm:px-9 py-3.5 sm:py-5",
+        "z-30 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-2.5 lg:gap-3 px-4 sm:px-9 py-3.5 sm:py-5",
         isMap ? "absolute inset-x-0 top-0 pointer-events-none" : "relative"
       )}
     >
       {/* LEFT: Segmented Nav Pill Switcher (or Map Breadcrumb when zoomed) */}
-      <div className="flex items-center justify-center md:justify-start pointer-events-auto">
+      <div className="flex items-center justify-center lg:justify-start pointer-events-auto">
         {isMap && isZoomedMap && zoomLabel ? (
           <div className="flex items-center gap-2 text-[12px] hb-mono-half">
             <button
@@ -168,7 +168,7 @@ export function HexHeader({
       </div>
 
       {/* CENTER: Brand Mark + Wide-Tracked Wordmark */}
-      <div className="flex items-center justify-center pointer-events-auto order-first md:order-none">
+      <div className="flex items-center justify-center pointer-events-auto order-first lg:order-none">
         <button
           type="button"
           onClick={() => {
@@ -178,14 +178,14 @@ export function HexHeader({
           className="inline-flex items-center gap-2.5 text-hb-ink hover:text-hb-hot transition-colors"
         >
           <HexLogoMark size={20} />
-          <span className="text-[16px] sm:text-[22px] font-normal uppercase tracking-[0.22em] sm:tracking-[0.28em] pl-[0.12em] whitespace-nowrap">
+          <span className="text-[15px] sm:text-[21px] font-normal uppercase tracking-[0.2em] sm:tracking-[0.28em] pl-[0.12em] whitespace-nowrap">
             PHYSICAL AI
           </span>
         </button>
       </div>
 
       {/* RIGHT: Compact Action Pills */}
-      <div className="flex flex-wrap items-center justify-center md:justify-end gap-1.5 sm:gap-2 pointer-events-auto">
+      <div className="flex flex-wrap items-center justify-center lg:justify-end gap-1.5 sm:gap-2 pointer-events-auto">
         {isMap && isZoomedMap && onResetZoom && (
           <Button variant="secondary" size="sm" onClick={onResetZoom} className="h-[30px] px-3 text-[12px]">
             Back <span className="text-hb-dim hb-mono-half">[Esc]</span>
