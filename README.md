@@ -1,10 +1,10 @@
-# Research Radar
+# Physical AI Research Intelligence
 
-Minimalist pure black-and-white research and learning explorer modeled after `arpit15.github.io/corl2026/`, built for tracking new papers, open-source repositories, and personal study notes across robot learning and AI.
+Minimal, calm, professional English-language research library and learning workspace (**Research library · Global coverage**) for tracking Physical AI, Robotics, Reinforcement Learning, VLA & Foundation Models (RDT, X-VLA, OpenVLA, π0), Simulation & Sim-to-Real, and Research Implementations across China, USA, and Europe.
 
 ## Features
 
-- **Pure Black & White Minimal UI (React + TypeScript + Tailwind + shadcn/ui)**: Built in `web/` with Radix UI + shadcn/ui components, supporting crisp White (`#FFFFFF`) and OLED Black (`#000000`) monochrome themes (`◐`), monochrome Chart.js visuals, and an interactive `Area × Method` matrix.
+- **Clean Professional Light & Dark UI (React + TypeScript + Tailwind + shadcn/ui)**: Built in `web/` with Radix UI + shadcn/ui primitives, calm Slate & Cobalt tones across Light and Dark modes, structured Chart.js analytics, and an interactive `Area × Method` matrix.
 - **Automated Multi-Source Sync** (`scripts/sync.py`, zero pip dependencies):
   - **arXiv RSS** (`cs.RO`, `cs.LG`, `cs.CV`, `cs.AI`, `cs.SY`) filtered by configurable research tracks
   - **Hugging Face Daily Papers** (upvotes, project pages, linked GitHub repos)

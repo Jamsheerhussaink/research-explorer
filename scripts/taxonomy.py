@@ -31,7 +31,9 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
     "Policy Learning & Imitation": {
         "VLA & Action Models": [
             r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bgeneralist (?:robot )?polic",
-            r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ0(?:\.5)?\b", r"\bocto\b", r"\brt-2\b",
+            r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ_?0(?:\.5)?\b", r"\bopenpi\b",
+            r"\brdt(?:-?1b)?\b", r"\brobotics diffusion transformer\b",
+            r"\bx-?vla\b", r"\bocto\b", r"\brt-2\b", r"\bgr00t\b", r"\bgemini robotics\b",
             r"\bcross[- ]embodiment\b",
         ],
         "Diffusion & Flow Policies": [
@@ -76,12 +78,12 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
     "Simulation & World Models": {
         "Sim-to-Real Transfer": [
             r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\breal[- ]?to[- ]?sim\b",
-            r"\bdomain randomization\b", r"\bzero[- ]shot transfer\b",
+            r"\bdomain randomi[zs]ation\b", r"\bzero[- ]shot transfer\b",
             r"\bsystem identification\b", r"\bdynamics transfer\b",
         ],
         "Physics Sim & Isaac/MuJoCo": [
-            r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bpybullet\b",
-            r"\bgazebo\b", r"\bgenesis\b", r"\bdifferentiable physics\b", r"\bphysics engine\b",
+            r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bdm_control\b", r"\bmjx\b",
+            r"\bpybullet\b", r"\bgazebo\b", r"\bgenesis\b", r"\bdifferentiable physics\b", r"\bphysics engine\b",
         ],
         "Video & World Models": [
             r"\bworld model\b", r"\bvideo generation\b", r"\bvideo prediction\b",
@@ -179,7 +181,7 @@ TAG_RULES: dict[str, list[str]] = {
     "IMLE": [r"\bimle\b", r"\bimplicit maximum likelihood\b"],
     "RL": [r"\breinforcement learning\b", r"\bppo\b", r"\bgrpo\b", r"\bsac\b", r"\brlhf\b"],
     "Imitation": [r"\bimitation learning\b", r"\bbehavior cloning\b", r"\bbehaviour cloning\b"],
-    "Sim2Real": [r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bdomain randomization\b"],
+    "Sim2Real": [r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bdomain randomi[zs]ation\b"],
     "Humanoid": [r"\bhumanoid\b", r"\bbipedal\b"],
     "Bimanual": [r"\bbimanual\b", r"\bdual[- ]arm\b"],
     "Dexterous": [r"\bdexterous\b", r"\bmulti[- ]finger\b"],
@@ -187,16 +189,21 @@ TAG_RULES: dict[str, list[str]] = {
     "Mobile": [r"\bmobile manip", r"\bquadruped\b", r"\blegged\b"],
     "World Model": [r"\bworld model\b"],
     "VLM": [r"\bvlm\b", r"\bvision[- ]language model\b"],
+    "RDT / X-VLA": [r"\brdt(?:-?1b)?\b", r"\brobotics diffusion transformer\b", r"\bx-?vla\b"],
+    "OpenVLA / pi0": [r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ_?0(?:\.5)?\b", r"\bopenpi\b", r"\bgr00t\b"],
     "3DGS": [r"\b3dgs\b", r"\bgaussian splatting\b"],
     "Point Cloud": [r"\bpoint cloud\b"],
     "MPC": [r"\bmodel predictive control\b", r"\bmpc\b"],
     "Isaac Lab": [r"\bisaac\s?(?:lab|sim|gym)\b"],
-    "MuJoCo": [r"\bmujoco\b"],
+    "MuJoCo": [r"\bmujoco\b", r"\bdm_control\b", r"\bmjx\b"],
     "LeRobot": [r"\blerobot\b"],
     "Teleop": [r"\bteleoperat", r"\bhuman video\b", r"\begocentric\b"],
-    "Dataset": [r"\bdataset\b", r"\bcross[- ]embodiment\b"],
+    "Dataset": [r"\bdataset\b", r"\bcross[- ]embodiment\b", r"\bopen[- ]x\b", r"\bdroid\b"],
+    "Checkpoints": [r"\bcheckpoint", r"\bpretrained weights?\b", r"\bmodel weights?\b", r"\breleas(?:e|ing) weights?\b"],
+    "Reproduction": [r"\breproduc", r"\bofficial implementation\b", r"\breference implementation\b"],
     "Benchmark": [r"\bbenchmark\b", r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b"],
     "Vision Robotics": [r"\brgb[- ]?d\b", r"\bvisual servoing\b", r"\b3d perception\b"],
+    "Offline RL": [r"\boffline rl\b", r"\boffline reinforcement\b"],
     "Model-Based RL": [r"\bmodel[- ]based rl\b", r"\bmodel[- ]based reinforcement\b"],
     "Long-Horizon": [r"\blong[- ]horizon\b", r"\bhierarchical\b"],
     "Memory": [r"\bmemory\b"],
@@ -265,8 +272,82 @@ PHYSICAL_AI_PATTERNS: list[str] = [
     r"\bworld model\b", r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bdigital twin\b",
     r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bphysics[- ]?(?:informed|grounded|based)\b",
     r"\bvisuomotor\b", r"\baction[- ]conditioned\b", r"\bopenvla\b", r"\brt-2\b",
-    r"\bpi0\b", r"\bπ0\b", r"\bgr00t\b", r"\bwhole[- ]body\b", r"\bteleoperat",
+    r"\brdt(?:-?1b)?\b", r"\bx-?vla\b", r"\bopenpi\b", r"\bpi0\b", r"\bπ_?0\b", r"\bgr00t\b",
+    r"\bwhole[- ]body\b", r"\bteleoperat", r"\brobobrain\b", r"\bemu3\b",
 ]
+
+REGIONAL_LAB_RULES: list[tuple[str, str, list[str]]] = [
+    # China Research
+    ("China Research", "Tsinghua", [r"\btsinghua\b", r"\bthu-ml\b", r"\bthu-air\b", r"\brdt-1b\b"]),
+    ("China Research", "Shanghai AI Lab", [r"\bshanghai ai lab", r"\bopen ?drivelab\b", r"\binternrobotics\b", r"\bpjlab\b", r"\bsage-physicalai\b", r"\bf1-vla\b", r"\bvlac\b"]),
+    ("China Research", "BAAI", [r"\bbaai\b", r"\bbeijing academy of artificial intelligence\b", r"\brobobrain\b", r"\bflagopen\b", r"\bbaaivision\b", r"\bemu3(?:\.5)?\b"]),
+    ("China Research", "Xiaomi", [r"\bxiaomi\b", r"\bcyberdog\b", r"\bcyberone\b"]),
+    ("China Research", "Unitree", [r"\bunitree\b", r"\bunitreerobotics\b", r"\bunitree g1\b", r"\bunitree h1\b", r"\bunitree go2\b"]),
+    ("China Research", "Other China Labs", [r"\bpeking university\b", r"\bzhejiang university\b", r"\bshanghai jiao tong\b", r"\bcuhk\b", r"\bhkust\b", r"\bchinese academy of sciences\b", r"\bagibot\b"]),
+    # USA Research
+    ("USA Research", "Google DeepMind", [r"\bgoogle deepmind\b", r"\bdeepmind\b", r"\bgemini robotics\b", r"\bdm_control\b", r"\brt-2\b", r"\baloha unleashed\b"]),
+    ("USA Research", "NVIDIA", [r"\bnvidia\b", r"\bisaac ?lab\b", r"\bisaac-sim\b", r"\bgr00t\b", r"\bnvidia/cosmos\b"]),
+    ("USA Research", "Physical Intelligence", [r"\bphysical intelligence\b", r"\bopenpi\b", r"\bπ_?0(?:\.5)?\b", r"\bpi0(?:\.5)?\b"]),
+    ("USA Research", "Stanford", [r"\bstanford\b", r"\breal-stanford\b", r"\baloha\b", r"\bdroid\b"]),
+    ("USA Research", "Other US Labs", [r"\buc berkeley\b", r"\bberkeley\b", r"\bmassachusetts institute of technology\b", r"\bmit csail\b", r"\bcarnegie mellon\b", r"\bopenvla\b", r"\bocto\b"]),
+    # Europe Research
+    ("Europe Research", "ETH Zurich", [r"\beth zurich\b", r"\bleggedrobotics\b", r"\brsl_rl\b", r"\banymal\b"]),
+    ("Europe Research", "TU Munich", [r"\btu munich\b", r"\btechnical university of munich\b", r"\bpianomime\b", r"\bmirmi\b"]),
+    ("Europe Research", "Oxford", [r"\buniversity of oxford\b", r"\boxford robotics institute\b", r"\bori-arg\b", r"\bori-drs\b", r"\blfmc_gym\b"]),
+    ("Europe Research", "Other Europe Labs", [r"\bepfl\b", r"\bimperial college\b", r"\buniversity of cambridge\b", r"\bmax planck\b", r"\binria\b", r"\btu delft\b", r"\biit\b", r"\buniversity of zurich\b", r"\btu darmstadt\b", r"\buniversity of freiburg\b"]),
+]
+
+COUNTRY_TO_REGION: dict[str, str] = {
+    "CN": "China Research",
+    "HK": "China Research",
+    "US": "USA Research",
+    "CH": "Europe Research",
+    "DE": "Europe Research",
+    "GB": "Europe Research",
+    "UK": "Europe Research",
+    "FR": "Europe Research",
+    "NL": "Europe Research",
+    "IT": "Europe Research",
+    "SE": "Europe Research",
+    "AT": "Europe Research",
+    "BE": "Europe Research",
+    "DK": "Europe Research",
+    "ES": "Europe Research",
+    "FI": "Europe Research",
+    "NO": "Europe Research",
+    "PL": "Europe Research",
+    "PT": "Europe Research",
+}
+
+
+def detect_regions_and_labs(item: dict[str, Any], combined: str) -> tuple[list[str], list[str]]:
+    """Detect global research regions (China/USA/Europe Research) and key lab attributions."""
+    inst_text = " ".join(
+        [
+            combined,
+            " ".join(item.get("institutions") or []),
+            " ".join(item.get("authors") or []),
+            str(item.get("url") or ""),
+            str(item.get("code") or ""),
+            str(item.get("project") or ""),
+        ]
+    )
+    regions: list[str] = []
+    labs: list[str] = []
+
+    for region, lab, pats in REGIONAL_LAB_RULES:
+        if any(re.search(pat, inst_text, re.I) for pat in pats):
+            if region not in regions:
+                regions.append(region)
+            if lab not in labs and not lab.startswith("Other "):
+                labs.append(lab)
+
+    for cc in item.get("countries") or []:
+        mapped = COUNTRY_TO_REGION.get(str(cc).upper())
+        if mapped and mapped not in regions:
+            regions.append(mapped)
+
+    return regions, labs
 
 AI_ML_PATTERNS: list[str] = [
     r"\btransformer\b", r"\battention\b", r"\bllm\b", r"\blarge language model\b",
@@ -416,6 +497,7 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
         item["code"] = ext_code
 
     venue = detect_venue(f"{item.get('comment', '')} {item.get('journal_ref', '')}", item.get("venue") or "")
+    regions, labs = detect_regions_and_labs(item, combined)
 
     item["areas"] = selected_areas
     item["topics"] = selected_topics
@@ -423,6 +505,14 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
     item["tags"] = tags
     item["tracks"] = matched_tracks
     item["domains"] = detect_domains(item, combined, matched_tracks)
+    if regions:
+        item["regions"] = regions
+    else:
+        item.pop("regions", None)
+    if labs:
+        item["labs"] = labs
+    else:
+        item.pop("labs", None)
     if venue:
         item["venue"] = venue
     return item

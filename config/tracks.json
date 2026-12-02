@@ -1,10 +1,10 @@
 {
   "site": {
-    "title": "Research Radar",
-    "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
-    "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
+    "title": "Physical AI Research Intelligence",
+    "subtitle": "Research library · Global coverage",
+    "eyebrow": "PHYSICAL AI RESEARCH INTELLIGENCE",
     "new_days": 7,
-    "max_items": 750
+    "max_items": 850
   },
   "sources": {
     "arxiv_rss": {
@@ -14,7 +14,27 @@
     },
     "huggingface_daily": {
       "enabled": true,
-      "limit": 60
+      "limit": 60,
+      "featured_arxiv_ids": [
+        "2410.07864",
+        "2510.10274",
+        "2406.09246",
+        "2410.24164",
+        "2307.15818",
+        "2503.20020",
+        "2503.14734",
+        "2507.02029",
+        "2502.21257",
+        "2409.18869",
+        "2509.15937",
+        "2509.06951",
+        "2612.01730",
+        "2403.12945",
+        "2310.08864",
+        "2405.12213",
+        "2407.18178",
+        "2402.15391"
+      ]
     },
     "openalex": {
       "enabled": true,
@@ -26,11 +46,16 @@
         "\"diffusion policy\" robot",
         "\"humanoid\" \"sim-to-real\"",
         "\"world model\" robot",
-        "\"IMLE Policy\"",
-        "\"Implicit Maximum Likelihood Estimation\" robot",
-        "\"IMLE-VLA\"",
+        "\"IMLE Policy\" OR \"IMLE-VLA\"",
         "\"LIBERO\" OR \"RoboCasa\" OR \"CALVIN\" robot",
-        "\"visual servoing\" OR \"3D perception\" robot"
+        "\"RDT\" OR \"X-VLA\" OR \"OpenVLA\" OR \"GR00T\" robot",
+        "\"MuJoCo\" OR \"Isaac Lab\" \"domain randomization\""
+      ],
+      "lab_queries": [
+        "Tsinghua robotics humanoid embodied",
+        "\"Shanghai AI Lab\" OR \"BAAI\" OR \"Unitree\" OR \"Xiaomi\" robot",
+        "\"Google DeepMind\" OR \"Physical Intelligence\" OR \"NVIDIA\" robot",
+        "\"ETH Zurich\" OR \"TU Munich\" OR \"University of Oxford\" robot learning"
       ],
       "all_time_queries": [
         "\"Attention Is All You Need\"",
@@ -39,7 +64,7 @@
         "\"An Image is Worth 16x16 Words\" OR \"Learning Transferable Visual Models\" CLIP",
         "\"Proximal Policy Optimization\" OR \"Soft Actor-Critic\" OR \"DeepSeekMath\"",
         "\"Diffusion Policy\" robot",
-        "\"Vision-Language-Action\" OR \"OpenVLA\" OR \"RT-2\" robot",
+        "\"Vision-Language-Action\" OR \"OpenVLA\" OR \"RT-2\" OR \"RDT-1B\" robot",
         "\"Action Chunking\" OR \"ALOHA\" robot",
         "reinforcement learning robotics sim-to-real",
         "\"World Model\" OR \"Dreamer\" reinforcement learning"
@@ -53,7 +78,29 @@
         "\"physical-ai\" OR \"physical ai\" stars:>20",
         "lerobot OR \"vision-language-action\" OR \"diffusion-policy\" stars:>25",
         "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30",
-        "\"imle_policy\" OR \"imle-policy\" OR \"IMLE-VLA\""
+        "\"mujoco\" OR \"rsl_rl\" OR \"unitree\" reinforcement learning stars:>30",
+        "\"openvla\" OR \"rdt\" OR \"reproduction\" robot checkpoints stars:>15"
+      ],
+      "featured_repos": [
+        "thu-ml/RoboticsDiffusionTransformer",
+        "2toinf/X-VLA",
+        "openvla/openvla",
+        "Physical-Intelligence/openpi",
+        "google-deepmind/mujoco",
+        "google-deepmind/dm_control",
+        "isaac-sim/IsaacLab",
+        "NVIDIA/Isaac-GR00T",
+        "NVIDIA/cosmos",
+        "leggedrobotics/legged_gym",
+        "leggedrobotics/rsl_rl",
+        "ori-arg/lfmc_gym",
+        "unitreerobotics/unitree_rl_gym",
+        "unitreerobotics/unitree_rl_lab",
+        "huggingface/lerobot",
+        "Sage-PhysicalAI/VLAC",
+        "FlagOpen/RoboBrain2.5",
+        "baaivision/Emu3",
+        "real-stanford/diffusion_policy"
       ]
     }
   },
@@ -61,7 +108,7 @@
     {
       "id": "robot-learning",
       "name": "Robot Learning & Embodied AI",
-      "description": "Manipulation, VLAs, imitation learning, diffusion/flow/IMLE policies, dexterous & humanoid robotics.",
+      "description": "Manipulation, VLAs (RDT, X-VLA, OpenVLA, pi0), imitation learning, diffusion/flow/IMLE policies, dexterous & humanoid robotics.",
       "categories": ["cs.RO"],
       "keywords": [
         "robot", "robotic", "manipulation", "humanoid", "bimanual", "dual-arm",
@@ -71,11 +118,14 @@
         "mobile manipulation", "sim-to-real", "sim2real", "whole-body", "gripper",
         "end-effector", "trajectory", "pick-and-place", "deformable",
         "imle", "implicit maximum likelihood", "physical ai", "cosmos",
-        "pi0", "pi0.5", "π0", "π0.5", "openvla", "rt-2",
+        "pi0", "pi0.5", "π0", "π0.5", "openpi", "openvla", "rt-2", "rdt", "rdt-1b", "x-vla", "xvla", "gr00t",
         "online adaptation", "action generation", "embodied reasoning",
         "physical dynamics", "rgb-d", "rgbd", "visual servoing", "3d perception",
         "system identification", "dynamics transfer", "generalist policy",
-        "generalist policies", "cross-embodiment", "libero", "robocasa", "calvin"
+        "generalist policies", "cross-embodiment", "libero", "robocasa", "calvin",
+        "tsinghua", "shanghai ai lab", "baai", "xiaomi", "unitree",
+        "google deepmind", "nvidia", "physical intelligence", "stanford",
+        "eth zurich", "tu munich", "oxford", "reproduction", "checkpoints"
       ]
     },
     {
@@ -91,20 +141,21 @@
         "transformer", "self-attention", "language model", "large language model",
         "denoising diffusion", "latent diffusion", "image synthesis",
         "vision transformer", "contrastive learning", "low-rank adaptation", "lora",
-        "bert", "gpt-3"
+        "bert", "gpt-3", "robobrain", "emu3", "gemini robotics"
       ]
     },
     {
       "id": "rl-control-sim",
       "name": "RL, Control & Simulation",
-      "description": "Reinforcement learning, policy optimization, MPC, physics simulators, Isaac Lab, MuJoCo, and digital twins.",
+      "description": "Reinforcement learning (PPO, SAC, Offline RL, Model-based RL), MPC, MuJoCo, Isaac Lab, and domain randomisation.",
       "categories": ["cs.LG", "cs.SY", "cs.RO"],
       "keywords": [
         "reinforcement learning", "offline rl", "model-based rl", "ppo", "sac", "td3", "grpo", "rlhf",
-        "model predictive control", "mpc", "optimal control", "mujoco", "isaac",
-        "physics simulation", "digital twin", "domain randomization", "residual policy",
-        "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
-        "sim-to-real", "system identification", "dynamics transfer", "control barrier", "simulator"
+        "model predictive control", "mpc", "optimal control", "mujoco", "isaac", "isaac lab",
+        "physics simulation", "digital twin", "domain randomization", "domain randomisation",
+        "residual policy", "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
+        "sim-to-real", "system identification", "dynamics transfer", "control barrier", "simulator",
+        "legged_gym", "rsl_rl", "dm_control", "unitree_rl"
       ]
     }
   ],

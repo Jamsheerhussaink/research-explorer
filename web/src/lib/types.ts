@@ -37,6 +37,10 @@ export interface ResearchItem {
   language?: string;
   tracks?: string[];
   domains?: string[];
+  regions?: string[];
+  labs?: string[];
+  institutions?: string[];
+  countries?: string[];
   areas?: string[];
   topics?: string[];
   methods?: string[];
@@ -91,6 +95,8 @@ export interface FilterState {
   q3: string;
   mode: "and" | "or";
   domain: string;
+  region: string;
+  stream: string;
   scope: string;
   kind: string;
   source: string;

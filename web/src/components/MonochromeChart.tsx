@@ -32,9 +32,11 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
       chartRef.current = null;
     }
 
-    const ink = isDark ? "#ffffff" : "#0a0a0a";
-    const muted = isDark ? "#a3a3a3" : "#52525b";
-    const grid = isDark ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.08)";
+    const barColor = isDark ? "#60a5fa" : "#1e40af";
+    const barHover = isDark ? "#93c5fd" : "#1d4ed8";
+    const labelInk = isDark ? "#e2e8f0" : "#0f172a";
+    const muted = isDark ? "#94a3b8" : "#64748b";
+    const grid = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.07)";
 
     const config: ChartConfiguration<"bar"> = {
       type: "bar",
@@ -43,9 +45,10 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
         datasets: [
           {
             data: values,
-            backgroundColor: ink,
-            borderRadius: 6,
-            barPercentage: 0.68,
+            backgroundColor: barColor,
+            hoverBackgroundColor: barHover,
+            borderRadius: 4,
+            barPercentage: 0.65,
           },
         ],
       },
@@ -53,26 +56,29 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
         indexAxis: horizontal ? "y" : "x",
         responsive: true,
         maintainAspectRatio: false,
-        animation: { duration: 180 },
+        animation: { duration: 160 },
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: ink,
-            titleColor: isDark ? "#000000" : "#ffffff",
-            bodyColor: isDark ? "#000000" : "#ffffff",
+            backgroundColor: isDark ? "#1e293b" : "#0f172a",
+            titleColor: "#f8fafc",
+            bodyColor: "#e2e8f0",
             cornerRadius: 6,
+            padding: 10,
           },
         },
         scales: {
           x: {
             beginAtZero: !horizontal,
+            border: { display: false },
             grid: horizontal ? { color: grid } : { display: false },
-            ticks: { color: horizontal ? muted : ink, font: { family: "ui-monospace, monospace", size: 11 } },
+            ticks: { color: horizontal ? muted : labelInk, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
           },
           y: {
             beginAtZero: horizontal,
+            border: { display: false },
             grid: horizontal ? { display: false } : { color: grid },
-            ticks: { color: horizontal ? ink : muted, font: { size: 11.5 } },
+            ticks: { color: horizontal ? labelInk : muted, font: { family: "Inter, ui-sans-serif, sans-serif", size: 11.5 } },
           },
         },
         onClick: (_, elements) => {
@@ -115,12 +121,12 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
       chartRef.current = null;
     }
 
-    const ink = isDark ? "#ffffff" : "#0a0a0a";
-    const muted = isDark ? "#a3a3a3" : "#52525b";
-    const grid = isDark ? "rgba(255,255,255,0.09)" : "rgba(0,0,0,0.08)";
+    const labelInk = isDark ? "#cbd5e1" : "#334155";
+    const muted = isDark ? "#94a3b8" : "#64748b";
+    const grid = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.07)";
     const palette = isDark
-      ? ["#ffffff", "#cccccc", "#999999", "#666666", "#404040"]
-      : ["#0a0a0a", "#404040", "#737373", "#a3a3a3", "#d4d4d4"];
+      ? ["#93c5fd", "#60a5fa", "#3b82f6", "#64748b", "#334155"]
+      : ["#1e3a8a", "#2563eb", "#60a5fa", "#94a3b8", "#cbd5e1"];
 
     chartRef.current = new Chart(canvas, {
       type: "bar",
@@ -130,32 +136,47 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
           label: ds.label,
           data: ds.data,
           backgroundColor: palette[idx % palette.length],
-          borderColor: ink,
-          borderRadius: 4,
-          borderWidth: idx === 4 ? 1 : 0,
+          borderRadius: 2,
+          borderWidth: 0,
         })),
       },
       options: {
         responsive: true,
         maintainAspectRatio: false,
-        animation: { duration: 180 },
+        animation: { duration: 160 },
         plugins: {
           legend: {
             position: "bottom",
-            labels: { color: ink, boxWidth: 12, font: { family: "ui-monospace, monospace", size: 11 } },
+            labels: {
+              color: labelInk,
+              boxWidth: 10,
+              boxHeight: 10,
+              usePointStyle: true,
+              pointStyle: "rectRounded",
+              font: { family: "Inter, ui-sans-serif, sans-serif", size: 11.5 },
+            },
+          },
+          tooltip: {
+            backgroundColor: isDark ? "#1e293b" : "#0f172a",
+            titleColor: "#f8fafc",
+            bodyColor: "#e2e8f0",
+            cornerRadius: 6,
+            padding: 10,
           },
         },
         scales: {
           x: {
             stacked: true,
+            border: { display: false },
             grid: { display: false },
-            ticks: { color: muted, font: { family: "ui-monospace, monospace", size: 11 } },
+            ticks: { color: muted, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
           },
           y: {
             stacked: true,
             beginAtZero: true,
+            border: { display: false },
             grid: { color: grid },
-            ticks: { color: muted, font: { family: "ui-monospace, monospace", size: 11 } },
+            ticks: { color: muted, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
           },
         },
         onClick: (_, elements) => {

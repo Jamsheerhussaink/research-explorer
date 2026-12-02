@@ -30,6 +30,126 @@ export const DOMAIN_OPTIONS = [
   "Reinforcement Learning",
 ] as const;
 
+export const REGION_OPTIONS = [
+  "China Research",
+  "USA Research",
+  "Europe Research",
+] as const;
+
+export interface ResearchStream {
+  id: string;
+  group: "region" | "focus";
+  title: string;
+  subtitle: string;
+}
+
+export const RESEARCH_STREAMS: ResearchStream[] = [
+  {
+    id: "china",
+    group: "region",
+    title: "China Research",
+    subtitle: "Tsinghua · Shanghai AI Lab · BAAI · Xiaomi · Unitree",
+  },
+  {
+    id: "usa",
+    group: "region",
+    title: "USA Research",
+    subtitle: "Google DeepMind · NVIDIA · Physical Intelligence · Stanford",
+  },
+  {
+    id: "europe",
+    group: "region",
+    title: "Europe Research",
+    subtitle: "ETH Zurich · TU Munich · Oxford · other labs",
+  },
+  {
+    id: "rl",
+    group: "focus",
+    title: "Reinforcement Learning",
+    subtitle: "PPO · SAC · Offline RL · Model-based RL",
+  },
+  {
+    id: "vla",
+    group: "focus",
+    title: "VLA & Foundation Models",
+    subtitle: "RDT · X-VLA · OpenVLA · π0 · newer models",
+  },
+  {
+    id: "sim",
+    group: "focus",
+    title: "Simulation & Sim-to-Real",
+    subtitle: "MuJoCo · Isaac Lab · domain randomisation",
+  },
+  {
+    id: "implementations",
+    group: "focus",
+    title: "Research Implementations",
+    subtitle: "GitHub · datasets · checkpoints · reproduction",
+  },
+];
+
+const NON_ENGLISH_RE = /[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u0900-\u097f]/;
+
+export function isEnglishItemText(item: ResearchItem): boolean {
+  const txt = `${item.title || ""} ${item.abstract || ""} ${item.venue || ""}`;
+  return !NON_ENGLISH_RE.test(txt);
+}
+
+export function matchesStream(item: ResearchItem, streamId: string): boolean {
+  if (!streamId) return true;
+  const blob = item._blob || `${item.title || ""} ${item.abstract || ""}`.toLowerCase();
+  const regions = item.regions || [];
+  const domains = item.domains || [];
+  const tags = item.tags || [];
+  const topics = item.topics || [];
+  const methods = item.methods || [];
+
+  switch (streamId) {
+    case "china":
+      return (
+        regions.includes("China Research") ||
+        /\b(tsinghua|shanghai ai lab|opendrivelab|internrobotics|baai|robobrain|emu3|xiaomi|unitree|peking university|zhejiang university|cuhk)\b/i.test(blob)
+      );
+    case "usa":
+      return (
+        regions.includes("USA Research") ||
+        /\b(google deepmind|deepmind|gemini robotics|nvidia|isaac|gr00t|physical intelligence|openpi|stanford|berkeley|mit|carnegie mellon|openvla|diffusion_policy)\b/i.test(blob)
+      );
+    case "europe":
+      return (
+        regions.includes("Europe Research") ||
+        /\b(eth zurich|leggedrobotics|rsl_rl|tu munich|technical university of munich|pianomime|oxford|ori-arg|epfl|imperial college|cambridge|max planck|inria|tu delft)\b/i.test(blob)
+      );
+    case "rl":
+      return (
+        domains.includes("Reinforcement Learning") ||
+        methods.includes("Reinforcement Learning") ||
+        /\b(ppo|sac|td3|grpo|offline rl|model[- ]based rl|reinforcement learning|actor[- ]critic)\b/i.test(blob)
+      );
+    case "vla":
+      return (
+        topics.some((t) => t.includes("VLA") || t.includes("VLMs")) ||
+        /\b(rdt(?:-?1b)?|robotics diffusion transformer|x-?vla|openvla|openpi|π_?0(?:\.5)?|pi0(?:\.5)?|rt-2|gr00t|gemini robotics|vision-language-action|\bvla\b)\b/i.test(blob)
+      );
+    case "sim":
+      return (
+        topics.some((t) => t.includes("Sim-to-Real") || t.includes("Physics Sim")) ||
+        methods.includes("Sim-to-Real") ||
+        tags.some((t) => t === "MuJoCo" || t === "Isaac Lab" || t === "Sim2Real") ||
+        /\b(mujoco|dm_control|isaac\s?(?:lab|sim|gym)|domain randomi[zs]ation|sim[- ]?to[- ]?real|sim2real|system identification)\b/i.test(blob)
+      );
+    case "implementations":
+      return (
+        item.kind === "repo" ||
+        Boolean(item.code) ||
+        tags.some((t) => ["Dataset", "Checkpoints", "Reproduction", "LeRobot"].includes(t)) ||
+        /\b(github|dataset|datasets|checkpoint|checkpoints|weights|reproduc|lerobot|openpi|openvla)\b/i.test(blob)
+      );
+    default:
+      return true;
+  }
+}
+
 export const RANK_VIEW_KEYS = new Set([
   "monthly_top",
   "yearly_top",
@@ -202,11 +322,14 @@ export function prepareCorpus(baseItems: ResearchItem[], userState: UserState, m
   const out: ResearchItem[] = [];
 
   for (const item of [...custom, ...baseItems]) {
-    if (!item || !item.id || seen.has(item.id)) continue;
+    if (!item || !item.id || seen.has(item.id) || !isEnglishItemText(item)) continue;
     seen.add(item.id);
     const blob = [
       item.title,
       (item.authors || []).join(" "),
+      (item.institutions || []).join(" "),
+      (item.labs || []).join(" "),
+      (item.regions || []).join(" "),
       item.abstract,
       item.venue,
       (item.categories || []).join(" "),
@@ -216,6 +339,8 @@ export function prepareCorpus(baseItems: ResearchItem[], userState: UserState, m
       (item.tracks || []).join(" "),
       (item.domains || []).join(" "),
       (item.sources || []).join(" "),
+      item.url,
+      item.code,
     ]
       .filter(Boolean)
       .join(" ")
@@ -277,6 +402,8 @@ export function filterAndSortItems(
   for (const item of allItems) {
     const u = getItemMeta(item.id);
     if (state.domain && !(item.domains || []).includes(state.domain)) continue;
+    if (state.region && !(item.regions || []).includes(state.region)) continue;
+    if (state.stream && !matchesStream(item, state.stream)) continue;
     if (state.scope && !(item.tracks || []).includes(state.scope)) continue;
     if (state.kind && item.kind !== state.kind) continue;
     if (state.source && !(item.sources || []).includes(state.source)) continue;

@@ -1,16 +1,16 @@
 {
   "site": {
-    "title": "Research Radar",
-    "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
-    "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
+    "title": "Physical AI Research Intelligence",
+    "subtitle": "Research library · Global coverage",
+    "eyebrow": "PHYSICAL AI RESEARCH INTELLIGENCE",
     "new_days": 7,
-    "max_items": 750
+    "max_items": 850
   },
   "tracks": [
     {
       "id": "robot-learning",
       "name": "Robot Learning & Embodied AI",
-      "description": "Manipulation, VLAs, imitation learning, diffusion/flow/IMLE policies, dexterous & humanoid robotics.",
+      "description": "Manipulation, VLAs (RDT, X-VLA, OpenVLA, pi0), imitation learning, diffusion/flow/IMLE policies, dexterous & humanoid robotics.",
       "categories": [
         "cs.RO"
       ],
@@ -53,8 +53,14 @@
         "pi0.5",
         "π0",
         "π0.5",
+        "openpi",
         "openvla",
         "rt-2",
+        "rdt",
+        "rdt-1b",
+        "x-vla",
+        "xvla",
+        "gr00t",
         "online adaptation",
         "action generation",
         "embodied reasoning",
@@ -70,7 +76,21 @@
         "cross-embodiment",
         "libero",
         "robocasa",
-        "calvin"
+        "calvin",
+        "tsinghua",
+        "shanghai ai lab",
+        "baai",
+        "xiaomi",
+        "unitree",
+        "google deepmind",
+        "nvidia",
+        "physical intelligence",
+        "stanford",
+        "eth zurich",
+        "tu munich",
+        "oxford",
+        "reproduction",
+        "checkpoints"
       ]
     },
     {
@@ -114,13 +134,16 @@
         "low-rank adaptation",
         "lora",
         "bert",
-        "gpt-3"
+        "gpt-3",
+        "robobrain",
+        "emu3",
+        "gemini robotics"
       ]
     },
     {
       "id": "rl-control-sim",
       "name": "RL, Control & Simulation",
-      "description": "Reinforcement learning, policy optimization, MPC, physics simulators, Isaac Lab, MuJoCo, and digital twins.",
+      "description": "Reinforcement learning (PPO, SAC, Offline RL, Model-based RL), MPC, MuJoCo, Isaac Lab, and domain randomisation.",
       "categories": [
         "cs.LG",
         "cs.SY",
@@ -140,9 +163,11 @@
         "optimal control",
         "mujoco",
         "isaac",
+        "isaac lab",
         "physics simulation",
         "digital twin",
         "domain randomization",
+        "domain randomisation",
         "residual policy",
         "implicit maximum likelihood",
         "imle",
@@ -153,7 +178,11 @@
         "system identification",
         "dynamics transfer",
         "control barrier",
-        "simulator"
+        "simulator",
+        "legged_gym",
+        "rsl_rl",
+        "dm_control",
+        "unitree_rl"
       ]
     }
   ],
@@ -163,18 +192,18 @@
     "Sim-to-Real & Lab",
     "Implement Next"
   ],
-  "generated_at": "2026-12-02 06:45 UTC",
+  "generated_at": "2026-12-02 07:28 UTC",
   "generated_date": "2026-12-02",
-  "total_items": 750,
+  "total_items": 850,
   "source_counts": {
-    "HF Daily": 132,
-    "arXiv": 635,
-    "Conference / Index": 235,
-    "GitHub": 40,
+    "HF Daily": 155,
+    "arXiv": 704,
+    "Conference / Index": 233,
+    "GitHub": 73,
     "Manual": 1
   },
   "kind_counts": {
-    "paper": 710,
-    "repo": 40
+    "paper": 777,
+    "repo": 73
   }
 }

@@ -30,7 +30,30 @@ ITEMS_PATH = DATA_DIR / "items.json"
 META_PATH = DATA_DIR / "meta.json"
 MANUAL_PATH = DATA_DIR / "manual_items.json"
 
-UA = "ResearchRadar/1.0 (+https://github.com; python-urllib)"
+UA = "PhysicalAIResearchIntelligence/1.0 (https://github.com/Jamsheerhussaink/research-explorer)"
+
+NON_ENGLISH_SCRIPT_RE = re.compile(
+    r"[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af\u0400-\u04ff\u0600-\u06ff\u0e00-\u0e7f\u0900-\u097f]"
+)
+
+
+def is_english_text(*texts: str) -> bool:
+    """Reject strings containing non-English scripts (CJK, Cyrillic, Arabic, etc.) so UI & items stay 100% English."""
+    combined = " ".join(t for t in texts if t)
+    return not bool(NON_ENGLISH_SCRIPT_RE.search(combined))
+
+
+def is_english_item(item: dict[str, Any]) -> bool:
+    lang = (item.get("language") or "").strip().lower()
+    # In GitHub items, `language` holds the programming language (e.g., Python/C++), so only check natural language when source == openalex
+    if item.get("source") == "openalex" and lang and lang != "en":
+        return False
+    return is_english_text(
+        str(item.get("title") or ""),
+        str(item.get("abstract") or item.get("summary") or ""),
+        str(item.get("venue") or ""),
+        " ".join(str(k) for k in (item.get("keywords") or [])),
+    )
 
 
 def http_get(url: str, timeout: int = 20) -> bytes:
@@ -146,6 +169,8 @@ def fetch_arxiv_rss(cfg: dict[str, Any], tracks: list[dict[str, Any]], include_u
 
             abstract = clean_text(re.sub(r"^arXiv:\S+\s+Announce Type:\s*\S+\s*Abstract:\s*", "", desc, flags=re.I))
             text_blob = f"{title}\n{abstract}"
+            if not is_english_text(title, abstract):
+                continue
 
             # Keep cs.RO papers matching robotics keywords (or when include_unmatched);
             # filter broader categories (cs.LG, cs.CV, cs.AI, cs.SY) strictly by track keywords.
@@ -180,7 +205,7 @@ def _parse_hf_entries(data: list[dict[str, Any]]) -> list[dict[str, Any]]:
         arxiv_id = str(paper.get("id") or "").strip()
         title = clean_text(paper.get("title") or entry.get("title") or "")
         summary = clean_text(paper.get("summary") or entry.get("summary") or "")
-        if not title:
+        if not title or not is_english_text(title, summary):
             continue
         authors = [a.get("name", "").strip() for a in (paper.get("authors") or []) if a.get("name")]
         pub = parse_date(paper.get("submittedOnDailyAt") or paper.get("publishedAt") or entry.get("publishedAt") or "")
@@ -234,6 +259,15 @@ def fetch_hf_daily(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                 results.extend(_parse_hf_entries(data))
         except Exception as exc:
             print(f"[warn] HuggingFace Daily Papers ({url}) failed: {exc}", file=sys.stderr)
+
+    for aid in src.get("featured_arxiv_ids") or []:
+        url = f"https://huggingface.co/api/papers/{urllib.parse.quote(str(aid).strip())}"
+        try:
+            paper = json.loads(http_get(url, timeout=15))
+            if isinstance(paper, dict) and paper.get("title"):
+                results.extend(_parse_hf_entries([{"paper": paper}]))
+        except Exception as exc:
+            print(f"[warn] HuggingFace featured paper {aid} failed: {exc}", file=sys.stderr)
     return results
 
 
@@ -251,22 +285,38 @@ def _reconstruct_abstract(inv: dict[str, list[int]] | None) -> str:
 def _parse_openalex_works(works: list[dict[str, Any]], tracks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for w in works:
+        lang = (w.get("language") or "").strip().lower()
+        if lang and lang != "en":
+            continue
         title = clean_text(w.get("title") or w.get("display_name") or "")
         if not title:
             continue
         abstract = _reconstruct_abstract(w.get("abstract_inverted_index"))
-        if not matches_any_track(f"{title}\n{abstract}", tracks):
+        if not is_english_text(title, abstract):
             continue
         authors = [
             (au.get("author") or {}).get("display_name", "").strip()
             for au in (w.get("authorships") or [])
             if (au.get("author") or {}).get("display_name")
         ]
+        institutions: list[str] = []
+        countries: list[str] = []
+        for au in (w.get("authorships") or []):
+            for inst in (au.get("institutions") or []):
+                name = (inst.get("display_name") or "").strip()
+                cc = (inst.get("country_code") or "").strip().upper()
+                if name and name not in institutions and is_english_text(name):
+                    institutions.append(name)
+                if cc and cc not in countries:
+                    countries.append(cc)
+
+        if not matches_any_track(f"{title}\n{abstract}\n{' '.join(institutions)}", tracks):
+            continue
         pub = parse_date(w.get("publication_date") or "")
         prim = w.get("primary_location") or {}
         src_info = prim.get("source") or {}
         venue = (src_info.get("display_name") or "").strip()
-        if venue.lower() in ("arxiv (cornell university)", "arxiv"):
+        if venue.lower() in ("arxiv (cornell university)", "arxiv") or not is_english_text(venue):
             venue = ""
         landing = prim.get("landing_page_url") or (w.get("open_access") or {}).get("oa_url") or w.get("id") or ""
         pdf = prim.get("pdf_url") or (w.get("best_oa_location") or {}).get("pdf_url") or ""
@@ -278,11 +328,13 @@ def _parse_openalex_works(works: list[dict[str, Any]], tracks: list[dict[str, An
                 arxiv_id = m.group(1)
                 break
 
-        keywords = [kw.get("display_name", "") for kw in (w.get("keywords") or []) if kw.get("display_name")]
+        keywords = [kw.get("display_name", "") for kw in (w.get("keywords") or []) if kw.get("display_name") and is_english_text(kw.get("display_name", ""))]
         results.append({
             "kind": "paper",
             "title": title,
             "authors": authors,
+            "institutions": institutions[:8],
+            "countries": countries[:5],
             "abstract": abstract,
             "published": pub,
             "updated": pub,
@@ -292,6 +344,7 @@ def _parse_openalex_works(works: list[dict[str, Any]], tracks: list[dict[str, An
             "url": f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else landing,
             "pdf": pdf or (f"https://arxiv.org/pdf/{arxiv_id}" if arxiv_id else ""),
             "venue": venue,
+            "language": lang or "en",
             "citations": int(w.get("cited_by_count") or 0),
             "keywords": keywords[:8],
             "categories": [],
@@ -307,14 +360,18 @@ def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[di
     from_date = src.get("from_date", "2025-01-01")
     to_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     queries = src.get("queries") or []
+    lab_queries = src.get("lab_queries") or []
     all_time_queries = src.get("all_time_queries") or []
     results: list[dict[str, Any]] = []
 
     query_specs = [
-        (q, f"title_and_abstract.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},has_abstract:true", "publication_date:desc", per_query)
+        (q, f"title_and_abstract.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},language:en,has_abstract:true", "publication_date:desc", per_query)
         for q in queries
     ] + [
-        (q, f"title_and_abstract.search:{q},to_publication_date:{to_date},has_abstract:true", "cited_by_count:desc", 10)
+        (q, f"default.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},language:en,has_abstract:true", "publication_date:desc", 15)
+        for q in lab_queries
+    ] + [
+        (q, f"title_and_abstract.search:{q},to_publication_date:{to_date},language:en,has_abstract:true", "cited_by_count:desc", 10)
         for q in all_time_queries
     ]
 
@@ -330,8 +387,41 @@ def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[di
             results.extend(_parse_openalex_works(payload.get("results") or [], tracks))
         except Exception as exc:
             print(f"[warn] OpenAlex query '{q}' failed: {exc}", file=sys.stderr)
-        time.sleep(0.3)
+            if "429" in str(exc):
+                print("[warn] OpenAlex quota reached; stopping remaining OpenAlex queries gracefully.", file=sys.stderr)
+                break
+        time.sleep(0.35)
     return results
+
+
+def _repo_to_item(repo: dict[str, Any]) -> dict[str, Any]:
+    full_name = repo.get("full_name") or ""
+    html_url = repo.get("html_url") or ""
+    desc = clean_text(repo.get("description") or "")
+    pushed = parse_date(repo.get("pushed_at") or repo.get("created_at") or "")
+    homepage = (repo.get("homepage") or "").strip()
+    topics = [t for t in (repo.get("topics") or []) if isinstance(t, str) and is_english_text(t)]
+    owner = (repo.get("owner") or {}).get("login") or ""
+    lang = repo.get("language") or ""
+    stars = int(repo.get("stargazers_count") or 0)
+
+    return {
+        "kind": "repo",
+        "title": full_name,
+        "authors": [owner] if owner else [],
+        "abstract": desc or f"Open-source robotics & Physical AI implementation ({full_name}).",
+        "published": pushed,
+        "updated": pushed,
+        "source": "github",
+        "sources": ["GitHub"],
+        "url": html_url,
+        "code": html_url,
+        "project": homepage if homepage.startswith("http") else "",
+        "stars": stars,
+        "language": lang,
+        "keywords": topics,
+        "categories": [lang] if lang else [],
+    }
 
 
 def fetch_github(cfg: dict[str, Any]) -> list[dict[str, Any]]:
@@ -340,7 +430,21 @@ def fetch_github(cfg: dict[str, Any]) -> list[dict[str, Any]]:
         return []
     per_query = int(src.get("per_query", 12))
     queries = src.get("queries") or []
+    featured_repos = src.get("featured_repos") or []
     results: list[dict[str, Any]] = []
+    seen_slugs: set[str] = set()
+
+    for slug in featured_repos:
+        url = f"https://api.github.com/repos/{slug}"
+        try:
+            repo = json.loads(http_get(url, timeout=15))
+            full_name = repo.get("full_name") or ""
+            desc = clean_text(repo.get("description") or "")
+            if full_name and is_english_text(full_name, desc):
+                seen_slugs.add(full_name.lower())
+                results.append(_repo_to_item(repo))
+        except Exception as exc:
+            print(f"[warn] GitHub featured repo '{slug}' failed: {exc}", file=sys.stderr)
 
     for q in queries:
         params = urllib.parse.urlencode({
@@ -358,36 +462,14 @@ def fetch_github(cfg: dict[str, Any]) -> list[dict[str, Any]]:
 
         for repo in payload.get("items") or []:
             full_name = repo.get("full_name") or ""
-            html_url = repo.get("html_url") or ""
             desc = clean_text(repo.get("description") or "")
-            if not full_name:
+            if not full_name or full_name.lower() in seen_slugs or not is_english_text(full_name, desc):
                 continue
-            pushed = parse_date(repo.get("pushed_at") or repo.get("created_at") or "")
-            homepage = (repo.get("homepage") or "").strip()
             topics = [t for t in (repo.get("topics") or []) if isinstance(t, str)]
             if not matches_any_track(f"{full_name} {desc} {' '.join(topics)}", cfg.get("tracks", [])):
                 continue
-            owner = (repo.get("owner") or {}).get("login") or ""
-            lang = repo.get("language") or ""
-            stars = int(repo.get("stargazers_count") or 0)
-
-            results.append({
-                "kind": "repo",
-                "title": full_name,
-                "authors": [owner] if owner else [],
-                "abstract": desc or f"Open-source repository {full_name}.",
-                "published": pushed,
-                "updated": pushed,
-                "source": "github",
-                "sources": ["GitHub"],
-                "url": html_url,
-                "code": html_url,
-                "project": homepage if homepage.startswith("http") else "",
-                "stars": stars,
-                "language": lang,
-                "keywords": topics,
-                "categories": [lang] if lang else [],
-            })
+            seen_slugs.add(full_name.lower())
+            results.append(_repo_to_item(repo))
     return results
 
 
@@ -422,6 +504,8 @@ def merge_items(existing: list[dict[str, Any]], incoming: list[dict[str, Any]], 
 
     def upsert(raw_item: dict[str, Any]) -> None:
         item = dict(raw_item)
+        if not is_english_item(item):
+            return
         item_id = item.get("id") or make_stable_id(item)
         item["id"] = item_id
         nt = norm_title(item.get("title", ""))
@@ -451,6 +535,8 @@ def merge_items(existing: list[dict[str, Any]], incoming: list[dict[str, Any]], 
             cur["categories"] = list(dict.fromkeys((cur.get("categories") or []) + (item.get("categories") or [])))
             cur["keywords"] = list(dict.fromkeys((cur.get("keywords") or []) + (item.get("keywords") or [])))
             cur["sources"] = list(dict.fromkeys((cur.get("sources") or []) + (item.get("sources") or [])))
+            cur["institutions"] = list(dict.fromkeys((cur.get("institutions") or []) + (item.get("institutions") or [])))
+            cur["countries"] = list(dict.fromkeys((cur.get("countries") or []) + (item.get("countries") or [])))
             if item.get("published") and item["published"] > (cur.get("published") or ""):
                 cur["updated"] = item["published"]
             if item.get("source") == "manual":

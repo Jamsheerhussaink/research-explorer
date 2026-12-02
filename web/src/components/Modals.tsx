@@ -219,7 +219,7 @@ export function BackupDialog({
           <Button variant="outline" onClick={onExportMd}>
             Download Study Digest (.md)
           </Button>
-          <label className="inline-flex h-9 items-center justify-center rounded-full border border-input bg-background px-4 py-2 text-sm font-medium cursor-pointer hover:bg-accent">
+          <label className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3.5 py-2 text-sm font-medium cursor-pointer hover:bg-accent">
             Import Backup (.json)
             <input type="file" accept=".json,application/json" onChange={handleImport} className="hidden" />
           </label>

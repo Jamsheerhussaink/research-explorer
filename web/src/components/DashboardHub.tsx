@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DOMAIN_OPTIONS, MONTH_NAMES, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
@@ -26,7 +25,7 @@ interface DashboardHubProps {
 }
 
 const VIEW_LABELS: Record<string, string> = {
-  newest: "Filtered Selection",
+  newest: "Latest Feed",
   popular: "Most Popular",
   monthly_top: "Monthly Top",
   yearly_top: "Yearly Top",
@@ -122,23 +121,20 @@ export function DashboardHub({
     {
       mode: activeMode === "newest" ? "" : activeMode,
       metricMode: activeMode,
-      featured: true,
-      title: `${VIEW_LABELS[activeMode] || "Filtered Selection"} · Top 10`,
+      title: `${VIEW_LABELS[activeMode] || "Latest Feed"} · Top 10`,
       sub: selPeriod,
       list: dynList,
     },
     {
       mode: "all_time",
       metricMode: "all_time",
-      featured: false,
       title: "All-Time Best · Top 10",
-      sub: `${domain || "All categories"} · Citations & landmarks`,
+      sub: `${domain || "All categories"} · Highest impact`,
       list: allTime10,
     },
     {
       mode: "trending",
       metricMode: "trending",
-      featured: false,
       title: "Monthly Trending · Top 10",
       sub: `${domain || "All categories"} · Last 30–45 days`,
       list: monthlyTrending10,
@@ -151,147 +147,158 @@ export function DashboardHub({
   }
 
   return (
-    <section id="dashboard" className="pb-10 scroll-mt-20">
-      {/* TOP CATEGORY PILLS */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-7" aria-label="Research categories">
-        <Button
-          variant={domain === "" ? "default" : "outline"}
-          className="h-9 px-4 font-semibold"
+    <section id="dashboard" className="pb-12 scroll-mt-20">
+      {/* CLEAN UNDERLINED CATEGORY TABS ABOVE DASHBOARD */}
+      <nav
+        aria-label="Research categories"
+        className="flex flex-wrap items-center justify-center gap-1 sm:gap-5 border-b border-border mb-7"
+      >
+        <button
+          type="button"
           onClick={() => onDomainChange("")}
+          className={cn(
+            "inline-flex items-center gap-1.5 border-b-2 px-2.5 pb-2.5 pt-1 text-sm transition-colors -mb-px",
+            domain === ""
+              ? "border-primary font-semibold text-foreground"
+              : "border-transparent font-medium text-muted-foreground hover:text-foreground"
+          )}
         >
           <span>All</span>
-          <span className="font-mono text-[11px] opacity-75">{allItems.length}</span>
-        </Button>
-        {DOMAIN_OPTIONS.map((d) => (
-          <Button
-            key={d}
-            variant={domain === d ? "default" : "outline"}
-            className="h-9 px-4 font-semibold"
-            onClick={() => onDomainChange(d)}
-          >
-            <span>{d}</span>
-            <span className="font-mono text-[11px] opacity-75">{domainCounts.get(d) || 0}</span>
-          </Button>
-        ))}
-      </div>
+          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{allItems.length}</span>
+        </button>
 
-      {/* CENTERED DASHBOARD HUB */}
-      <Card className="p-6 sm:p-7">
-        <div className="flex flex-col items-center text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold tracking-tight">Dashboard</h1>
-          <p className="mt-2 text-xs sm:text-sm text-muted-foreground font-mono">
-            {stats.total} tracked · {stats.rated} rated · {stats.withCode} with open code · {stats.recent} new this week
-          </p>
-
-          {/* FEED DROPDOWN + YEAR & MONTH PICKERS */}
-          <div className="mt-5 mb-6 flex flex-wrap items-center justify-center gap-2.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 pl-3.5 pr-1.5 py-1">
-              <span className="text-[10.5px] font-mono uppercase tracking-wider text-muted-foreground">Feed</span>
-              <Select
-                value={activeMode === "newest" ? "latest" : activeMode}
-                onValueChange={(v) => onViewChange(v === "latest" ? "" : v)}
-              >
-                <SelectTrigger className="h-7 w-[148px] rounded-full border-0 bg-primary text-primary-foreground hover:bg-primary/90 font-semibold text-xs">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="latest">Latest Feed</SelectItem>
-                  <SelectItem value="popular">Most Popular</SelectItem>
-                  <SelectItem value="monthly_top">Monthly Top</SelectItem>
-                  <SelectItem value="yearly_top">Yearly Top</SelectItem>
-                  <SelectItem value="rated">Most Rated</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <Select value={year || "all"} onValueChange={(v) => onYearChange(v === "all" ? "" : v)}>
-              <SelectTrigger className="h-9 w-[132px] rounded-full font-mono text-xs">
-                <SelectValue placeholder="All years" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All years</SelectItem>
-                {yearOptions.map(([y, cnt]) => (
-                  <SelectItem key={y} value={y}>
-                    {y} ({cnt})
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-
-            <Select value={month || "all"} onValueChange={(v) => onMonthChange(v === "all" ? "" : v)}>
-              <SelectTrigger className="h-9 w-[160px] rounded-full font-mono text-xs">
-                <SelectValue placeholder="All months" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All months</SelectItem>
-                {MONTH_NAMES.map((name, idx) => {
-                  const code = String(idx + 1).padStart(2, "0");
-                  const cnt = monthCounts.get(code) || 0;
-                  return (
-                    <SelectItem key={code} value={code}>
-                      {code} · {name}
-                      {cnt ? ` (${cnt})` : ""}
-                    </SelectItem>
-                  );
-                })}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        {/* 3 TOP 10 LISTS */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-          {topCards.map((card) => (
-            <div
-              key={card.title}
+        {DOMAIN_OPTIONS.map((d) => {
+          const active = domain === d;
+          return (
+            <button
+              key={d}
+              type="button"
+              onClick={() => onDomainChange(d)}
               className={cn(
-                "rounded-xl border border-border/80 bg-muted/40 p-4 flex flex-col gap-2.5",
-                card.featured && "md:col-span-2 xl:col-span-1"
+                "inline-flex items-center gap-1.5 border-b-2 px-2.5 pb-2.5 pt-1 text-sm transition-colors -mb-px",
+                active
+                  ? "border-primary font-semibold text-foreground"
+                  : "border-transparent font-medium text-muted-foreground hover:text-foreground"
               )}
             >
-              <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-border/70">
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold tracking-tight truncate">{card.title}</h2>
-                  <p className="text-[11px] font-mono text-muted-foreground truncate mt-0.5">{card.sub}</p>
-                </div>
-                <Button
-                  variant="link"
-                  size="sm"
-                  className="h-auto p-0 shrink-0 whitespace-nowrap"
-                  onClick={() => onViewAllRank(card.mode)}
-                >
-                  View all <ArrowRight className="h-3 w-3" />
-                </Button>
-              </div>
+              <span>{d}</span>
+              <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{domainCounts.get(d) || 0}</span>
+            </button>
+          );
+        })}
+      </nav>
 
-              <div className="flex flex-col gap-1.5">
-                {card.list.length ? (
-                  card.list.map((it, idx) => (
-                    <button
-                      key={it.id}
-                      type="button"
-                      onClick={() => onSelectItem(it)}
-                      className="grid grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2 rounded-lg border border-transparent bg-background px-2.5 py-1.5 text-left transition-colors hover:border-border hover:bg-accent"
-                    >
-                      <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-xs font-medium truncate">{it.title}</span>
-                      <span className="rounded-full border border-border/80 bg-muted/70 px-2 py-0.5 font-mono text-[10px] tabular-nums whitespace-nowrap">
-                        {formatMetricBadge(it, card.metricMode)}
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <p className="py-4 text-center text-xs text-muted-foreground">
-                    No matching items in this slice.
-                  </p>
-                )}
-              </div>
-            </div>
-          ))}
+      {/* CLEAN EDITORIAL HEADER + COMPACT SELECTORS */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
+            {domain || "Research"} Dashboard
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {stats.total.toLocaleString()} papers &amp; repos · {stats.rated.toLocaleString()} community rated ·{" "}
+            {stats.withCode.toLocaleString()} with open code · {stats.recent.toLocaleString()} added this week
+          </p>
         </div>
-      </Card>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Select
+            value={activeMode === "newest" ? "latest" : activeMode}
+            onValueChange={(v) => onViewChange(v === "latest" ? "" : v)}
+          >
+            <SelectTrigger aria-label="Feed ranking" className="h-9 w-[148px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="latest">Latest Feed</SelectItem>
+              <SelectItem value="popular">Most Popular</SelectItem>
+              <SelectItem value="monthly_top">Monthly Top</SelectItem>
+              <SelectItem value="yearly_top">Yearly Top</SelectItem>
+              <SelectItem value="rated">Most Rated</SelectItem>
+            </SelectContent>
+          </Select>
+
+          <Select value={year || "all"} onValueChange={(v) => onYearChange(v === "all" ? "" : v)}>
+            <SelectTrigger aria-label="Filter year" className="h-9 w-[124px]">
+              <SelectValue placeholder="All years" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All years</SelectItem>
+              {yearOptions.map(([y, cnt]) => (
+                <SelectItem key={y} value={y}>
+                  {y} ({cnt})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+
+          <Select value={month || "all"} onValueChange={(v) => onMonthChange(v === "all" ? "" : v)}>
+            <SelectTrigger aria-label="Filter month" className="h-9 w-[148px]">
+              <SelectValue placeholder="All months" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All months</SelectItem>
+              {MONTH_NAMES.map((name, idx) => {
+                const code = String(idx + 1).padStart(2, "0");
+                const cnt = monthCounts.get(code) || 0;
+                return (
+                  <SelectItem key={code} value={code}>
+                    {code} · {name}
+                    {cnt ? ` (${cnt})` : ""}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* 3 CLEAN EDITORIAL TOP 10 LEADERBOARDS */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {topCards.map((card) => (
+          <Card key={card.title} className="overflow-hidden flex flex-col">
+            <div className="flex items-start justify-between gap-2 px-4 py-3 border-b border-border bg-muted/30">
+              <div className="min-w-0">
+                <h2 className="text-sm font-semibold tracking-tight text-foreground truncate">{card.title}</h2>
+                <p className="text-xs text-muted-foreground truncate mt-0.5">{card.sub}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onViewAllRank(card.mode)}
+                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4 shrink-0 whitespace-nowrap pt-0.5"
+              >
+                View all <ArrowRight className="h-3 w-3" />
+              </button>
+            </div>
+
+            <div className="divide-y divide-border/60 flex-1">
+              {card.list.length ? (
+                card.list.map((it, idx) => (
+                  <button
+                    key={it.id}
+                    type="button"
+                    onClick={() => onSelectItem(it)}
+                    className="group grid w-full grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 px-4 py-2.5 text-left transition-colors hover:bg-muted/45"
+                  >
+                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="text-[13px] font-medium text-foreground group-hover:text-primary truncate">
+                      {it.title}
+                    </span>
+                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground whitespace-nowrap">
+                      {formatMetricBadge(it, card.metricMode)}
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <p className="py-8 px-4 text-center text-xs text-muted-foreground">
+                  No matching items in this selection.
+                </p>
+              )}
+            </div>
+          </Card>
+        ))}
+      </div>
     </section>
   );
 }

@@ -1,10 +1,10 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Contrast, Menu, Plus, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Menu, Moon, Plus, Search, SlidersHorizontal, Sun, X } from "lucide-react";
 import { AnalyticsSections } from "@/components/AnalyticsSections";
 import { DashboardHub } from "@/components/DashboardHub";
+import { GlobalStreams } from "@/components/GlobalStreams";
 import { AddItemDialog, BackupDialog } from "@/components/Modals";
 import { PaperCard } from "@/components/PaperCard";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,8 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import {
   MONTH_NAMES,
   RANK_VIEW_KEYS,
+  REGION_OPTIONS,
+  RESEARCH_STREAMS,
   STATUS_LABELS,
   buildVocabulary,
   downloadBlob,
@@ -30,6 +32,8 @@ const INITIAL_FILTER: FilterState = {
   q3: "",
   mode: "and",
   domain: "",
+  region: "",
+  stream: "",
   scope: "",
   kind: "",
   source: "",
@@ -56,6 +60,8 @@ function readInitialQuery(): FilterState {
     q3: p.get("q3") || "",
     mode: p.get("mode") === "or" ? "or" : "and",
     domain: p.get("domain") || "",
+    region: p.get("region") || "",
+    stream: p.get("stream") || "",
     scope: p.get("scope") || "",
     kind: p.get("kind") || "",
     source: p.get("source") || "",
@@ -88,6 +94,8 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
+  const [showAllTags, setShowAllTags] = useState(false);
   const [expandedIds, setExpandedIds] = useState<Set<string>>(() => new Set());
 
   const {
@@ -140,6 +148,8 @@ export default function App() {
     if (filter.q3) p.set("q3", filter.q3);
     if (filter.mode !== "and") p.set("mode", filter.mode);
     if (filter.domain) p.set("domain", filter.domain);
+    if (filter.region) p.set("region", filter.region);
+    if (filter.stream) p.set("stream", filter.stream);
     if (filter.scope) p.set("scope", filter.scope);
     if (filter.kind) p.set("kind", filter.kind);
     if (filter.source) p.set("source", filter.source);
@@ -232,16 +242,18 @@ export default function App() {
     const sourceCounts = new Map<string, number>();
     for (const item of allItems) {
       for (const t of item.tags || []) topicCounts.set(t, 0);
-      for (const s of [...(item.sources || []), item.venue].filter(Boolean) as string[]) sourceCounts.set(s, 0);
+      for (const s of [...(item.sources || []), item.venue].filter(Boolean) as string[]) {
+        if (s.length <= 28) sourceCounts.set(s, 0);
+      }
     }
     for (const item of baseForTags) {
       for (const t of item.tags || []) topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
       for (const s of [...(item.sources || []), item.venue].filter(Boolean) as string[]) {
-        sourceCounts.set(s, (sourceCounts.get(s) || 0) + 1);
+        if (s.length <= 28) sourceCounts.set(s, (sourceCounts.get(s) || 0) + 1);
       }
     }
-    const topics = [...topicCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 28);
-    const sources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 12);
+    const topics = [...topicCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 24);
+    const sources = [...sourceCounts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
     return { topics, sources };
   }, [allItems, baseForTags]);
 
@@ -343,7 +355,8 @@ export default function App() {
     trending: "Monthly Trending",
     rated: "Most Rated",
   };
-  const feedHeading = `${filter.domain || "All Research"} · ${
+  const activeStreamObj = RESEARCH_STREAMS.find((s) => s.id === filter.stream);
+  const feedHeading = `${filter.domain || activeStreamObj?.title || filter.region || "All Research"} · ${
     viewLabels[filter.link] || (filter.status ? STATUS_LABELS[filter.status] || filter.status : "Latest Feed")
   }`;
 
@@ -352,6 +365,8 @@ export default function App() {
   if (filter.q2) activeChips.push({ key: "q2", label: `Search 2: ${filter.q2}` });
   if (filter.q3) activeChips.push({ key: "q3", label: `Search 3: ${filter.q3}` });
   if (filter.domain) activeChips.push({ key: "domain", label: `Category: ${filter.domain}` });
+  if (filter.region) activeChips.push({ key: "region", label: `Region: ${filter.region}` });
+  if (filter.stream) activeChips.push({ key: "stream", label: `Stream: ${activeStreamObj?.title || filter.stream}` });
   if (filter.scope) activeChips.push({ key: "scope", label: `Track: ${filter.scope}` });
   if (filter.kind) activeChips.push({ key: "kind", label: `Kind: ${filter.kind}` });
   if (filter.source) activeChips.push({ key: "source", label: `Source: ${filter.source}` });
@@ -367,42 +382,59 @@ export default function App() {
   for (const t of filter.tags) activeChips.push({ key: "tag", val: t, label: `Tag: ${t}` });
 
   const quickPills = [
-    { key: "", label: "Latest" },
-    { key: "status:new", label: "New" },
-    { key: "link:popular", label: "Most Popular" },
-    { key: "link:monthly_top", label: "Monthly Top" },
-    { key: "link:yearly_top", label: "Yearly Top" },
-    { key: "link:rated", label: "Most Rated" },
-    { key: "status:to_read", label: "To Read" },
-    { key: "status:reading", label: "Reading" },
-    { key: "status:read", label: "Read" },
-    { key: "status:implemented", label: "Implemented" },
-    { key: "link:starred", label: "Starred ★" },
-    { key: "link:notes", label: "Has Notes" },
+    { key: "", label: "Latest", group: "feed" },
+    { key: "status:new", label: "New", group: "feed" },
+    { key: "link:popular", label: "Most Popular", group: "feed" },
+    { key: "link:monthly_top", label: "Monthly Top", group: "feed" },
+    { key: "link:yearly_top", label: "Yearly Top", group: "feed" },
+    { key: "link:rated", label: "Most Rated", group: "feed" },
+    { key: "status:to_read", label: "To Read", group: "study" },
+    { key: "status:reading", label: "Reading", group: "study" },
+    { key: "status:read", label: "Read", group: "study" },
+    { key: "status:implemented", label: "Implemented", group: "study" },
+    { key: "link:starred", label: "Starred", group: "study" },
+    { key: "link:notes", label: "Notes", group: "study" },
   ];
   const rankLinks = new Set(["monthly_top", "yearly_top", "all_time", "trending", "popular", "rated", "starred", "notes"]);
   const currentQuick = filter.status ? `status:${filter.status}` : rankLinks.has(filter.link) ? `link:${filter.link}` : "";
+  const advancedCount = [
+    filter.q2,
+    filter.q3,
+    filter.region,
+    filter.stream,
+    filter.scope,
+    filter.kind,
+    filter.source,
+    filter.topic,
+    filter.method,
+    filter.collection,
+    filter.link && !rankLinks.has(filter.link) ? filter.link : "",
+  ].filter(Boolean).length;
+  const advancedOpen = showAdvancedFilters || advancedCount > 0;
+  const displayedTopics = showAllTags ? tagCloud.topics : tagCloud.topics.slice(0, 10);
+  const displayedSources = showAllTags ? tagCloud.sources : tagCloud.sources.slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       {/* STICKY TOPBAR */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-7 py-3">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
+        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-7">
           <div className="flex items-center gap-3 min-w-0">
             <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
               <SheetTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Open navigation menu" title="Menu">
+                <Button variant="ghost" size="icon" aria-label="Open navigation menu" title="Menu">
                   <Menu className="h-4 w-4" />
                 </Button>
               </SheetTrigger>
               <SheetContent>
                 <SheetHeader>
-                  <SheetTitle>Menu</SheetTitle>
+                  <SheetTitle>Navigation</SheetTitle>
                 </SheetHeader>
-                <nav className="mt-4 flex flex-col gap-1">
-                  <div className="px-3 pb-1 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">Workspace</div>
+                <nav className="mt-5 flex flex-col gap-1">
+                  <div className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Workspace</div>
                   {[
                     { href: "#dashboard", label: "Dashboard" },
+                    { href: "#streams", label: "Global Coverage" },
                     { href: "#search", label: "Explore & Feed" },
                     { href: "#learning", label: "Learning Queue" },
                     { href: "#taxonomy", label: "Taxonomy" },
@@ -411,12 +443,12 @@ export default function App() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setDrawerOpen(false)}
-                      className="rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                     >
                       {item.label}
                     </a>
                   ))}
-                  <div className="px-3 pt-4 pb-1 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">Analytics</div>
+                  <div className="px-3 pt-4 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Analytics</div>
                   {[
                     { href: "#topics", label: "Areas & Methods" },
                     { href: "#timeline", label: "Timeline" },
@@ -426,7 +458,7 @@ export default function App() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setDrawerOpen(false)}
-                      className="rounded-xl px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                      className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
                     >
                       {item.label}
                     </a>
@@ -435,28 +467,46 @@ export default function App() {
               </SheetContent>
             </Sheet>
 
-            <a href="#dashboard" className="text-[15.5px] font-bold tracking-tight whitespace-nowrap">
-              {meta.site?.title || "Research Radar"}
+            <a href="#dashboard" className="min-w-0">
+              <div className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight truncate text-foreground">
+                {meta.site?.title || "Physical AI Research Intelligence"}
+              </div>
+              <div className="hidden sm:block text-[11px] text-muted-foreground truncate">
+                {meta.site?.subtitle || "Research library · Global coverage"}
+              </div>
             </a>
-            <span className="hidden sm:inline font-mono text-[11.5px] text-muted-foreground truncate">
-              {meta.generated_at ? `Updated ${meta.generated_at}` : "Local Mode"}
-            </span>
+
+            <nav className="hidden xl:flex items-center gap-1 ml-4 pl-4 border-l border-border">
+              {[
+                { href: "#dashboard", label: "Dashboard" },
+                { href: "#streams", label: "Global Coverage" },
+                { href: "#search", label: "Explore" },
+                { href: "#learning", label: "Queue" },
+                { href: "#topics", label: "Analytics" },
+              ].map((nav) => (
+                <a
+                  key={nav.href}
+                  href={nav.href}
+                  className="rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+                >
+                  {nav.label}
+                </a>
+              ))}
+            </nav>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <div className="hidden md:flex items-center gap-1.5 mr-1">
-              <Badge variant="muted">{globalStats.total} tracked</Badge>
-              <Badge variant="muted">{globalStats.recent} new</Badge>
-              <Badge variant="muted">{globalStats.queue} queue</Badge>
-            </div>
+          <div className="flex items-center gap-1.5">
+            <span className="hidden xl:inline text-xs text-muted-foreground mr-2 tabular-nums">
+              {globalStats.total} papers{meta.generated_at ? ` · Updated ${meta.generated_at.slice(0, 10)}` : ""}
+            </span>
             <Button variant="outline" size="sm" onClick={() => setAddOpen(true)}>
               <Plus className="h-3.5 w-3.5" /> Add
             </Button>
-            <Button variant="outline" size="sm" onClick={() => setBackupOpen(true)}>
+            <Button variant="ghost" size="sm" onClick={() => setBackupOpen(true)}>
               Backup
             </Button>
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
               onClick={() => {
                 const out = filteredItems.map(({ _blob, _isNew, ...rest }) => ({
@@ -468,11 +518,11 @@ export default function App() {
             >
               JSON
             </Button>
-            <Button variant="outline" size="sm" onClick={exportMarkdownDigest}>
+            <Button variant="ghost" size="sm" onClick={exportMarkdownDigest}>
               MD
             </Button>
-            <Button variant="outline" size="icon" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle pure black/white theme">
-              <Contrast className="h-4 w-4" />
+            <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle light / dark theme">
+              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </Button>
           </div>
         </div>
@@ -480,7 +530,7 @@ export default function App() {
 
       <main className="mx-auto max-w-[1280px] px-4 sm:px-7 py-7">
         {loading ? (
-          <Card className="p-12 text-center font-mono text-sm text-muted-foreground">Loading research feed…</Card>
+          <Card className="p-12 text-center text-sm text-muted-foreground">Loading research feed…</Card>
         ) : loadError ? (
           <Card className="p-10 text-center text-sm text-muted-foreground">Could not load feed data: {loadError}</Card>
         ) : (
@@ -522,85 +572,100 @@ export default function App() {
               }}
             />
 
+            <GlobalStreams
+              allItems={allItems}
+              activeStream={filter.stream}
+              onSelectStream={(streamId) => {
+                patchFilter({ stream: streamId });
+                if (streamId) scrollToFeed();
+              }}
+            />
+
             {/* ONE UNIFIED EXPLORE & FEED FRAME */}
             <section id="search" className="pb-14 scroll-mt-20">
               <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-4 border-b border-border">
                 <div>
-                  <div className="font-mono text-[11px] uppercase tracking-widest text-muted-foreground">UNIFIED FEED</div>
-                  <h2 className="text-2xl font-bold tracking-tight">{feedHeading}</h2>
+                  <h2 className="text-xl font-semibold tracking-tight">{feedHeading}</h2>
+                  <p className="text-xs text-muted-foreground mt-0.5">Search across titles, authors, abstracts, and research methods</p>
                 </div>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">{filteredItems.length} matching</span>
+                <span className="font-mono text-xs tabular-nums text-muted-foreground">{filteredItems.length} results</span>
               </div>
 
-              {/* QUICK VIEW & LEARNING STATUS PILLS */}
-              <div className="flex flex-wrap gap-1.5 mb-3.5">
-                {quickPills.map((q) => (
-                  <Button
-                    key={q.key || "latest"}
-                    variant={currentQuick === q.key ? "default" : "secondary"}
-                    size="sm"
-                    onClick={() => {
-                      if (!q.key) {
-                        setFilter((prev) => ({
-                          ...prev,
-                          status: "",
-                          link: rankLinks.has(prev.link) ? "" : prev.link,
-                          sort: "newest",
-                          page: 1,
-                        }));
-                      } else if (q.key.startsWith("status:")) {
-                        patchFilter({ status: q.key.slice(7), link: rankLinks.has(filter.link) ? "" : filter.link });
-                      } else {
-                        const lk = q.key.slice(5);
-                        setFilter((prev) => ({
-                          ...prev,
-                          status: "",
-                          link: lk,
-                          sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
-                          year: lk === "yearly_top" && !prev.year ? defaultYear : prev.year,
-                          page: 1,
-                        }));
-                      }
-                    }}
-                  >
-                    {q.label}
-                  </Button>
+              {/* CLEAN SEGMENTED VIEW & QUEUE BAR */}
+              <div className="flex flex-wrap items-center gap-1 mb-3.5">
+                {quickPills.map((q, idx) => (
+                  <div key={q.key || "latest"} className="contents">
+                    {idx === 6 && <span className="mx-1.5 h-4 w-px bg-border hidden sm:inline-block" />}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!q.key) {
+                          setFilter((prev) => ({
+                            ...prev,
+                            status: "",
+                            link: rankLinks.has(prev.link) ? "" : prev.link,
+                            sort: "newest",
+                            page: 1,
+                          }));
+                        } else if (q.key.startsWith("status:")) {
+                          patchFilter({ status: q.key.slice(7), link: rankLinks.has(filter.link) ? "" : filter.link });
+                        } else {
+                          const lk = q.key.slice(5);
+                          setFilter((prev) => ({
+                            ...prev,
+                            status: "",
+                            link: lk,
+                            sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
+                            year: lk === "yearly_top" && !prev.year ? defaultYear : prev.year,
+                            page: 1,
+                          }));
+                        }
+                      }}
+                      className={cn(
+                        "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+                        currentQuick === q.key
+                          ? "bg-primary text-primary-foreground"
+                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                      )}
+                    >
+                      {q.label}
+                    </button>
+                  </div>
                 ))}
               </div>
 
-              {/* SEARCH & FACETED FILTER CARD */}
-              <Card className="p-4 sm:p-5 mb-4 space-y-3">
-                <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_84px] gap-2">
-                  <Input
-                    type="search"
-                    value={filter.q}
-                    onChange={(e) => patchFilter({ q: e.target.value })}
-                    placeholder="Search 1: Attention Is All You Need, IMLE Policy, VLA…"
-                  />
-                  <Input
-                    type="search"
-                    value={filter.q2}
-                    onChange={(e) => patchFilter({ q2: e.target.value })}
-                    placeholder="Search 2 (optional)"
-                  />
-                  <Input
-                    type="search"
-                    value={filter.q3}
-                    onChange={(e) => patchFilter({ q3: e.target.value })}
-                    placeholder="Search 3 (optional)"
-                  />
-                  <Select value={filter.mode} onValueChange={(v) => patchFilter({ mode: v as "and" | "or" })}>
-                    <SelectTrigger className="font-mono font-semibold">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="and">AND</SelectItem>
-                      <SelectItem value="or">OR</SelectItem>
-                    </SelectContent>
-                  </Select>
+              {/* STREAMLINED SEARCH & FILTER PANEL */}
+              <Card className="p-4 mb-4 space-y-3">
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="relative flex-1">
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      type="search"
+                      className="pl-9"
+                      value={filter.q}
+                      onChange={(e) => patchFilter({ q: e.target.value })}
+                      placeholder="Search papers, authors, topics, or methods (supports typos)…"
+                    />
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant={advancedOpen ? "secondary" : "outline"}
+                      size="default"
+                      onClick={() => setShowAdvancedFilters((v) => !v)}
+                    >
+                      <SlidersHorizontal className="h-3.5 w-3.5" />
+                      <span>Filters{advancedCount > 0 ? ` (${advancedCount})` : ""}</span>
+                    </Button>
+                    {activeChips.length > 0 && (
+                      <Button variant="ghost" size="default" onClick={clearAllFilters}>
+                        Reset
+                      </Button>
+                    )}
+                  </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 gap-2">
+                {/* ESSENTIAL 5 FACETS */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                   <Select value={filter.year || "all"} onValueChange={(v) => patchFilter({ year: v === "all" ? "" : v })}>
                     <SelectTrigger><SelectValue placeholder="All years" /></SelectTrigger>
                     <SelectContent>
@@ -627,62 +692,11 @@ export default function App() {
                     </SelectContent>
                   </Select>
 
-                  <Select value={filter.scope || "all"} onValueChange={(v) => patchFilter({ scope: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All tracks" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All tracks ({allItems.length})</SelectItem>
-                      {facets.tracks.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={filter.kind || "all"} onValueChange={(v) => patchFilter({ kind: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All kinds" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All kinds</SelectItem>
-                      <SelectItem value="paper">Papers</SelectItem>
-                      <SelectItem value="repo">GitHub Repos</SelectItem>
-                      <SelectItem value="blog">Blogs &amp; Articles</SelectItem>
-                      <SelectItem value="video">Talks &amp; Videos</SelectItem>
-                      <SelectItem value="resource">Resources &amp; Docs</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={filter.source || "all"} onValueChange={(v) => patchFilter({ source: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All sources" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All sources</SelectItem>
-                      {facets.sources.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
                   <Select value={filter.area || "all"} onValueChange={(v) => patchFilter({ area: v === "all" ? "" : v })}>
                     <SelectTrigger><SelectValue placeholder="All areas" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="all">All areas</SelectItem>
                       {facets.areas.map((a) => <SelectItem key={a} value={a}>{a}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={filter.topic || "all"} onValueChange={(v) => patchFilter({ topic: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All subtopics" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All subtopics</SelectItem>
-                      {facets.topicGroups.map(([a, set]) => (
-                        <SelectGroup key={a}>
-                          <SelectLabel>{a}</SelectLabel>
-                          {[...set].sort().map((full) => (
-                            <SelectItem key={full} value={full}>{full.split(" > ")[1] || full}</SelectItem>
-                          ))}
-                        </SelectGroup>
-                      ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select value={filter.method || "all"} onValueChange={(v) => patchFilter({ method: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All methods" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All methods</SelectItem>
-                      {facets.methods.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
                     </SelectContent>
                   </Select>
 
@@ -699,79 +713,173 @@ export default function App() {
                     </SelectContent>
                   </Select>
 
-                  <Select value={filter.collection || "all"} onValueChange={(v) => patchFilter({ collection: v === "all" ? "" : v })}>
-                    <SelectTrigger><SelectValue placeholder="All collections" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All collections</SelectItem>
-                      {userState.collections.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    value={filter.link || "all"}
-                    onValueChange={(v) => {
-                      const lk = v === "all" ? "" : v;
-                      setFilter((prev) => ({
-                        ...prev,
-                        link: lk,
-                        sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
-                        page: 1,
-                      }));
-                    }}
-                  >
-                    <SelectTrigger><SelectValue placeholder="Any view / link" /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">Any view / link</SelectItem>
-                      <SelectItem value="monthly_top">Monthly Top</SelectItem>
-                      <SelectItem value="yearly_top">Yearly Top</SelectItem>
-                      <SelectItem value="all_time">All Time</SelectItem>
-                      <SelectItem value="trending">Trending</SelectItem>
-                      <SelectItem value="popular">Most Popular</SelectItem>
-                      <SelectItem value="rated">Most Rated</SelectItem>
-                      <SelectItem value="code">Has code repo</SelectItem>
-                      <SelectItem value="project">Has project page</SelectItem>
-                      <SelectItem value="pdf">Has PDF</SelectItem>
-                      <SelectItem value="notes">Has study notes</SelectItem>
-                      <SelectItem value="starred">Starred ★</SelectItem>
-                    </SelectContent>
-                  </Select>
-
                   <Select value={filter.sort} onValueChange={(v) => patchFilter({ sort: v as SortMode })}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="newest">Sort: newest first</SelectItem>
-                      <SelectItem value="monthly_top">Sort: monthly top</SelectItem>
-                      <SelectItem value="yearly_top">Sort: yearly top</SelectItem>
-                      <SelectItem value="all_time">Sort: all time</SelectItem>
-                      <SelectItem value="trending">Sort: trending</SelectItem>
-                      <SelectItem value="popular">Sort: most popular</SelectItem>
-                      <SelectItem value="rated">Sort: most rated</SelectItem>
-                      <SelectItem value="oldest">Sort: oldest first</SelectItem>
-                      <SelectItem value="priority">Sort: starred &amp; status</SelectItem>
-                      <SelectItem value="title_az">Sort: title A–Z</SelectItem>
-                      <SelectItem value="title_za">Sort: title Z–A</SelectItem>
-                      <SelectItem value="authors_desc">Sort: # authors</SelectItem>
+                      <SelectItem value="newest">Sort: Newest</SelectItem>
+                      <SelectItem value="monthly_top">Sort: Monthly Top</SelectItem>
+                      <SelectItem value="yearly_top">Sort: Yearly Top</SelectItem>
+                      <SelectItem value="all_time">Sort: All-Time Impact</SelectItem>
+                      <SelectItem value="trending">Sort: Trending</SelectItem>
+                      <SelectItem value="popular">Sort: Most Popular</SelectItem>
+                      <SelectItem value="rated">Sort: Most Rated</SelectItem>
+                      <SelectItem value="oldest">Sort: Oldest</SelectItem>
+                      <SelectItem value="priority">Sort: Priority &amp; Stars</SelectItem>
+                      <SelectItem value="title_az">Sort: Title A–Z</SelectItem>
+                      <SelectItem value="title_za">Sort: Title Z–A</SelectItem>
+                      <SelectItem value="authors_desc">Sort: Author count</SelectItem>
                     </SelectContent>
                   </Select>
-
-                  <Select value={String(filter.pageSize)} onValueChange={(v) => patchFilter({ pageSize: Number(v) })}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="25">25 / page</SelectItem>
-                      <SelectItem value="50">50 / page</SelectItem>
-                      <SelectItem value="100">100 / page</SelectItem>
-                      <SelectItem value="500">500 / page</SelectItem>
-                    </SelectContent>
-                  </Select>
-
-                  <Button variant="outline" className="h-9 rounded-xl font-mono text-xs" onClick={clearAllFilters}>
-                    Clear
-                  </Button>
                 </div>
 
-                {/* DYNAMIC TAG CLOUD */}
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-border">
-                  {tagCloud.topics.map(([name, cnt]) => {
+                {/* EXPANDABLE ADVANCED QUERIES & FACETS */}
+                {advancedOpen && (
+                  <div className="space-y-2.5 pt-2 border-t border-border">
+                    <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_92px] gap-2">
+                      <Input
+                        type="search"
+                        value={filter.q2}
+                        onChange={(e) => patchFilter({ q2: e.target.value })}
+                        placeholder="Additional term 2 (optional)"
+                      />
+                      <Input
+                        type="search"
+                        value={filter.q3}
+                        onChange={(e) => patchFilter({ q3: e.target.value })}
+                        placeholder="Additional term 3 (optional)"
+                      />
+                      <Select value={filter.mode} onValueChange={(v) => patchFilter({ mode: v as "and" | "or" })}>
+                        <SelectTrigger className="font-mono font-medium">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="and">AND</SelectItem>
+                          <SelectItem value="or">OR</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                      <Select value={filter.region || "all"} onValueChange={(v) => patchFilter({ region: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All regions" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All regions</SelectItem>
+                          {REGION_OPTIONS.map((r) => <SelectItem key={r} value={r}>{r}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.stream || "all"} onValueChange={(v) => patchFilter({ stream: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All focus areas" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All focus areas</SelectItem>
+                          {RESEARCH_STREAMS.map((s) => <SelectItem key={s.id} value={s.id}>{s.title}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.scope || "all"} onValueChange={(v) => patchFilter({ scope: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All tracks" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All tracks ({allItems.length})</SelectItem>
+                          {facets.tracks.map((t) => <SelectItem key={t} value={t}>{t}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.kind || "all"} onValueChange={(v) => patchFilter({ kind: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All kinds" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All kinds</SelectItem>
+                          <SelectItem value="paper">Papers</SelectItem>
+                          <SelectItem value="repo">GitHub Repos</SelectItem>
+                          <SelectItem value="blog">Blogs &amp; Articles</SelectItem>
+                          <SelectItem value="video">Talks &amp; Videos</SelectItem>
+                          <SelectItem value="resource">Resources &amp; Docs</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.source || "all"} onValueChange={(v) => patchFilter({ source: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All sources" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All sources</SelectItem>
+                          {facets.sources.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.topic || "all"} onValueChange={(v) => patchFilter({ topic: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All subtopics" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All subtopics</SelectItem>
+                          {facets.topicGroups.map(([a, set]) => (
+                            <SelectGroup key={a}>
+                              <SelectLabel>{a}</SelectLabel>
+                              {[...set].sort().map((full) => (
+                                <SelectItem key={full} value={full}>{full.split(" > ")[1] || full}</SelectItem>
+                              ))}
+                            </SelectGroup>
+                          ))}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.method || "all"} onValueChange={(v) => patchFilter({ method: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All methods" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All methods</SelectItem>
+                          {facets.methods.map((m) => <SelectItem key={m} value={m}>{m}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.collection || "all"} onValueChange={(v) => patchFilter({ collection: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All collections" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All collections</SelectItem>
+                          {userState.collections.map((c) => <SelectItem key={c} value={c}>{c}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select
+                        value={filter.link || "all"}
+                        onValueChange={(v) => {
+                          const lk = v === "all" ? "" : v;
+                          setFilter((prev) => ({
+                            ...prev,
+                            link: lk,
+                            sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
+                            page: 1,
+                          }));
+                        }}
+                      >
+                        <SelectTrigger><SelectValue placeholder="Any view / link" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">Any view / link</SelectItem>
+                          <SelectItem value="monthly_top">Monthly Top</SelectItem>
+                          <SelectItem value="yearly_top">Yearly Top</SelectItem>
+                          <SelectItem value="all_time">All Time</SelectItem>
+                          <SelectItem value="trending">Trending</SelectItem>
+                          <SelectItem value="popular">Most Popular</SelectItem>
+                          <SelectItem value="rated">Most Rated</SelectItem>
+                          <SelectItem value="code">Has code repo</SelectItem>
+                          <SelectItem value="project">Has project page</SelectItem>
+                          <SelectItem value="pdf">Has PDF</SelectItem>
+                          <SelectItem value="notes">Has study notes</SelectItem>
+                          <SelectItem value="starred">Starred ★</SelectItem>
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={String(filter.pageSize)} onValueChange={(v) => patchFilter({ pageSize: Number(v) })}>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="25">25 per page</SelectItem>
+                          <SelectItem value="50">50 per page</SelectItem>
+                          <SelectItem value="100">100 per page</SelectItem>
+                          <SelectItem value="500">500 per page</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+                )}
+
+                {/* CONCISE QUICK TAG STRIP */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border">
+                  {displayedTopics.map(([name, cnt]) => {
                     const active = filter.tags.includes(name);
                     return (
                       <button
@@ -783,19 +891,19 @@ export default function App() {
                           })
                         }
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] transition-colors",
+                          "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11.5px] transition-colors",
                           active
                             ? "bg-primary text-primary-foreground"
-                            : "bg-secondary text-secondary-foreground hover:bg-accent",
-                          cnt === 0 && !active && "opacity-35"
+                            : "bg-secondary/80 text-secondary-foreground hover:bg-accent",
+                          cnt === 0 && !active && "opacity-40"
                         )}
                       >
                         <span>{name}</span>
-                        <span className="font-mono text-[10px] opacity-75">{cnt}</span>
+                        <span className="font-mono text-[10px] opacity-70">{cnt}</span>
                       </button>
                     );
                   })}
-                  {tagCloud.sources.map(([name, cnt]) => {
+                  {displayedSources.map(([name, cnt]) => {
                     const active = filter.tags.includes(name);
                     return (
                       <button
@@ -807,18 +915,27 @@ export default function App() {
                           })
                         }
                         className={cn(
-                          "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] transition-colors border",
+                          "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11.5px] border transition-colors",
                           active
                             ? "border-primary bg-primary text-primary-foreground"
-                            : "border-dashed border-border bg-background text-foreground hover:border-foreground",
-                          cnt === 0 && !active && "opacity-35"
+                            : "border-border bg-background text-muted-foreground hover:text-foreground hover:border-foreground/30",
+                          cnt === 0 && !active && "opacity-40"
                         )}
                       >
                         <span>{name}</span>
-                        <span className="font-mono text-[10px] opacity-75">{cnt}</span>
+                        <span className="font-mono text-[10px] opacity-70">{cnt}</span>
                       </button>
                     );
                   })}
+                  {(tagCloud.topics.length > 10 || tagCloud.sources.length > 4) && (
+                    <button
+                      type="button"
+                      onClick={() => setShowAllTags((v) => !v)}
+                      className="px-2 py-0.5 text-[11px] font-medium text-primary hover:underline underline-offset-2"
+                    >
+                      {showAllTags ? "Show fewer" : "+ More tags"}
+                    </button>
+                  )}
                 </div>
 
                 {/* ACTIVE CHIPS */}
@@ -835,7 +952,7 @@ export default function App() {
                             patchFilter({ [chip.key]: "" } as Partial<FilterState>);
                           }
                         }}
-                        className="inline-flex items-center gap-1 rounded-full bg-primary text-primary-foreground px-2.5 py-1 font-mono text-[11px]"
+                        className="inline-flex items-center gap-1 rounded bg-primary/10 text-primary px-2 py-0.5 text-xs font-medium hover:bg-primary/20"
                       >
                         <span>{chip.label}</span>
                         <X className="h-3 w-3" />
