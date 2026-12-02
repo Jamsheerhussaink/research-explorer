@@ -21,6 +21,7 @@
       "per_query": 25,
       "from_date": "2025-01-01",
       "queries": [
+        "\"Physical AI\"",
         "\"vision-language-action\" robot",
         "\"diffusion policy\" robot",
         "\"humanoid\" \"sim-to-real\"",
@@ -47,6 +48,7 @@
       "per_query": 12,
       "queries": [
         "topic:robot-learning stars:>30",
+        "\"physical-ai\" OR \"physical ai\" stars:>20",
         "lerobot OR \"vision-language-action\" OR \"diffusion-policy\" stars:>25",
         "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30",
         "\"imle_policy\" OR \"imle-policy\" OR \"IMLE-VLA\""
@@ -66,7 +68,7 @@
         "vision-language-action", "vla", "action chunking", "lerobot", "embodied",
         "mobile manipulation", "sim-to-real", "sim2real", "whole-body", "gripper",
         "end-effector", "trajectory", "pick-and-place", "deformable",
-        "imle", "implicit maximum likelihood"
+        "imle", "implicit maximum likelihood", "physical ai", "cosmos"
       ]
     },
     {

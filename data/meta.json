@@ -46,7 +46,9 @@
         "pick-and-place",
         "deformable",
         "imle",
-        "implicit maximum likelihood"
+        "implicit maximum likelihood",
+        "physical ai",
+        "cosmos"
       ]
     },
     {
@@ -134,18 +136,18 @@
     "Sim-to-Real & Lab",
     "Implement Next"
   ],
-  "generated_at": "2026-12-02 06:23 UTC",
+  "generated_at": "2026-12-02 06:27 UTC",
   "generated_date": "2026-12-02",
-  "total_items": 477,
+  "total_items": 750,
   "source_counts": {
     "HF Daily": 128,
-    "arXiv": 403,
-    "Conference / Index": 176,
-    "GitHub": 31,
+    "arXiv": 655,
+    "Conference / Index": 195,
+    "GitHub": 40,
     "Manual": 1
   },
   "kind_counts": {
-    "paper": 446,
-    "repo": 31
+    "paper": 710,
+    "repo": 40
   }
 }
