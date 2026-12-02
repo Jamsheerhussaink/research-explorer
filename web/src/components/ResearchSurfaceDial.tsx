@@ -101,7 +101,6 @@ export function ResearchSurfaceDial({
           <svg
             viewBox="-380 -380 760 760"
             className="h-full w-full overflow-visible select-none"
-            role="img"
             aria-label="Global research tracks and regional coverage spoke dial"
           >
             {/* Outer dashed Vernier bezel & inner hub boundary */}
@@ -132,9 +131,18 @@ export function ResearchSurfaceDial({
                     key={b.id}
                     transform={`rotate(${b.mid})`}
                     style={styleVars}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${b.name} (${b.count} items)`}
                     onMouseEnter={() => setHoveredIdx(i)}
                     onMouseLeave={() => setHoveredIdx(-1)}
                     onClick={() => selectSpoke(i)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        selectSpoke(i);
+                      }
+                    }}
                     className={cn(
                       "hb-dial-spoke",
                       isOn && "is-on",
@@ -268,6 +276,8 @@ export function ResearchSurfaceDial({
         </div>
 
         <input
+          id="dial-spoke-filter"
+          name="dial-spoke-filter"
           type="text"
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}

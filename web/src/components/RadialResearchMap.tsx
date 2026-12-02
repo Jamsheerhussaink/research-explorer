@@ -237,9 +237,10 @@ export function RadialResearchMap({
   const [hoverInfo, setHoverInfo] = useState<string>("");
   const [hoveredDot, setHoveredDot] = useState<{ item: ResearchItem; x: number; y: number } | null>(null);
 
-  const R0 = 96;
-  const R1 = 114;
-  const PITCH = 3.8;
+  const R0 = 118;
+  const R1 = 172;
+  const R0_STRIP = 246;
+  const PITCH = 3.5;
 
   const camRef = useRef({
     x: 0,
@@ -392,10 +393,10 @@ export function RadialResearchMap({
 
     const weights = rawBuckets.map((b) => Math.max(12, Math.sqrt(b.items.length)));
     const totalW = weights.reduce((s, w) => s + w, 0) || 1;
-    const gapRad = 0.044;
+    const gapRad = 0.056;
     const usableRad = Math.max(1, TAU - gapRad * rawBuckets.length);
     let cursorAng = -Math.PI / 2;
-    let maxWorldR = R1 + 185;
+    let maxWorldR = R0_STRIP + 145;
 
     for (let i = 0; i < rawBuckets.length; i++) {
       const b = rawBuckets[i];
@@ -419,23 +420,27 @@ export function RadialResearchMap({
         if (!subMap.has(k)) subMap.set(k, []);
         subMap.get(k)!.push(it);
       }
-      const subEntries = [...subMap.entries()].sort((a, b2) => b2[1].length - a[1].length).slice(0, 8);
+      const subEntries = [...subMap.entries()].sort((a, b2) => b2[1].length - a[1].length).slice(0, 5);
       const subCount = Math.max(1, subEntries.length);
-      const subSpan = span * 0.86;
+      const subSpan = span * 0.84;
+      const subAngStep = subCount > 1 ? subSpan / (subCount - 1) : subSpan;
+      // Compute strict non-overlapping column budget per strip (`5.5` world unit gap between strips!)
+      const maxColsSlot = Math.max(2, Math.floor(((subAngStep * R0_STRIP) - 5.5) / PITCH));
 
-      let clusterMaxTip = R1 + 92;
+      let clusterMaxTip = R0_STRIP + 65;
       const subgroups: SubGroupNode[] = subEntries.map(([sLabel, sItems], si) => {
         const sFrac = subCount === 1 ? 0 : si / (subCount - 1) - 0.5;
         const sAng = midAngle + sFrac * subSpan;
-        const cols = Math.max(6, Math.min(18, Math.round(6 + Math.sqrt(sItems.length) * 1.35)));
+        const desiredCols = Math.round(2 + Math.sqrt(sItems.length) * 0.65);
+        const cols = Math.max(2, Math.min(7, maxColsSlot, desiredCols));
         const shownN = Math.min(180, sItems.length);
-        const rows = Math.max(18, Math.min(48, Math.round(16 + Math.sqrt(shownN) * 2.3)));
-        const tipR = R1 + 28 + rows * PITCH;
+        const rows = Math.max(10, Math.min(38, Math.round(8 + Math.sqrt(shownN) * 2.15)));
+        const tipR = R0_STRIP + rows * PITCH;
         if (tipR > clusterMaxTip) clusterMaxTip = tipR;
         if (tipR > maxWorldR) maxWorldR = tipR;
 
         const discR = Math.max(46, Math.min(82, 30 + Math.sqrt(sItems.length) * 3.8));
-        const discAt = R1 + 92 + discR * 0.45;
+        const discAt = R0_STRIP + 74 + discR * 0.45;
         return {
           id: `${b.id}::${sLabel}`,
           label: sLabel,
@@ -817,12 +822,12 @@ export function RadialResearchMap({
       const isDesktop = W > 900;
       const hasZoom = selectedIndex !== null;
 
-      // 1. Concentric dotted instrumentation rings (`R0`, `R1`, outer boundary)
+      // 1. Concentric dotted instrumentation rings (`R0`, `R1`, `R0_STRIP`, outer boundary)
       ctx.save();
       ctx.lineWidth = 1;
       ctx.setLineDash([1.5, 5.5]);
-      ctx.strokeStyle = `rgba(${INK_RGB}, ${(0.14 * fadeAlpha * (hasZoom ? 0.42 : 1)).toFixed(3)})`;
-      for (const r of [R0 * cam.s, R1 * cam.s, graph.maxWorldR * cam.s]) {
+      ctx.strokeStyle = `rgba(${INK_RGB}, ${(0.12 * fadeAlpha * (hasZoom ? 0.42 : 1)).toFixed(3)})`;
+      for (const r of [R0 * cam.s, R1 * cam.s, R0_STRIP * cam.s, graph.maxWorldR * cam.s]) {
         ctx.beginPath();
         ctx.arc(originX, originY, Math.max(0, r), 0, TAU);
         ctx.stroke();
@@ -914,14 +919,14 @@ export function RadialResearchMap({
           const isSubHovered = hovered?.kind === "sub" && hovered.clsIdx === cIdx && hovered.subIdx === sIdx;
           const isSubHot = isSubSelected || isSubHovered;
 
-          const [bx1, by1] = polarToScreen(R1 + 26, sg.angle);
-          const [cx1, cy1] = polarToScreen(R1 + 9, cls.angle);
-          const [cx2, cy2] = polarToScreen(R1 + 17, sg.angle);
+          const [bx1, by1] = polarToScreen(R0_STRIP - 4, sg.angle);
+          const [cx1, cy1] = polarToScreen(R1 + 26, cls.angle);
+          const [cx2, cy2] = polarToScreen(R0_STRIP - 26, sg.angle);
 
           ctx.strokeStyle = isSubHot
             ? `rgba(${HOT_RGB}, ${cAlpha.toFixed(3)})`
-            : `rgba(${INK_RGB}, ${(0.32 * cAlpha).toFixed(3)})`;
-          ctx.lineWidth = isSubHot ? 1.5 : 1;
+            : `rgba(${INK_RGB}, ${(0.24 * cAlpha).toFixed(3)})`;
+          ctx.lineWidth = isSubHot ? 1.45 : 0.85;
           ctx.beginPath();
           ctx.moveTo(hx, hy);
           ctx.bezierCurveTo(cx1, cy1, cx2, cy2, bx1, by1);
@@ -1068,42 +1073,43 @@ export function RadialResearchMap({
               });
             }
           } else {
-            // SUBGROUP RENDERING: DISCRETE LED DOT MATRIX WHEN ZOOMED (`00:12`, `00:18`, `00:38`) OR BARCODE TICK WEDGE IN OVERVIEW (`00:00`)!
-            const baseR = R1 + 28;
+            // SUBGROUP RENDERING: DISCRETE LED DOT MATRIX WHEN ZOOMED OR MINIMAL HAIRLINE BARCODE WEDGE IN OVERVIEW!
+            const baseR = R0_STRIP;
             const [ox, oy] = polarToScreen(baseR, sg.angle);
-            const useDotMatrix = isClsSelected || cam.s > 1.28;
+            const useDotMatrix = isClsSelected || cam.s > 1.35;
 
             if (useDotMatrix) {
-              const dotSize = Math.max(1.5, 0.44 * pitchPx);
-              const shownN = Math.min(sg.items.length, sg.cols * sg.rows);
-              const midCol = (sg.cols - 1) / 2;
+              const dotSize = Math.max(1.6, 0.46 * pitchPx);
+              const zoomCols = Math.max(6, Math.min(14, sg.cols + 4));
+              const shownN = Math.min(sg.items.length, zoomCols * sg.rows);
+              const midCol = (zoomCols - 1) / 2;
               for (let di = 0; di < shownN; di++) {
                 const it = sg.items[di];
-                const r = Math.floor(di / sg.cols);
-                const c = di % sg.cols - midCol;
+                const r = Math.floor(di / zoomCols);
+                const c = di % zoomCols - midCol;
                 const dx = ox + dirX * (r * pitchPx) + perpX * (c * pitchPx);
                 const dy = oy + dirY * (r * pitchPx) + perpY * (c * pitchPx);
                 const tier = getImpactTier(it);
                 const isLeafH = hovered?.kind === "leaf" && hovered.item.id === it.id;
-                const dSize = isLeafH ? dotSize * 1.8 : dotSize * (0.85 + tier * 0.1);
+                const dSize = isLeafH ? dotSize * 1.8 : dotSize * (0.85 + tier * 0.08);
 
                 ctx.fillStyle = isLeafH
                   ? `rgb(${RED_RGB})`
                   : labItemSet && labItemSet.has(it.id)
                     ? `rgb(${HOT_RGB})`
                     : tier === 4
-                      ? `rgba(${HOT_RGB}, ${(0.95 * cAlpha).toFixed(3)})`
+                      ? `rgba(${HOT_RGB}, ${(0.92 * cAlpha).toFixed(3)})`
                       : tier >= 2
-                        ? `rgba(${INK_RGB}, ${((isSubHot ? 0.96 : 0.74) * cAlpha).toFixed(3)})`
-                        : `rgba(${DIM_RGB}, ${((isSubHot ? 0.75 : 0.45) * cAlpha).toFixed(3)})`;
+                        ? `rgba(${INK_RGB}, ${((isSubHot ? 0.94 : 0.7) * cAlpha).toFixed(3)})`
+                        : `rgba(${DIM_RGB}, ${((isSubHot ? 0.72 : 0.42) * cAlpha).toFixed(3)})`;
                 ctx.fillRect(dx - dSize / 2, dy - dSize / 2, dSize, dSize);
                 if (isClsSelected) nextDots.push({ x: dx, y: dy, r: dSize + 2, item: it });
               }
 
               // Crisp `[ bracket ]` accent framing highlighted strip (`00:17`–`00:21` screencast)
               if (isSubHot) {
-                const endR = (Math.ceil(shownN / sg.cols) + 0.3) * pitchPx;
-                const halfB = (sg.cols * 0.5 + 0.6) * pitchPx;
+                const endR = (Math.ceil(shownN / zoomCols) + 0.3) * pitchPx;
+                const halfB = (zoomCols * 0.5 + 0.6) * pitchPx;
                 ctx.strokeStyle = `rgb(${HOT_RGB})`;
                 ctx.lineWidth = 1.25;
                 ctx.beginPath();
@@ -1115,36 +1121,37 @@ export function RadialResearchMap({
                 ctx.stroke();
               }
             } else {
-              // Crisp Tapered Barcode Tick-Line Wedge in Overview (`00:00`, `00:33`)
+              // Minimal Architectural Hairline Barcode Wedges matching original HexBrain (`00:00`)!
               const halfW = (sg.cols * pitchPx) / 2;
-              const stepRow = Math.max(1, Math.ceil(1.9 / pitchPx));
-              ctx.lineWidth = Math.max(0.7, 0.42 * pitchPx);
+              const stepRow = Math.max(2, Math.ceil(2.6 / pitchPx));
+              const mBoost = cam.s < 0.72 ? 1.42 : 1.15;
+              ctx.lineWidth = Math.max(0.65, Math.min(0.9, 0.36 * pitchPx));
               for (let row = 0; row < sg.rows; row += stepRow) {
-                const frac = row / Math.max(1, sg.rows);
                 const itSample = sg.items[row % sg.items.length];
-                const hotRow = itSample && (isLandmark(itSample) || (labItemSet ? labItemSet.has(itSample.id) : false));
-                const taper = 0.66 + 0.34 * (1 - frac * 0.38);
-                const wSpan = halfW * taper;
+                const isFlagship = itSample && ((itSample.citations || 0) >= 850 || (itSample.upvotes || 0) >= 48 || (itSample.stars || 0) >= 3500);
+                const matchesLab = labItemSet && itSample && labItemSet.has(itSample.id);
                 const rx = ox + dirX * (row * pitchPx);
                 const ry = oy + dirY * (row * pitchPx);
 
-                ctx.strokeStyle =
-                  labItemSet && hotRow && itSample && labItemSet.has(itSample.id)
-                    ? `rgba(${HOT_RGB}, ${(0.95 * cAlpha).toFixed(3)})`
-                    : hotRow
-                      ? `rgba(${HOT_RGB}, ${((isSubHot ? 0.95 : 0.72) * cAlpha).toFixed(3)})`
-                      : itSample?.code
-                        ? `rgba(${INK_RGB}, ${((isSubHot ? 0.95 : 0.66) * cAlpha).toFixed(3)})`
-                        : `rgba(${DIM_RGB}, ${((isSubHot ? 0.78 : 0.42) * cAlpha).toFixed(3)})`;
+                if (matchesLab) {
+                  ctx.strokeStyle = `rgba(${HOT_RGB}, ${(0.95 * cAlpha).toFixed(3)})`;
+                } else if (isFlagship) {
+                  ctx.strokeStyle = `rgba(${RED_RGB}, ${(Math.min(1, (isSubHot ? 0.96 : 0.78) * cAlpha * mBoost)).toFixed(3)})`;
+                } else if (itSample?.code) {
+                  ctx.strokeStyle = `rgba(${INK_RGB}, ${(Math.min(1, (isSubHot ? 0.88 : 0.48) * cAlpha * mBoost)).toFixed(3)})`;
+                } else {
+                  ctx.strokeStyle = `rgba(${DIM_RGB}, ${(Math.min(1, (isSubHot ? 0.68 : 0.28) * cAlpha * mBoost)).toFixed(3)})`;
+                }
                 ctx.beginPath();
-                ctx.moveTo(rx - perpX * wSpan, ry - perpY * wSpan);
-                ctx.lineTo(rx + perpX * wSpan, ry + perpY * wSpan);
+                ctx.moveTo(rx - perpX * halfW, ry - perpY * halfW);
+                ctx.lineTo(rx + perpX * halfW, ry + perpY * halfW);
                 ctx.stroke();
               }
             }
 
             if (isClsSelected && selectedSubIdx === null) {
-              const tipRad = R1 + 30 + Math.min(sg.rows, Math.ceil(Math.min(180, sg.items.length) / sg.cols)) * PITCH;
+              const zoomCols = Math.max(6, Math.min(14, sg.cols + 4));
+              const tipRad = R0_STRIP + Math.min(sg.rows, Math.ceil(Math.min(180, sg.items.length) / zoomCols)) * PITCH;
               const [tipX, tipY] = polarToScreen(tipRad + 6, sg.angle);
               stackedZoomLabels.push({ clsIdx: cIdx, subIdx: sIdx, sg, tipX, tipY, isHot: isSubHot });
             }
@@ -1228,7 +1235,7 @@ export function RadialResearchMap({
             hitTarget: { kind: "cluster", idx: cIdx },
             ax: perimX,
             ay: perimY,
-            nameText: !isDesktop ? clampText(cls.label, 16) : cls.short,
+            nameText: !isDesktop ? clampText(cls.label, 14) : cls.short,
             subText: activeLab
               ? labCount
                 ? `${labCount} from ${activeLab.code}`
@@ -1409,8 +1416,8 @@ export function RadialResearchMap({
           ctx.fill();
         });
         ctx.restore();
-      } else if (!hasZoom && W >= 1140) {
-        const outerOrbR = graph.maxWorldR * cam.s + 132;
+      } else if (!hasZoom && W >= 1180) {
+        const outerOrbR = graph.maxWorldR * cam.s + 166;
         ctx.save();
         ctx.strokeStyle = `rgba(${INK_RGB}, ${(0.22 * fadeAlpha).toFixed(3)})`;
         ctx.setLineDash([1.2, 5.2]);
@@ -1512,6 +1519,10 @@ export function RadialResearchMap({
       if (!hasZoom && isDesktop) {
         occupiedRects.push([16, H - 195, 360, H - 16]);
         occupiedRects.push([W - 580, H - 145, W - 20, H - 16]);
+        // Reserve orbiting Lab carousel icon discs so cluster labels never collide with them
+        for (const o of nextOrbitHits) {
+          occupiedRects.push([o.x - o.r - 12, o.y - o.r - 12, o.x + o.r + 12, o.y + o.r + 12]);
+        }
       }
       if (hasZoom && isDesktop) {
         occupiedRects.push([W - 436, 0, W, H]);
