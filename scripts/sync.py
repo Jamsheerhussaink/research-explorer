@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -329,6 +330,7 @@ def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[di
             results.extend(_parse_openalex_works(payload.get("results") or [], tracks))
         except Exception as exc:
             print(f"[warn] OpenAlex query '{q}' failed: {exc}", file=sys.stderr)
+        time.sleep(0.3)
     return results
 
 
