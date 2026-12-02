@@ -1,0 +1,87 @@
+{
+  "site": {
+    "title": "Research Radar",
+    "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
+    "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
+    "new_days": 7,
+    "max_items": 550
+  },
+  "sources": {
+    "arxiv_rss": {
+      "enabled": true,
+      "categories": ["cs.RO", "cs.LG", "cs.CV", "cs.AI", "cs.SY"],
+      "max_per_category": 150
+    },
+    "huggingface_daily": {
+      "enabled": true,
+      "limit": 60
+    },
+    "openalex": {
+      "enabled": true,
+      "per_query": 25,
+      "from_date": "2025-01-01",
+      "queries": [
+        "\"vision-language-action\" robot",
+        "\"diffusion policy\" robot",
+        "\"humanoid\" \"sim-to-real\"",
+        "\"world model\" robot"
+      ]
+    },
+    "github": {
+      "enabled": true,
+      "per_query": 12,
+      "queries": [
+        "topic:robot-learning stars:>30",
+        "lerobot OR \"vision-language-action\" OR \"diffusion-policy\" stars:>25",
+        "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30"
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "id": "robot-learning",
+      "name": "Robot Learning & Embodied AI",
+      "description": "Manipulation, VLAs, imitation learning, diffusion/flow/IMLE policies, dexterous & humanoid robotics.",
+      "categories": ["cs.RO"],
+      "keywords": [
+        "robot", "robotic", "manipulation", "humanoid", "bimanual", "dual-arm",
+        "dexterous", "tactile", "grasp", "grasping", "locomotion", "teleoperation",
+        "imitation learning", "behavior cloning", "diffusion policy", "flow matching",
+        "vision-language-action", "vla", "action chunking", "lerobot", "embodied",
+        "mobile manipulation", "sim-to-real", "sim2real", "whole-body", "gripper",
+        "end-effector", "trajectory", "pick-and-place", "deformable"
+      ]
+    },
+    {
+      "id": "foundation-models",
+      "name": "Foundation Models & VLMs",
+      "description": "Multimodal reasoning, VLMs, world models, spatial intelligence, video prediction, and agentic systems.",
+      "categories": ["cs.CV", "cs.CL", "cs.AI"],
+      "keywords": [
+        "vision-language", "vlm", "multimodal", "world model", "video generation",
+        "spatial reasoning", "3d gaussian", "gaussian splatting", "reasoning model",
+        "test-time compute", "agentic", "long-horizon", "memory", "embodied agent",
+        "tool use", "foundation model", "point cloud", "4d scene", "4d reconstruction"
+      ]
+    },
+    {
+      "id": "rl-control-sim",
+      "name": "RL, Control & Simulation",
+      "description": "Reinforcement learning, policy optimization, MPC, physics simulators, Isaac Lab, MuJoCo, and digital twins.",
+      "categories": ["cs.LG", "cs.SY", "cs.RO"],
+      "keywords": [
+        "reinforcement learning", "offline rl", "ppo", "grpo", "rlhf",
+        "model predictive control", "mpc", "optimal control", "mujoco", "isaac",
+        "physics simulation", "digital twin", "domain randomization", "residual policy",
+        "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
+        "sim-to-real", "control barrier", "simulator"
+      ]
+    }
+  ],
+  "default_collections": [
+    "Core Reading",
+    "Policy Architectures",
+    "Sim-to-Real & Lab",
+    "Implement Next"
+  ]
+}

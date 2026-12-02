@@ -1,0 +1,76 @@
+name: Sync Research Feed
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  sync-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Sync feeds and build static site
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/sync.py
+          python3 scripts/build.py
+
+      - name: Commit updated data snapshot
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/items.json data/meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: sync research feed ($(date -u +%Y-%m-%d))"
+            git push
+          fi
+
+      - name: Upload built site artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-explorer-dist
+          path: dist/
+
+      - name: Setup Pages (public repo or ENABLE_PAGES=true)
+        if: github.event.repository.private == false || vars.ENABLE_PAGES == 'true'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event.repository.private == false || vars.ENABLE_PAGES == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy-pages:
+    needs: sync-and-build
+    if: github.event.repository.private == false || vars.ENABLE_PAGES == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
