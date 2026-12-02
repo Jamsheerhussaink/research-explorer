@@ -4,7 +4,7 @@
     "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
     "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
     "new_days": 7,
-    "max_items": 550
+    "max_items": 650
   },
   "sources": {
     "arxiv_rss": {
@@ -24,7 +24,10 @@
         "\"vision-language-action\" robot",
         "\"diffusion policy\" robot",
         "\"humanoid\" \"sim-to-real\"",
-        "\"world model\" robot"
+        "\"world model\" robot",
+        "\"IMLE Policy\"",
+        "\"Implicit Maximum Likelihood Estimation\" robot",
+        "\"IMLE-VLA\""
       ]
     },
     "github": {
@@ -33,7 +36,8 @@
       "queries": [
         "topic:robot-learning stars:>30",
         "lerobot OR \"vision-language-action\" OR \"diffusion-policy\" stars:>25",
-        "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30"
+        "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30",
+        "\"imle_policy\" OR \"imle-policy\" OR \"IMLE-VLA\""
       ]
     }
   },
@@ -49,7 +53,8 @@
         "imitation learning", "behavior cloning", "diffusion policy", "flow matching",
         "vision-language-action", "vla", "action chunking", "lerobot", "embodied",
         "mobile manipulation", "sim-to-real", "sim2real", "whole-body", "gripper",
-        "end-effector", "trajectory", "pick-and-place", "deformable"
+        "end-effector", "trajectory", "pick-and-place", "deformable",
+        "imle", "implicit maximum likelihood"
       ]
     },
     {

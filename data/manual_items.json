@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "manual:imle-policy-rss2025",
+    "kind": "paper",
+    "title": "IMLE Policy: Fast and Sample Efficient Visuomotor Policy Learning via Implicit Maximum Likelihood Estimation",
+    "authors": ["Krishan Rana", "Robert Lee", "David Pershouse", "Niko Suenderhauf"],
+    "published": "2025-06-21",
+    "updated": "2025-06-21",
+    "url": "https://www.roboticsproceedings.org/rss21/p158.pdf",
+    "pdf": "https://www.roboticsproceedings.org/rss21/p158.pdf",
+    "project": "https://imle-policy.github.io/",
+    "code": "https://github.com/krishanrana/imle_policy",
+    "venue": "RSS 2025",
+    "manual_tags": ["IMLE", "Imitation", "Visuomotor"],
+    "source": "manual",
+    "sources": ["Manual"]
+  }
+]

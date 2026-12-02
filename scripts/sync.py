@@ -335,6 +335,8 @@ def fetch_github(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             pushed = parse_date(repo.get("pushed_at") or repo.get("created_at") or "")
             homepage = (repo.get("homepage") or "").strip()
             topics = [t for t in (repo.get("topics") or []) if isinstance(t, str)]
+            if not matches_any_track(f"{full_name} {desc} {' '.join(topics)}", cfg.get("tracks", [])):
+                continue
             owner = (repo.get("owner") or {}).get("login") or ""
             lang = repo.get("language") or ""
             stars = int(repo.get("stargazers_count") or 0)
@@ -423,10 +425,9 @@ def merge_items(existing: list[dict[str, Any]], incoming: list[dict[str, Any]], 
                 cur["updated"] = item["published"]
             if item.get("source") == "manual":
                 cur["source"] = "manual"
-                if item.get("kind"):
-                    cur["kind"] = item["kind"]
-                if item.get("manual_tags"):
-                    cur["manual_tags"] = item["manual_tags"]
+                for ov in ("kind", "venue", "url", "pdf", "project", "code", "manual_tags"):
+                    if item.get(ov):
+                        cur[ov] = item[ov]
             by_key[target_key] = classify_item(cur, tracks_cfg)
         else:
             item.setdefault("added_at", today)
@@ -485,11 +486,11 @@ def main() -> None:
 
     merged = merge_items(existing, incoming, tracks_cfg)
 
-    # Preserve all Manual, HF Daily, and GitHub items; trim oldest bulk items if above max_items
+    # Preserve Manual, HF Daily, GitHub, and Conference/Index landmarks; trim oldest bulk arXiv items if above max_items
     pinned = [
         x for x in merged
-        if x.get("source") in ("manual", "hf_daily", "github")
-        or any(s in ("Manual", "HF Daily", "GitHub") for s in (x.get("sources") or []))
+        if x.get("source") in ("manual", "hf_daily", "github", "openalex")
+        or any(s in ("Manual", "HF Daily", "GitHub", "Conference / Index") for s in (x.get("sources") or []))
     ]
     pinned_ids = {x["id"] for x in pinned}
     other = [x for x in merged if x["id"] not in pinned_ids]

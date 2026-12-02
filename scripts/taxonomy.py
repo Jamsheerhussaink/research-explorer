@@ -196,10 +196,10 @@ TAG_RULES: dict[str, list[str]] = {
 }
 
 VENUE_PATTERNS: list[tuple[str, str]] = [
-    (r"\bcorl\b(?:\s*20\d{2})?", "CoRL"),
-    (r"\brss\b(?:\s*20\d{2})?", "RSS"),
+    (r"\bcorl\b(?:\s*20\d{2})?|Conference on Robot Learning", "CoRL"),
+    (r"\brss\b(?:\s*20\d{2})?|Robotics:\s*Science and Systems", "RSS"),
     (r"\bicra\b(?:\s*20\d{2})?", "ICRA"),
-    (r"\biros\b(?:\s*20\d{2})?", "IROS"),
+    (r"\biros\b(?:\s*20\d{2})?|Intelligent Robots and Systems", "IROS"),
     (r"\biclr\b(?:\s*20\d{2})?", "ICLR"),
     (r"\bneurips\b(?:\s*20\d{2})?", "NeurIPS"),
     (r"\bicml\b(?:\s*20\d{2})?", "ICML"),
@@ -250,15 +250,14 @@ def extract_links(text: str) -> tuple[str, str]:
 
 
 def detect_venue(text: str, existing: str = "") -> str:
-    """Detect conference/journal mention from comment or journal_ref."""
-    if existing:
-        return existing
+    """Detect or normalize conference/journal mention from comment, journal_ref, or existing venue."""
+    combined = f"{existing or ''} {text or ''}"
     for pat, label in VENUE_PATTERNS:
-        m = re.search(pat, text or "", re.I)
+        m = re.search(pat, combined, re.I)
         if m:
-            year_match = re.search(r"20\d{2}", m.group(0))
+            year_match = re.search(r"20\d{2}", m.group(0)) or re.search(r"20\d{2}", existing or "")
             return f"{label} {year_match.group(0)}" if year_match else label
-    return ""
+    return existing
 
 
 def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dict[str, Any]:

@@ -4,7 +4,7 @@
     "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
     "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
     "new_days": 7,
-    "max_items": 550
+    "max_items": 650
   },
   "tracks": [
     {
@@ -44,7 +44,9 @@
         "end-effector",
         "trajectory",
         "pick-and-place",
-        "deformable"
+        "deformable",
+        "imle",
+        "implicit maximum likelihood"
       ]
     },
     {
@@ -119,17 +121,18 @@
     "Sim-to-Real & Lab",
     "Implement Next"
   ],
-  "generated_at": "2026-12-02 05:28 UTC",
+  "generated_at": "2026-12-02 05:46 UTC",
   "generated_date": "2026-12-02",
-  "total_items": 550,
+  "total_items": 334,
   "source_counts": {
-    "HF Daily": 68,
-    "arXiv": 520,
-    "Conference / Index": 4,
-    "GitHub": 28
+    "HF Daily": 60,
+    "arXiv": 281,
+    "Conference / Index": 98,
+    "GitHub": 31,
+    "Manual": 1
   },
   "kind_counts": {
-    "paper": 522,
-    "repo": 28
+    "paper": 303,
+    "repo": 31
   }
 }
