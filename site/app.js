@@ -178,12 +178,21 @@
     }
     if (!tracks.length) tracks.push('Manual & Custom');
 
+    const domains = [];
+    if (/robot|manipulat|humanoid|bimanual|dexterous|tactile|grasp|sim2real|sim-to-real|isaac|mujoco|lerobot|vla|imle policy/.test(text)) {
+      domains.push('Robotics');
+    }
+    if (/transformer|attention|llm|vlm|vision-language|diffusion|flow|reinforcement|world model|multimodal|reasoning|imle|bert|gpt|clip/.test(text) || !domains.length) {
+      domains.push('AI');
+    }
+
     return {
       ...raw,
       areas: raw.areas && raw.areas.length ? raw.areas : areas,
       topics: raw.topics && raw.topics.length ? raw.topics : topics,
       methods: raw.methods && raw.methods.length ? raw.methods : methods,
       tracks: raw.tracks && raw.tracks.length ? raw.tracks : tracks,
+      domains: raw.domains && raw.domains.length ? raw.domains : domains,
       sources: raw.sources && raw.sources.length ? raw.sources : ['Manual'],
       isCustom: true,
     };
@@ -209,6 +218,7 @@
         (item.topics || []).join(' '),
         (item.methods || []).join(' '),
         (item.tracks || []).join(' '),
+        (item.domains || []).join(' '),
         (item.sources || []).join(' '),
       ]
         .filter(Boolean)
@@ -238,6 +248,7 @@
     q2: '',
     q3: '',
     mode: 'and',
+    domain: '',
     scope: '',
     kind: '',
     source: '',
@@ -265,6 +276,7 @@
     state.q2 = p.get('q2') || '';
     state.q3 = p.get('q3') || '';
     state.mode = p.get('mode') === 'or' ? 'or' : 'and';
+    state.domain = p.get('domain') || '';
     state.scope = p.get('scope') || '';
     state.kind = p.get('kind') || '';
     state.source = p.get('source') || '';
@@ -289,6 +301,7 @@
     if (state.q2) p.set('q2', state.q2);
     if (state.q3) p.set('q3', state.q3);
     if (state.mode !== 'and') p.set('mode', state.mode);
+    if (state.domain) p.set('domain', state.domain);
     if (state.scope) p.set('scope', state.scope);
     if (state.kind) p.set('kind', state.kind);
     if (state.source) p.set('source', state.source);
@@ -402,6 +415,7 @@
     const out = [];
     for (const item of ALL_ITEMS) {
       const u = getItemMeta(item.id);
+      if (state.domain && !(item.domains || []).includes(state.domain)) continue;
       if (state.scope && !(item.tracks || []).includes(state.scope)) continue;
       if (state.kind && item.kind !== state.kind) continue;
       if (state.source && !(item.sources || []).includes(state.source)) continue;
@@ -420,10 +434,12 @@
       const scores = rankingScores(item, u);
       if (state.link === 'months_top') {
         if (!state.year && !state.month && !isRecentDate(item.published || item.added_at, 31)) continue;
-        if (scores.months_top <= 0) continue;
+        if (!state.year && !state.month && scores.months_top <= 0) continue;
       }
-      if (state.link === 'all_time' && !((item.citations || 0) >= 5 || (item.stars || 0) >= 100 || (item.upvotes || 0) >= 20 || u.starred)) continue;
-      if (state.link === 'popular' && scores.popular <= 0) continue;
+      if (state.link === 'all_time' && !state.year) {
+        if (!((item.citations || 0) > 0 || (item.stars || 0) >= 50 || (item.upvotes || 0) >= 15 || u.starred)) continue;
+      }
+      if (state.link === 'popular' && !state.year && scores.popular <= 0) continue;
       if (state.link === 'rated' && !((item.upvotes || 0) > 0 || u.starred)) continue;
       if (state.link === 'code' && !item.code) continue;
       if (state.link === 'project' && !item.project) continue;
@@ -635,40 +651,35 @@
     });
   }
 
-  function renderTrackAndQueueBars() {
-    const trackCounts = new Map();
-    for (const item of ALL_ITEMS) {
-      for (const tr of item.tracks || []) {
-        trackCounts.set(tr, (trackCounts.get(tr) || 0) + 1);
-      }
-    }
-    const orderedTracks = [
-      ...(META.tracks || []).map((t) => t.name),
-      ...[...trackCounts.keys()].filter((t) => !(META.tracks || []).some((m) => m.name === t)),
-    ];
+  function renderDomainAndQueueBars() {
+    const aiCount = ALL_ITEMS.filter((it) => (it.domains || []).includes('AI')).length;
+    const roboCount = ALL_ITEMS.filter((it) => (it.domains || []).includes('Robotics')).length;
 
-    const trackBar = document.getElementById('trackBar');
-    trackBar.innerHTML =
-      `<button class="pill-tab ${state.scope === '' ? 'active' : ''}" data-track="" type="button">All Tracks <span class="cnt">${ALL_ITEMS.length}</span></button>` +
-      orderedTracks
-        .filter((tr) => trackCounts.has(tr))
+    const domainBar = document.getElementById('domainBar');
+    if (domainBar) {
+      const domainDefs = [
+        { key: '', label: 'All Categories', count: ALL_ITEMS.length },
+        { key: 'AI', label: 'AI', count: aiCount },
+        { key: 'Robotics', label: 'Robotics', count: roboCount },
+      ];
+      domainBar.innerHTML = domainDefs
         .map(
-          (tr) =>
-            `<button class="pill-tab ${state.scope === tr ? 'active' : ''}" data-track="${escHtml(tr)}" type="button">${escHtml(tr)} <span class="cnt">${trackCounts.get(tr)}</span></button>`
+          (d) =>
+            `<button class="domain-pill ${state.domain === d.key ? 'active' : ''}" data-domain="${d.key}" type="button">${d.label} <span class="cnt">${d.count}</span></button>`
         )
         .join('');
 
-    trackBar.querySelectorAll('.pill-tab').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.scope = btn.getAttribute('data-track') || '';
-        state.page = 1;
-        document.getElementById('scopeFilter').value = state.scope;
-        renderAll(true);
+      domainBar.querySelectorAll('.domain-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.domain = btn.getAttribute('data-domain') || '';
+          state.page = 1;
+          renderAll(true);
+        });
       });
-    });
+    }
 
     const queueDefs = [
-      { key: '', label: 'All' },
+      { key: '', label: 'Latest' },
       { key: 'status:new', label: 'New' },
       { key: 'link:months_top', label: "Month's Top" },
       { key: 'link:all_time', label: 'All-Time Best' },
@@ -719,121 +730,6 @@
     });
   }
 
-  function renderHighlights() {
-    const grid = document.getElementById('highlightsGrid');
-    if (!grid) return;
-    const scoped = getScopedItems().filter((it) => {
-      if (state.year && !(it.published || '').startsWith(state.year)) return false;
-      if (state.month && (it.published || '').slice(5, 7) !== state.month) return false;
-      return true;
-    });
-
-    const periodLabel = state.year || state.month
-      ? [state.year || 'All years', state.month ? MONTH_NAMES[Number(state.month) - 1] : ''].filter(Boolean).join(' · ')
-      : 'Last 30 days';
-
-    const specs = [
-      {
-        mode: 'months_top',
-        title: "Month's Top",
-        sub: `${periodLabel} · Upvotes, stars & cites`,
-        list: scoped
-          .filter((it) => (state.year || state.month) ? true : isRecentDate(it.published || it.added_at, 31))
-          .filter((it) => rankingScores(it, getItemMeta(it.id)).months_top > 0)
-          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).months_top - rankingScores(a, getItemMeta(a.id)).months_top)
-          .slice(0, 5),
-      },
-      {
-        mode: 'all_time',
-        title: 'All-Time Best',
-        sub: 'Landmark impact · Citations & stars',
-        list: scoped
-          .filter((it) => {
-            const u = getItemMeta(it.id);
-            return (it.citations || 0) >= 5 || (it.stars || 0) >= 100 || (it.upvotes || 0) >= 20 || u.starred;
-          })
-          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
-          .slice(0, 5),
-      },
-      {
-        mode: 'popular',
-        title: 'Most Popular',
-        sub: 'Repos & papers · GitHub ★, cites & ▲',
-        list: scoped
-          .filter((it) => rankingScores(it, getItemMeta(it.id)).popular > 0)
-          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).popular - rankingScores(a, getItemMeta(a.id)).popular)
-          .slice(0, 5),
-      },
-      {
-        mode: 'rated',
-        title: 'Most Rated',
-        sub: 'Community HF upvotes ▲ & personal ★',
-        list: scoped
-          .filter((it) => (it.upvotes || 0) > 0 || getItemMeta(it.id).starred)
-          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).rated - rankingScores(a, getItemMeta(a.id)).rated)
-          .slice(0, 5),
-      },
-    ];
-
-    grid.innerHTML = specs
-      .map(
-        (sp) => `
-      <div class="rank-card">
-        <div class="rank-head">
-          <div>
-            <h3 class="rank-title">${escHtml(sp.title)}</h3>
-            <div class="rank-sub">${escHtml(sp.sub)}</div>
-          </div>
-          <button type="button" class="btn-link" data-rank-all="${sp.mode}">Show all →</button>
-        </div>
-        <div class="rank-list">
-          ${
-            sp.list.length
-              ? sp.list
-                  .map(
-                    (it, idx) => `
-              <button type="button" class="rank-row" data-rank-item="${escHtml(it.id)}">
-                <span class="rank-num">0${idx + 1}</span>
-                <span class="rank-name">${escHtml(it.title)}</span>
-                <span class="rank-metric">${escHtml(formatMetricBadge(it, sp.mode))}</span>
-              </button>`
-                  )
-                  .join('')
-              : '<div class="modal-note">No matching ranked items in this date/track slice.</div>'
-          }
-        </div>
-      </div>`
-      )
-      .join('');
-
-    grid.querySelectorAll('[data-rank-all]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.getAttribute('data-rank-all');
-        state.link = mode;
-        state.sort = mode;
-        state.status = '';
-        state.page = 1;
-        applyStateToControls();
-        renderAll();
-        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-
-    grid.querySelectorAll('[data-rank-item]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.getAttribute('data-rank-item');
-        const item = ALL_ITEMS.find((x) => x.id === id);
-        if (!item) return;
-        clearAllFilters(true);
-        state.q = item.title;
-        state.expandedIds.add(item.id);
-        applyStateToControls();
-        renderAll();
-        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
-
   function renderTagCloud(baseForTags) {
     const topicCounts = new Map();
     const sourceCounts = new Map();
@@ -878,6 +774,7 @@
     if (state.q) chips.push({ k: 'q', label: `Search 1: ${state.q}` });
     if (state.q2) chips.push({ k: 'q2', label: `Search 2: ${state.q2}` });
     if (state.q3) chips.push({ k: 'q3', label: `Search 3: ${state.q3}` });
+    if (state.domain) chips.push({ k: 'domain', label: `Category: ${state.domain}` });
     if (state.scope) chips.push({ k: 'scope', label: `Track: ${state.scope}` });
     if (state.kind) chips.push({ k: 'kind', label: `Kind: ${state.kind}` });
     if (state.source) chips.push({ k: 'source', label: `Source: ${state.source}` });
@@ -1047,12 +944,26 @@
           })
           .join('');
 
+        const domainBadges = (item.domains && item.domains.length ? item.domains : ['AI'])
+          .map((d, di) => `<span class="domain-badge ${di > 0 ? 'secondary' : ''}">${escHtml(d)}</span>`)
+          .join('');
+        const kickerParts = [
+          item.venue || '',
+          item.published || item.added_at || '',
+          item.citations ? `${Number(item.citations).toLocaleString()} cites` : '',
+          item.upvotes ? `▲ ${item.upvotes}` : '',
+          item.stars ? `★ ${Number(item.stars).toLocaleString()}` : '',
+        ].filter(Boolean);
+
         return `
           <article class="paper ${isOpen ? 'open' : ''}" data-id="${escHtml(item.id)}">
             <div class="idx">${num}</div>
             <div class="body">
-              <div class="card-head">
-                <button type="button" class="title" data-toggle="${escHtml(item.id)}">${highlightText(item.title, terms)}</button>
+              <div class="card-top-row">
+                <div class="card-kicker">
+                  ${domainBadges}
+                  <span class="kicker-meta">${escHtml(kickerParts.join(' · '))}</span>
+                </div>
                 <div class="card-controls">
                   <button type="button" class="star-btn ${u.starred ? 'on' : ''}" data-star="${escHtml(item.id)}" title="Star / Prioritize">${u.starred ? '★' : '☆'}</button>
                   <select class="status-select ${u.status ? 'has-status' : ''}" id="status-${escHtml(item.id)}" name="status-${escHtml(item.id)}" data-status-id="${escHtml(item.id)}" aria-label="Reading status">
@@ -1063,6 +974,10 @@
                     <option value="implemented" ${u.status === 'implemented' ? 'selected' : ''}>Implemented</option>
                   </select>
                 </div>
+              </div>
+
+              <div class="card-head">
+                <button type="button" class="title" data-toggle="${escHtml(item.id)}">${highlightText(item.title, terms)}</button>
               </div>
 
               <div class="authors">${authorsHtml}</div>
@@ -1143,7 +1058,6 @@
         const u = getItemMeta(id);
         updateItemMeta(id, { starred: !u.starred });
         renderHeaderAndOverview();
-        renderHighlights();
         renderLearningSection();
         renderPapers(LAST_FILTERED);
       });
@@ -1332,8 +1246,11 @@
   let chartsDirty = true;
 
   function getScopedItems() {
-    if (!state.scope) return ALL_ITEMS;
-    return ALL_ITEMS.filter((i) => (i.tracks || []).includes(state.scope));
+    return ALL_ITEMS.filter((i) => {
+      if (state.domain && !(i.domains || []).includes(state.domain)) return false;
+      if (state.scope && !(i.tracks || []).includes(state.scope)) return false;
+      return true;
+    });
   }
 
   function themePalette() {
@@ -1419,7 +1336,8 @@
 
   function renderTaxonomyAndEDA() {
     const scoped = getScopedItems();
-    const labelText = state.scope ? `${state.scope} (${scoped.length})` : `All tracks (${scoped.length})`;
+    const scopeParts = [state.domain, state.scope].filter(Boolean);
+    const labelText = scopeParts.length ? `${scopeParts.join(' · ')} (${scoped.length})` : `All (${scoped.length})`;
     document.querySelectorAll('.scope-label').forEach((el) => {
       el.textContent = labelText;
     });
@@ -1810,6 +1728,7 @@
     state.q = '';
     state.q2 = '';
     state.q3 = '';
+    state.domain = '';
     state.scope = '';
     state.kind = '';
     state.source = '';
@@ -1830,8 +1749,7 @@
 
   function renderAll(rebuildCharts) {
     syncQueryParams();
-    renderHighlights();
-    renderTrackAndQueueBars();
+    renderDomainAndQueueBars();
     const baseForTags = filterItems(true);
     renderTagCloud(baseForTags);
     renderActiveChips();

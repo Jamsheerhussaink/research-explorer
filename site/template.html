@@ -42,7 +42,6 @@
       <nav class="side-nav" id="sideNav">
         <div class="nav-label">INDEX</div>
         <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
-        <a href="#highlights" class="nav-link" data-section="highlights">Rankings &amp; Best</a>
         <a href="#search" class="nav-link" data-section="search">Explore &amp; Feed</a>
         <a href="#learning" class="nav-link" data-section="learning">Learning Queue</a>
         <a href="#taxonomy" class="nav-link" data-section="taxonomy">Taxonomy</a>
@@ -63,31 +62,18 @@
         <div class="kpis" id="heroKpis"></div>
       </section>
 
-      <!-- RANKINGS & BEST -->
-      <section id="highlights" class="section">
-        <div class="sec-head">
-          <div>
-            <div class="eyebrow">CURATED RANKINGS</div>
-            <h2>Top, Popular &amp; All-Time Best</h2>
-          </div>
-          <span class="badge-outline scope-label">All tracks</span>
-        </div>
-
-        <div class="highlights-grid" id="highlightsGrid"></div>
-      </section>
-
-      <!-- EXPLORE & SEARCH -->
+      <!-- EXPLORE & SEARCH (ONE UNIFIED FRAME) -->
       <section id="search" class="section">
         <div class="sec-head">
           <div>
-            <div class="eyebrow">SEARCH &amp; TRACK</div>
+            <div class="eyebrow">CHOOSE CATEGORY &amp; VIEW</div>
             <h2>Explore Feed</h2>
           </div>
           <div class="sec-meta" id="resultCount">0 items</div>
         </div>
 
-        <div class="track-bar" id="trackBar"></div>
-        <div class="queue-bar" id="queueBar"></div>
+        <div class="domain-bar" id="domainBar" aria-label="Category filter"></div>
+        <div class="queue-bar" id="queueBar" aria-label="View and ranking selector"></div>
 
         <div class="search-panel">
           <div class="search-row">

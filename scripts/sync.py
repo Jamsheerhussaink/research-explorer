@@ -313,7 +313,7 @@ def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[di
         (q, f"title_and_abstract.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},has_abstract:true", "publication_date:desc", per_query)
         for q in queries
     ] + [
-        (q, f"title_and_abstract.search:{q},to_publication_date:{to_date},has_abstract:true", "cited_by_count:desc", 8)
+        (q, f"title_and_abstract.search:{q},to_publication_date:{to_date},has_abstract:true", "cited_by_count:desc", 10)
         for q in all_time_queries
     ]
 

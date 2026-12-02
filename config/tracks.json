@@ -4,7 +4,7 @@
     "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
     "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
     "new_days": 7,
-    "max_items": 700
+    "max_items": 750
   },
   "sources": {
     "arxiv_rss": {
@@ -30,6 +30,11 @@
         "\"IMLE-VLA\""
       ],
       "all_time_queries": [
+        "\"Attention Is All You Need\"",
+        "\"Denoising Diffusion Probabilistic Models\" OR \"Latent Diffusion Models\"",
+        "\"BERT: Pre-training\" OR \"Language Models are Few-Shot Learners\" OR \"LoRA: Low-Rank Adaptation\"",
+        "\"An Image is Worth 16x16 Words\" OR \"Learning Transferable Visual Models\" CLIP",
+        "\"Proximal Policy Optimization\" OR \"Soft Actor-Critic\" OR \"DeepSeekMath\"",
         "\"Diffusion Policy\" robot",
         "\"Vision-Language-Action\" OR \"OpenVLA\" OR \"RT-2\" robot",
         "\"Action Chunking\" OR \"ALOHA\" robot",
@@ -73,7 +78,11 @@
         "vision-language", "vlm", "multimodal", "world model", "video generation",
         "spatial reasoning", "3d gaussian", "gaussian splatting", "reasoning model",
         "test-time compute", "agentic", "long-horizon", "memory", "embodied agent",
-        "tool use", "foundation model", "point cloud", "4d scene", "4d reconstruction"
+        "tool use", "foundation model", "point cloud", "4d scene", "4d reconstruction",
+        "transformer", "self-attention", "language model", "large language model",
+        "denoising diffusion", "latent diffusion", "image synthesis",
+        "vision transformer", "contrastive learning", "low-rank adaptation", "lora",
+        "bert", "gpt-3"
       ]
     },
     {

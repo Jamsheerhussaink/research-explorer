@@ -249,6 +249,50 @@ def extract_links(text: str) -> tuple[str, str]:
     return project, code
 
 
+ROBOTICS_DOMAIN_PATTERNS: list[str] = [
+    r"\brobot", r"\bmanipulat", r"\bhumanoid\b", r"\bbimanual\b", r"\bdual[- ]arm\b",
+    r"\bdexterous\b", r"\btactile\b", r"\bgrasp", r"\blocomo", r"\bquadruped\b",
+    r"\bteleoperat", r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bisaac\s?(?:sim|lab|gym)\b",
+    r"\bmujoco\b", r"\blerobot\b", r"\bvla\b", r"\bvision[- ]language[- ]action\b",
+    r"\bembodied\b", r"\bmpc\b", r"\bmodel predictive control\b", r"\bgripper\b",
+    r"\bactuator\b", r"\bvisuomotor polic", r"\bimle policy\b", r"\bwhole[- ]body\b",
+    r"\bautonomous driving\b", r"\bnavigation\b",
+]
+
+AI_DOMAIN_PATTERNS: list[str] = [
+    r"\btransformer\b", r"\battention\b", r"\bllm\b", r"\blarge language model\b",
+    r"\bvlm\b", r"\bvision[- ]language\b", r"\bdiffusion\b", r"\bflow matching\b",
+    r"\breinforcement learning\b", r"\bworld model\b", r"\bmultimodal\b", r"\breasoning\b",
+    r"\bagent(?:ic|s)?\b", r"\bneural network\b", r"\bdeep learning\b", r"\bimitation learning\b",
+    r"\bbehavior cloning\b", r"\bppo\b", r"\bsac\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b",
+    r"\bimle\b", r"\bimplicit maximum likelihood\b", r"\bbert\b", r"\bgpt\b", r"\bclip\b",
+    r"\blora\b", r"\bfoundation model\b", r"\bpost[- ]training\b", r"\bgenerative\b",
+]
+
+
+def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str]) -> list[str]:
+    """Assign high-level domain labels ('Robotics' and/or 'AI')."""
+    cats = set(item.get("categories") or [])
+    is_robotics = (
+        "cs.RO" in cats
+        or "Robot Learning & Embodied AI" in matched_tracks
+        or any(re.search(pat, combined, re.I) for pat in ROBOTICS_DOMAIN_PATTERNS)
+    )
+    is_ai = (
+        bool(cats & {"cs.AI", "cs.LG", "cs.CL", "cs.CV"})
+        or "Foundation Models & VLMs" in matched_tracks
+        or any(re.search(pat, combined, re.I) for pat in AI_DOMAIN_PATTERNS)
+    )
+    domains: list[str] = []
+    if is_robotics:
+        domains.append("Robotics")
+    if is_ai:
+        domains.append("AI")
+    if not domains:
+        domains.append("AI")
+    return domains
+
+
 def detect_venue(text: str, existing: str = "") -> str:
     """Detect or normalize conference/journal mention from comment, journal_ref, or existing venue."""
     combined = f"{existing or ''} {text or ''}"
@@ -346,6 +390,7 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
     item["methods"] = methods
     item["tags"] = tags
     item["tracks"] = matched_tracks
+    item["domains"] = detect_domains(item, combined, matched_tracks)
     if venue:
         item["venue"] = venue
     return item
