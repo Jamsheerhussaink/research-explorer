@@ -20,7 +20,7 @@ interface SingleBarProps {
   onBarClick?: (label: string, index: number) => void;
 }
 
-export function MonochromeBarChart({ labels, values, horizontal = true, isDark, onBarClick }: SingleBarProps) {
+export function MonochromeBarChart({ labels, values, horizontal = true, onBarClick }: SingleBarProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const chartRef = useRef<Chart | null>(null);
 
@@ -32,12 +32,6 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
       chartRef.current = null;
     }
 
-    const barColor = isDark ? "#60a5fa" : "#1e40af";
-    const barHover = isDark ? "#93c5fd" : "#1d4ed8";
-    const labelInk = isDark ? "#e2e8f0" : "#0f172a";
-    const muted = isDark ? "#94a3b8" : "#64748b";
-    const grid = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.07)";
-
     const config: ChartConfiguration<"bar"> = {
       type: "bar",
       data: {
@@ -45,10 +39,10 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
         datasets: [
           {
             data: values,
-            backgroundColor: barColor,
-            hoverBackgroundColor: barHover,
-            borderRadius: 4,
-            barPercentage: 0.65,
+            backgroundColor: "#efe6d0",
+            hoverBackgroundColor: "#ff6a3d",
+            borderRadius: 2,
+            barPercentage: 0.6,
           },
         ],
       },
@@ -60,9 +54,11 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: isDark ? "#1e293b" : "#0f172a",
-            titleColor: "#f8fafc",
-            bodyColor: "#e2e8f0",
+            backgroundColor: "#1f1d17",
+            borderColor: "#322f25",
+            borderWidth: 1,
+            titleColor: "#efe6d0",
+            bodyColor: "#ff6a3d",
             cornerRadius: 6,
             padding: 10,
           },
@@ -71,14 +67,14 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
           x: {
             beginAtZero: !horizontal,
             border: { display: false },
-            grid: horizontal ? { color: grid } : { display: false },
-            ticks: { color: horizontal ? muted : labelInk, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
+            grid: horizontal ? { color: "#262319" } : { display: false },
+            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
           y: {
             beginAtZero: horizontal,
             border: { display: false },
-            grid: horizontal ? { display: false } : { color: grid },
-            ticks: { color: horizontal ? labelInk : muted, font: { family: "Inter, ui-sans-serif, sans-serif", size: 11.5 } },
+            grid: horizontal ? { display: false } : { color: "#262319" },
+            ticks: { color: "#efe6d0", font: { family: "Recursive, ui-sans-serif, sans-serif", size: 11.5 } },
           },
         },
         onClick: (_, elements) => {
@@ -97,7 +93,7 @@ export function MonochromeBarChart({ labels, values, horizontal = true, isDark, 
         chartRef.current = null;
       }
     };
-  }, [labels, values, horizontal, isDark, onBarClick]);
+  }, [labels, values, horizontal, onBarClick]);
 
   return <canvas ref={canvasRef} />;
 }
@@ -109,7 +105,7 @@ interface StackedTimelineProps {
   onMonthClick?: (ym: string) => void;
 }
 
-export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthClick }: StackedTimelineProps) {
+export function MonochromeStackedTimeline({ months, datasets, onMonthClick }: StackedTimelineProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const chartRef = useRef<Chart | null>(null);
 
@@ -121,12 +117,7 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
       chartRef.current = null;
     }
 
-    const labelInk = isDark ? "#cbd5e1" : "#334155";
-    const muted = isDark ? "#94a3b8" : "#64748b";
-    const grid = isDark ? "rgba(148,163,184,0.12)" : "rgba(15,23,42,0.07)";
-    const palette = isDark
-      ? ["#93c5fd", "#60a5fa", "#3b82f6", "#64748b", "#334155"]
-      : ["#1e3a8a", "#2563eb", "#60a5fa", "#94a3b8", "#cbd5e1"];
+    const palette = ["#ff6a3d", "#efe6d0", "#b8af98", "#8f8874", "#4a4536"];
 
     chartRef.current = new Chart(canvas, {
       type: "bar",
@@ -148,18 +139,20 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
           legend: {
             position: "bottom",
             labels: {
-              color: labelInk,
+              color: "#8f8874",
               boxWidth: 10,
               boxHeight: 10,
               usePointStyle: true,
               pointStyle: "rectRounded",
-              font: { family: "Inter, ui-sans-serif, sans-serif", size: 11.5 },
+              font: { family: "Recursive, ui-sans-serif, sans-serif", size: 11.5 },
             },
           },
           tooltip: {
-            backgroundColor: isDark ? "#1e293b" : "#0f172a",
-            titleColor: "#f8fafc",
-            bodyColor: "#e2e8f0",
+            backgroundColor: "#1f1d17",
+            borderColor: "#322f25",
+            borderWidth: 1,
+            titleColor: "#efe6d0",
+            bodyColor: "#efe6d0",
             cornerRadius: 6,
             padding: 10,
           },
@@ -169,14 +162,14 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
             stacked: true,
             border: { display: false },
             grid: { display: false },
-            ticks: { color: muted, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
+            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
           y: {
             stacked: true,
             beginAtZero: true,
             border: { display: false },
-            grid: { color: grid },
-            ticks: { color: muted, font: { family: "JetBrains Mono, ui-monospace, monospace", size: 11 } },
+            grid: { color: "#262319" },
+            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
         },
         onClick: (_, elements) => {
@@ -193,7 +186,7 @@ export function MonochromeStackedTimeline({ months, datasets, isDark, onMonthCli
         chartRef.current = null;
       }
     };
-  }, [months, datasets, isDark, onMonthClick]);
+  }, [months, datasets, onMonthClick]);
 
   return <canvas ref={canvasRef} />;
 }

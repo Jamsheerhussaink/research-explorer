@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DOMAIN_OPTIONS, MONTH_NAMES, formatDisplayTitle, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
 import type { MetaData, ResearchItem, UserItemMeta } from "@/lib/types";
@@ -147,26 +146,20 @@ export function DashboardHub({
   }
 
   return (
-    <section id="dashboard" className="pb-12 scroll-mt-20">
-      {/* CLEAN UNDERLINED CATEGORY TABS ABOVE DASHBOARD */}
-      <nav
-        aria-label="Research categories"
-        className="flex flex-wrap items-center justify-center gap-1 sm:gap-5 border-b border-border mb-7"
-      >
+    <section id="dashboard" className="pb-12">
+      {/* DOMAIN CATEGORY PILL BAR */}
+      <nav aria-label="Research categories" className="flex flex-wrap items-center gap-1.5 mb-7">
         <button
           type="button"
           onClick={() => onDomainChange("")}
           className={cn(
-            "inline-flex items-center gap-1.5 border-b-2 px-2.5 pb-2.5 pt-1 text-sm transition-colors -mb-px",
-            domain === ""
-              ? "border-primary font-semibold text-foreground"
-              : "border-transparent font-medium text-muted-foreground hover:text-foreground"
+            "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
+            domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
           )}
         >
           <span>All</span>
-          <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{allItems.length}</span>
+          <span className="hb-mono text-[11px] opacity-75">{allItems.length}</span>
         </button>
-
         {DOMAIN_OPTIONS.map((d) => {
           const active = domain === d;
           return (
@@ -175,37 +168,64 @@ export function DashboardHub({
               type="button"
               onClick={() => onDomainChange(d)}
               className={cn(
-                "inline-flex items-center gap-1.5 border-b-2 px-2.5 pb-2.5 pt-1 text-sm transition-colors -mb-px",
-                active
-                  ? "border-primary font-semibold text-foreground"
-                  : "border-transparent font-medium text-muted-foreground hover:text-foreground"
+                "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                active ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
               )}
             >
               <span>{d}</span>
-              <span className="font-mono text-[11px] tabular-nums text-muted-foreground">{domainCounts.get(d) || 0}</span>
+              <span className="hb-mono text-[11px] opacity-75">{domainCounts.get(d) || 0}</span>
             </button>
           );
         })}
       </nav>
 
-      {/* CLEAN EDITORIAL HEADER + COMPACT SELECTORS */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground">
-            {domain || "Research"} Dashboard
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {stats.total.toLocaleString()} papers &amp; repos · {stats.rated.toLocaleString()} community rated ·{" "}
-            {stats.withCode.toLocaleString()} with open code · {stats.recent.toLocaleString()} added this week
-          </p>
+      {/* EDITORIAL H1 + LEDE */}
+      <div className="max-w-[700px]">
+        <h1 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.012em] text-hb-ink">
+          {domain || "Physical AI & Robotics"} index
+        </h1>
+        <p className="mt-3 text-[17px] sm:text-[18px] leading-[1.6] text-hb-dim">
+          Curated rankings and benchmark trajectories across China, USA, and Europe research labs—updated continuously
+          from arXiv, Hugging Face Daily, OpenAlex, and official code releases.
+        </p>
+      </div>
+
+      {/* SIGNATURE HEXBRAIN FACTS STRIP */}
+      <div className="my-7 border-y border-hb-line py-4 flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap gap-x-10 gap-y-4 hb-mono-half">
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] tracking-[0.04em] text-hb-dim">tracked works</span>
+            <b className="text-[24px] font-normal leading-[1.15] text-hb-ink hb-mono">
+              {stats.total.toLocaleString()}
+            </b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] tracking-[0.04em] text-hb-dim">community rated</span>
+            <b className="text-[24px] font-normal leading-[1.15] text-hb-ink hb-mono">
+              {stats.rated.toLocaleString()}
+            </b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] tracking-[0.04em] text-hb-dim">open code</span>
+            <b className="text-[24px] font-normal leading-[1.15] text-hb-ink hb-mono">
+              {stats.withCode.toLocaleString()}
+            </b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] tracking-[0.04em] text-hb-dim">added this week</span>
+            <b className="text-[24px] font-normal leading-[1.15] text-hb-hot hb-mono">
+              {stats.recent.toLocaleString()}
+            </b>
+          </div>
         </div>
 
+        {/* RANKING FEED + YEAR + MONTH CONTROLS */}
         <div className="flex flex-wrap items-center gap-2">
           <Select
             value={activeMode === "newest" ? "latest" : activeMode}
             onValueChange={(v) => onViewChange(v === "latest" ? "" : v)}
           >
-            <SelectTrigger aria-label="Feed ranking" className="h-9 w-[148px]">
+            <SelectTrigger aria-label="Feed ranking" className="h-8 w-[144px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -218,7 +238,7 @@ export function DashboardHub({
           </Select>
 
           <Select value={year || "all"} onValueChange={(v) => onYearChange(v === "all" ? "" : v)}>
-            <SelectTrigger aria-label="Filter year" className="h-9 w-[124px]">
+            <SelectTrigger aria-label="Filter year" className="h-8 w-[122px]">
               <SelectValue placeholder="All years" />
             </SelectTrigger>
             <SelectContent>
@@ -232,7 +252,7 @@ export function DashboardHub({
           </Select>
 
           <Select value={month || "all"} onValueChange={(v) => onMonthChange(v === "all" ? "" : v)}>
-            <SelectTrigger aria-label="Filter month" className="h-9 w-[148px]">
+            <SelectTrigger aria-label="Filter month" className="h-8 w-[142px]">
               <SelectValue placeholder="All months" />
             </SelectTrigger>
             <SelectContent>
@@ -252,51 +272,55 @@ export function DashboardHub({
         </div>
       </div>
 
-      {/* 3 CLEAN EDITORIAL TOP 10 LEADERBOARDS */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      {/* 3 ARCHITECTURAL TOP-10 LEADERBOARD COLUMNS */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {topCards.map((card) => (
-          <Card key={card.title} className="overflow-hidden flex flex-col">
-            <div className="flex items-start justify-between gap-2 px-4 py-3 border-b border-border bg-muted/30">
-              <div className="min-w-0">
-                <h2 className="text-sm font-semibold tracking-tight text-foreground truncate">{card.title}</h2>
-                <p className="text-xs text-muted-foreground truncate mt-0.5">{card.sub}</p>
-              </div>
+          <div key={card.title} className="flex flex-col">
+            <div className="hb-kicker mb-1.5">
+              <span>{card.title}</span>
+            </div>
+            <div className="flex items-center justify-between gap-2 pb-3 text-[12px] text-hb-dim hb-mono-half">
+              <span className="truncate">{card.sub}</span>
               <button
                 type="button"
                 onClick={() => onViewAllRank(card.mode)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline underline-offset-4 shrink-0 whitespace-nowrap pt-0.5"
+                className="inline-flex items-center gap-1 text-hb-ink underline decoration-hb-dim underline-offset-[3px] hover:text-hb-hot hover:decoration-hb-hot shrink-0 whitespace-nowrap"
               >
                 View all <ArrowRight className="h-3 w-3" />
               </button>
             </div>
 
-            <div className="divide-y divide-border/60 flex-1">
+            <div className="divide-y divide-hb-row border-t border-hb-line">
               {card.list.length ? (
                 card.list.map((it, idx) => (
                   <button
                     key={it.id}
                     type="button"
                     onClick={() => onSelectItem(it)}
-                    className="group grid w-full grid-cols-[22px_minmax(0,1fr)_auto] items-center gap-2.5 px-4 py-2.5 text-left transition-colors hover:bg-muted/45"
+                    className="group relative grid w-full grid-cols-[24px_minmax(0,1fr)_auto] items-baseline gap-2.5 py-2.5 text-left transition-colors"
                   >
-                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -left-3 top-1/2 h-px w-[6px] bg-hb-hot opacity-0 transition-opacity group-hover:opacity-100"
+                    />
+                    <span className="text-[11px] text-hb-dim hb-mono">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="text-[13px] font-medium text-foreground group-hover:text-primary truncate">
+                    <span className="text-[13.5px] font-normal text-hb-ink group-hover:text-hb-hot truncate transition-colors">
                       {formatDisplayTitle(it.title)}
                     </span>
-                    <span className="font-mono text-[11px] tabular-nums text-muted-foreground whitespace-nowrap">
+                    <span className="text-[11.5px] text-hb-dim hb-mono whitespace-nowrap">
                       {formatMetricBadge(it, card.metricMode)}
                     </span>
                   </button>
                 ))
               ) : (
-                <p className="py-8 px-4 text-center text-xs text-muted-foreground">
+                <p className="py-8 text-center text-[13px] text-hb-dim">
                   No matching items in this selection.
                 </p>
               )}
             </div>
-          </Card>
+          </div>
         ))}
       </div>
     </section>

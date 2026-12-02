@@ -5,15 +5,30 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
-        mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
+        sans: ["Recursive", "ui-sans-serif", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["Recursive", "ui-monospace", "SFMono-Regular", "Menlo", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
+        md: "calc(var(--radius) - 1px)",
+        sm: "calc(var(--radius) - 2px)",
       },
       colors: {
+        hb: {
+          bg: "#13120e",
+          inset: "#17150f",
+          field: "#191712",
+          raise: "#1f1d17",
+          row: "#262319",
+          dial: "#2a271f",
+          line: "#322f25",
+          leader: "#4a4536",
+          dot: "#5a5443",
+          dim: "#8f8874",
+          ink: "#efe6d0",
+          hot: "#ff6a3d",
+          red: "#ff3b30",
+        },
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
         card: {

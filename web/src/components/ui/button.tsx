@@ -4,20 +4,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-1.5 whitespace-nowrap rounded-[7px] text-[13px] font-normal transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hb-hot disabled:pointer-events-none disabled:opacity-45",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
-        outline: "border border-input bg-card hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-accent",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline text-xs font-medium",
+        default: "bg-hb-ink text-hb-bg hover:bg-hb-hot hover:text-hb-bg",
+        outline: "bg-hb-raise text-hb-ink hover:bg-hb-line border border-hb-line/80",
+        secondary: "bg-hb-raise text-hb-ink hover:bg-hb-line",
+        ghost: "text-hb-dim hover:text-hb-ink hover:bg-hb-raise",
+        link: "text-hb-ink underline decoration-hb-dim underline-offset-[3px] hover:text-hb-hot hover:decoration-hb-hot text-[13px] p-0 h-auto",
       },
       size: {
-        default: "h-9 px-3.5 py-2",
-        sm: "h-7 px-2.5 text-xs",
-        lg: "h-10 px-5 text-sm",
+        default: "h-8 px-3.5",
+        sm: "h-7 px-2.5 text-[12px]",
+        lg: "h-9 px-4 text-[13px]",
         icon: "h-8 w-8 p-0",
       },
     },

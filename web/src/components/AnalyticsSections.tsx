@@ -1,7 +1,6 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { MonochromeBarChart, MonochromeStackedTimeline } from "@/components/MonochromeChart";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import type { ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -24,6 +23,41 @@ interface AnalyticsProps {
   onFilterAuthor: (author: string) => void;
   onFilterYearMonth: (year: string, month: string) => void;
   onFilterHeatmap: (area: string, method: string) => void;
+}
+
+function CombBarList({
+  rows,
+  onClickRow,
+}: {
+  rows: Array<{ label: string; count: number; value?: string }>;
+  onClickRow: (label: string, idx: number) => void;
+}) {
+  const maxVal = Math.max(1, ...rows.map((r) => r.count));
+  return (
+    <div className="space-y-2">
+      {rows.map((r, idx) => {
+        const pct = Math.max(4, Math.round((r.count / maxVal) * 100));
+        return (
+          <button
+            key={r.label}
+            type="button"
+            onClick={() => onClickRow(r.value || r.label, idx)}
+            className="group grid w-full grid-cols-[minmax(120px,220px)_1fr_auto] items-center gap-4 py-1 text-left transition-colors"
+          >
+            <span className="truncate text-[13.5px] text-hb-ink group-hover:text-hb-hot transition-colors">
+              {r.label}
+            </span>
+            <span className="hb-comb-track">
+              <span className="hb-comb-bar" style={{ width: `${pct}%` }} />
+            </span>
+            <span className="text-[12px] text-hb-dim group-hover:text-hb-hot hb-mono">
+              {r.count.toLocaleString()}
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
 }
 
 export function AnalyticsSections({
@@ -115,8 +149,8 @@ export function AnalyticsSections({
     const maxSubCount = Math.max(1, ...sortedAreas.flatMap(([, r]) => [...r.subs.values()]));
 
     const topSubs = [...subCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
-    const topMethods = [...methodCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12);
-    const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 16);
+    const topMethods = [...methodCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
 
     const hmAreas = sortedAreas.map((x) => x[0]).filter((a) => a !== "Other").slice(0, 6);
     const hmMethods = topMethods.map((x) => x[0]).slice(0, 8);
@@ -135,7 +169,7 @@ export function AnalyticsSections({
 
     authorLens.sort((a, b) => a - b);
     const medianAuth = authorLens.length ? authorLens[Math.floor(authorLens.length / 2)] : 0;
-    const freqAuth = [...authCounts.entries()].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 14);
+    const freqAuth = [...authCounts.entries()].filter(([, c]) => c > 1).sort((a, b) => b[1] - a[1]).slice(0, 12);
     const topAuthors = freqAuth.length ? freqAuth : [...authCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
 
     const bins = ["1", "2–3", "4–5", "6–8", "9–12", "13+"];
@@ -185,372 +219,314 @@ export function AnalyticsSections({
   };
 
   return (
-    <>
-      {/* LEARNING QUEUE */}
-      <section id="learning" className="pb-14 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-5 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Learning Queue &amp; Collections</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Personal reading tracker &amp; local folders</p>
-          </div>
-          <span className="font-mono text-xs text-muted-foreground">Saved in browser</span>
-        </div>
+    <div className="space-y-12 pb-10">
+      {/* EDITORIAL H1 */}
+      <div className="max-w-[700px]">
+        <h1 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.012em] text-hb-ink">
+          Study queue &amp; corpus analytics
+        </h1>
+        <p className="mt-3 text-[17px] leading-[1.6] text-hb-dim">
+          Reading progress, personal collections, topic distributions, and publication cadence across {scopeLabel}. Click
+          any bar or matrix cell to inspect matching papers.
+        </p>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="text-sm font-semibold">Reading Progress</span>
-              <span className="text-xs text-muted-foreground">
-                {counts.read + counts.implemented} completed · {counts.reading + counts.to_read} queued · {counts.notes} notes
+      {/* LEARNING QUEUE */}
+      <section id="learning" className="space-y-6">
+        <div className="hb-kicker">Learning queue &amp; reading progress</div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-hb-line pt-5">
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+              <span className="text-[15px] text-hb-ink">Reading progress</span>
+              <span className="text-[12px] text-hb-dim hb-mono-half">
+                {counts.read + counts.implemented} done · {counts.reading + counts.to_read} queued · {counts.notes} notes
               </span>
             </div>
 
-            <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-muted">
-              <div className="bg-primary transition-all" style={{ width: `${(counts.implemented / totalAll) * 100}%` }} title={`Implemented: ${counts.implemented}`} />
-              <div className="bg-primary/65 transition-all" style={{ width: `${(counts.read / totalAll) * 100}%` }} title={`Read: ${counts.read}`} />
-              <div className="bg-slate-400 dark:bg-slate-500 transition-all" style={{ width: `${(counts.reading / totalAll) * 100}%` }} title={`Reading: ${counts.reading}`} />
-              <div className="bg-slate-300 dark:bg-slate-700 transition-all" style={{ width: `${(counts.to_read / totalAll) * 100}%` }} title={`To Read: ${counts.to_read}`} />
+            <div className="flex h-2 w-full overflow-hidden rounded-[2px] bg-hb-raise">
+              <div className="bg-hb-hot transition-all" style={{ width: `${(counts.implemented / totalAll) * 100}%` }} />
+              <div className="bg-hb-ink transition-all" style={{ width: `${(counts.read / totalAll) * 100}%` }} />
+              <div className="bg-hb-dim transition-all" style={{ width: `${(counts.reading / totalAll) * 100}%` }} />
+              <div className="bg-hb-leader transition-all" style={{ width: `${(counts.to_read / totalAll) * 100}%` }} />
             </div>
 
             <div className="flex flex-wrap gap-2 mt-4">
               {[
-                { key: "implemented", label: "Implemented", count: counts.implemented, dot: "bg-primary" },
-                { key: "read", label: "Read", count: counts.read, dot: "bg-primary/65" },
-                { key: "reading", label: "Reading", count: counts.reading, dot: "bg-slate-400 dark:bg-slate-500" },
-                { key: "to_read", label: "To Read", count: counts.to_read, dot: "bg-slate-300 dark:bg-slate-700" },
-                { key: "unreviewed", label: "Unreviewed", count: counts.unreviewed, dot: "bg-border" },
+                { key: "implemented", label: "Implemented", count: counts.implemented, dot: "bg-hb-hot" },
+                { key: "read", label: "Read", count: counts.read, dot: "bg-hb-ink" },
+                { key: "reading", label: "Reading", count: counts.reading, dot: "bg-hb-dim" },
+                { key: "to_read", label: "To Read", count: counts.to_read, dot: "bg-hb-leader" },
+                { key: "unreviewed", label: "Unreviewed", count: counts.unreviewed, dot: "bg-hb-line" },
               ].map((seg) => (
                 <button
                   key={seg.key}
                   type="button"
                   onClick={() => onFilterStatus(seg.key)}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+                  className="inline-flex items-center gap-1.5 rounded-[5px] bg-hb-raise px-2.5 py-1 text-[12px] text-hb-dim hover:text-hb-ink hover:bg-hb-line transition-colors"
                 >
-                  <span className={cn("h-2 w-2 rounded-full", seg.dot)} />
+                  <span className={cn("h-1.5 w-1.5 rounded-full", seg.dot)} />
                   <span>
-                    {seg.label} <span className="font-mono">{seg.count}</span>
+                    {seg.label} <span className="hb-mono text-hb-ink ml-0.5">{seg.count}</span>
                   </span>
                 </button>
               ))}
             </div>
-          </Card>
+          </div>
 
-          <Card className="p-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <span className="text-sm font-semibold">Collections</span>
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span className="text-[15px] text-hb-ink">Collections</span>
               <form onSubmit={handleCreateCollection} className="flex gap-1.5">
                 <Input
                   value={newCollection}
                   onChange={(e) => setNewCollection(e.target.value)}
-                  placeholder="New folder…"
-                  className="h-7 w-40 text-xs"
+                  placeholder="New collection…"
+                  className="h-7 w-40 text-[12px]"
                 />
-                <Button type="submit" variant="outline" size="sm">
+                <Button type="submit" variant="secondary" size="sm">
                   Create
                 </Button>
               </form>
             </div>
             <div className="flex flex-wrap gap-1.5">
               {[...collCounts.entries()].map(([name, cnt]) => (
-                <Button
+                <button
                   key={name}
-                  variant={activeCollection === name ? "default" : "outline"}
-                  size="sm"
+                  type="button"
                   onClick={() => onFilterCollection(activeCollection === name ? "" : name)}
+                  className={cn(
+                    "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                    activeCollection === name
+                      ? "bg-hb-ink text-hb-bg"
+                      : "bg-hb-raise text-hb-dim hover:bg-hb-line hover:text-hb-ink"
+                  )}
                 >
                   <span>{name}</span>
-                  <span className="font-mono text-[11px] opacity-75">{cnt}</span>
-                </Button>
+                  <span className="hb-mono text-[11px] opacity-80">{cnt}</span>
+                </button>
               ))}
             </div>
-          </Card>
+          </div>
         </div>
       </section>
 
-      {/* TAXONOMY */}
-      <section id="taxonomy" className="pb-14 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-5 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Topic Taxonomy</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Hierarchical research landscape · {scopeLabel}</p>
-          </div>
-        </div>
+      {/* TOPIC TAXONOMY */}
+      <section id="taxonomy" className="space-y-5">
+        <div className="hb-kicker">Topic taxonomy · {scopeLabel}</div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-4">
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Area Tree</span>
-              <span className="text-xs text-muted-foreground">Select area or subtopic</span>
-            </div>
-            <div className="divide-y divide-border rounded-md border border-border overflow-hidden">
-              {eda.sortedAreas.map(([area, rec]) => {
-                const isSel = area === eda.activeArea;
-                const subs = [...rec.subs.entries()].sort((a, b) => b[1] - a[1]);
-                return (
-                  <div key={area}>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedArea(area)}
-                      className={cn(
-                        "w-full flex items-center justify-between px-3.5 py-2.5 text-left text-[13px] font-medium transition-colors",
-                        isSel ? "bg-muted/70 text-foreground font-semibold" : "bg-card hover:bg-muted/40 text-muted-foreground"
-                      )}
-                    >
-                      <span>{area}</span>
-                      <span className="font-mono text-xs tabular-nums">{rec.total}</span>
-                    </button>
-                    {isSel && (
-                      <div className="px-3.5 py-2 space-y-1 border-t border-border bg-muted/20">
-                        {subs.map(([sub, cnt]) => (
-                          <button
-                            key={sub}
-                            type="button"
-                            onClick={() => onFilterTopic(`${area} > ${sub}`)}
-                            className="w-full grid grid-cols-[1fr_72px_36px] items-center gap-2 rounded px-1.5 py-1 text-left text-xs hover:bg-muted"
-                          >
-                            <span className="truncate">{sub}</span>
-                            <span className="h-1.5 rounded-full bg-muted overflow-hidden">
-                              <span
-                                className="block h-full rounded-full bg-primary"
-                                style={{ width: `${Math.round((cnt / eda.maxSubCount) * 100)}%` }}
-                              />
-                            </span>
-                            <span className="text-right font-mono text-[11px] tabular-nums text-muted-foreground">{cnt}</span>
-                          </button>
-                        ))}
-                      </div>
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-8">
+          <div className="divide-y divide-hb-line border-y border-hb-line">
+            {eda.sortedAreas.map(([area, rec]) => {
+              const isSel = area === eda.activeArea;
+              const subs = [...rec.subs.entries()].sort((a, b) => b[1] - a[1]);
+              return (
+                <div key={area}>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedArea(area)}
+                    className={cn(
+                      "w-full flex items-center justify-between py-2.5 text-left text-[14px] transition-colors",
+                      isSel ? "text-hb-hot" : "text-hb-ink hover:text-hb-hot"
                     )}
-                  </div>
-                );
-              })}
-            </div>
-          </Card>
+                  >
+                    <span>{area}</span>
+                    <span className="text-[12px] text-hb-dim hb-mono">{rec.total}</span>
+                  </button>
+                  {isSel && (
+                    <div className="pb-3 pl-3 space-y-1">
+                      {subs.map(([sub, cnt]) => (
+                        <button
+                          key={sub}
+                          type="button"
+                          onClick={() => onFilterTopic(`${area} > ${sub}`)}
+                          className="group w-full grid grid-cols-[1fr_100px_38px] items-center gap-3 py-1 text-left text-[12.5px]"
+                        >
+                          <span className="truncate text-hb-dim group-hover:text-hb-ink">{sub}</span>
+                          <span className="hb-comb-track">
+                            <span
+                              className="hb-comb-bar"
+                              style={{ width: `${Math.max(6, Math.round((cnt / eda.maxSubCount) * 100))}%` }}
+                            />
+                          </span>
+                          <span className="text-right text-[11.5px] text-hb-dim group-hover:text-hb-hot hb-mono">
+                            {cnt}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
 
-          <Card className="p-4 sm:p-5">
+          <div className="border-t border-hb-line pt-4">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">{eda.activeArea || "Selected Area"}</span>
+              <span className="text-[15px] text-hb-ink">{eda.activeArea || "Selected area"}</span>
               {eda.activeArea && (
                 <button
                   type="button"
                   onClick={() => onFilterArea(eda.activeArea)}
-                  className="text-xs font-medium text-primary hover:underline underline-offset-4"
+                  className="text-[12px] text-hb-ink underline decoration-hb-dim underline-offset-[3px] hover:text-hb-hot hb-mono-half"
                 >
-                  Show all →
+                  Show all in Browse →
                 </button>
               )}
             </div>
-            <div className="h-[340px] w-full">
-              <MonochromeBarChart
-                labels={eda.activeSubs.map((x) => x[0])}
-                values={eda.activeSubs.map((x) => x[1])}
-                isDark={isDark}
-                onBarClick={(sub) => onFilterTopic(`${eda.activeArea} > ${sub}`)}
-              />
-            </div>
-          </Card>
+            <CombBarList
+              rows={eda.activeSubs.map(([label, count]) => ({ label, count }))}
+              onClickRow={(sub) => onFilterTopic(`${eda.activeArea} > ${sub}`)}
+            />
+          </div>
         </div>
       </section>
 
-      {/* AREAS & METHODS */}
-      <section id="topics" className="pb-14 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-5 border-b border-border">
+      {/* AREAS & METHODS WITH SIGNATURE COMB BARS + MATRIX */}
+      <section id="topics" className="space-y-8">
+        <div>
+          <div className="hb-kicker mb-4">Top research subtopics</div>
+          <CombBarList
+            rows={eda.topSubs.map(([full, count]) => ({
+              label: full.split(" > ")[1] || full,
+              value: full,
+              count,
+            }))}
+            onClickRow={(full) => onFilterTopic(full)}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
-            <h2 className="text-xl font-semibold tracking-tight">Areas &amp; Methods</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Distribution and cross-tabulation across {scopeLabel}</p>
+            <div className="hb-kicker mb-4">Methods &amp; paradigms</div>
+            <CombBarList
+              rows={eda.topMethods.map(([label, count]) => ({ label, count }))}
+              onClickRow={(m) => onFilterMethod(m)}
+            />
+          </div>
+
+          <div>
+            <div className="hb-kicker mb-4">Frequent tags</div>
+            <CombBarList
+              rows={eda.topTags.map(([label, count]) => ({ label, count }))}
+              onClickRow={(t) => onFilterTag(t)}
+            />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Top Subtopics</span>
-              <span className="text-xs text-muted-foreground">Click bar to filter</span>
-            </div>
-            <div className="h-[330px]">
-              <MonochromeBarChart
-                labels={eda.topSubs.map((x) => x[0].split(" > ")[1] || x[0])}
-                values={eda.topSubs.map((x) => x[1])}
-                isDark={isDark}
-                onBarClick={(_, i) => onFilterTopic(eda.topSubs[i][0])}
-              />
-            </div>
-          </Card>
-
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Methods</span>
-              <span className="text-xs text-muted-foreground">Click bar to filter</span>
-            </div>
-            <div className="h-[330px]">
-              <MonochromeBarChart
-                labels={eda.topMethods.map((x) => x[0])}
-                values={eda.topMethods.map((x) => x[1])}
-                isDark={isDark}
-                onBarClick={(m) => onFilterMethod(m)}
-              />
-            </div>
-          </Card>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Top Tags</span>
-              <span className="text-xs text-muted-foreground">Click bar to filter</span>
-            </div>
-            <div className="h-[330px]">
-              <MonochromeBarChart
-                labels={eda.topTags.map((x) => x[0])}
-                values={eda.topTags.map((x) => x[1])}
-                isDark={isDark}
-                onBarClick={(t) => onFilterTag(t)}
-              />
-            </div>
-          </Card>
-
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Area × Method Matrix</span>
-              <span className="text-xs text-muted-foreground">Click cell or header</span>
-            </div>
-            <div className="overflow-x-auto">
-              <div
-                className="grid gap-1"
-                style={{ gridTemplateColumns: `minmax(125px, 155px) repeat(${eda.hmMethods.length}, minmax(28px, 1fr))` }}
-              >
-                <div className="font-mono text-[10px] text-muted-foreground p-1">AREA \ METHOD</div>
-                {eda.hmMethods.map((m) => (
+        <div>
+          <div className="hb-kicker mb-4">Area × Method co-occurrence matrix</div>
+          <div className="overflow-x-auto">
+            <div
+              className="grid gap-1"
+              style={{ gridTemplateColumns: `minmax(140px, 180px) repeat(${eda.hmMethods.length}, minmax(32px, 1fr))` }}
+            >
+              <div className="text-[10.5px] text-hb-dim p-1 hb-mono-half">AREA \ METHOD</div>
+              {eda.hmMethods.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => onFilterHeatmap("", m)}
+                  className="text-[11px] text-hb-dim hover:text-hb-hot text-left px-0.5 py-1.5 max-h-28 [writing-mode:vertical-rl] rotate-180 hb-mono-half"
+                >
+                  {m}
+                </button>
+              ))}
+              {eda.hmAreas.map((a) => (
+                <div key={a} className="contents">
                   <button
-                    key={m}
                     type="button"
-                    onClick={() => onFilterHeatmap("", m)}
-                    className="font-mono text-[10.5px] text-muted-foreground hover:text-foreground text-left px-0.5 py-1.5 max-h-28 [writing-mode:vertical-rl] rotate-180"
+                    onClick={() => onFilterHeatmap(a, "")}
+                    className="text-left text-[12px] leading-tight pr-2 py-1 text-hb-ink hover:text-hb-hot break-words"
                   >
-                    {m}
+                    {a}
                   </button>
-                ))}
-                {eda.hmAreas.map((a) => (
-                  <div key={a} className="contents">
-                    <button
-                      type="button"
-                      onClick={() => onFilterHeatmap(a, "")}
-                      className="text-left text-[11px] leading-tight pr-2 py-0.5 hover:text-primary hover:underline break-words"
-                    >
-                      {a}
-                    </button>
-                    {eda.hmMethods.map((m) => {
-                      const val = eda.matrix.get(`${a}|||${m}`) || 0;
-                      const ratio = val / eda.hmMax;
-                      const bg =
-                        val === 0
-                          ? "transparent"
-                          : isDark
-                            ? `rgba(96, 165, 250, ${(0.14 + ratio * 0.72).toFixed(2)})`
-                            : `rgba(30, 64, 175, ${(0.08 + ratio * 0.82).toFixed(2)})`;
-                      const fg = val > 0 && ratio > 0.48 ? (isDark ? "#0f172a" : "#ffffff") : undefined;
-                      return (
-                        <button
-                          key={`${a}-${m}`}
-                          type="button"
-                          onClick={() => onFilterHeatmap(a, m)}
-                          title={`${a} × ${m}: ${val}`}
-                          style={{ background: bg, color: fg }}
-                          className="h-8 rounded border border-border/60 font-mono text-[11px] tabular-nums flex items-center justify-center hover:border-primary transition-colors"
-                        >
-                          {val || "·"}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ))}
-              </div>
+                  {eda.hmMethods.map((m) => {
+                    const val = eda.matrix.get(`${a}|||${m}`) || 0;
+                    const ratio = val / eda.hmMax;
+                    const bg =
+                      val === 0
+                        ? "#17150f"
+                        : ratio > 0.45
+                          ? `rgba(255, 106, 61, ${(0.28 + ratio * 0.62).toFixed(2)})`
+                          : `rgba(239, 230, 208, ${(0.08 + ratio * 0.25).toFixed(2)})`;
+                    const fg = val > 0 && ratio > 0.6 ? "#13120e" : val === 0 ? "#4a4536" : "#efe6d0";
+                    return (
+                      <button
+                        key={`${a}-${m}`}
+                        type="button"
+                        onClick={() => onFilterHeatmap(a, m)}
+                        title={`${a} × ${m}: ${val}`}
+                        style={{ background: bg, color: fg }}
+                        className="h-8 rounded-[4px] border border-hb-line text-[11px] flex items-center justify-center hover:border-hb-hot transition-colors hb-mono"
+                      >
+                        {val || "·"}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
             </div>
-          </Card>
+          </div>
         </div>
       </section>
 
       {/* TIMELINE */}
-      <section id="timeline" className="pb-14 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-5 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Publication Timeline</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Monthly cadence by source · {scopeLabel}</p>
-          </div>
+      <section id="timeline" className="space-y-4">
+        <div className="hb-kicker">Publication cadence · Monthly activity by source</div>
+        <div className="h-[260px] pt-2">
+          <MonochromeStackedTimeline
+            months={eda.months}
+            datasets={eda.timelineDatasets}
+            isDark={isDark}
+            onMonthClick={(ym) => {
+              if (/^\d{4}-\d{2}$/.test(ym)) {
+                onFilterYearMonth(ym.slice(0, 4), ym.slice(5, 7));
+              }
+            }}
+          />
         </div>
-        <Card className="p-4 sm:p-5">
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-sm font-semibold">Monthly Activity by Source</span>
-            <span className="text-xs text-muted-foreground">Click any month bar to filter</span>
-          </div>
-          <div className="h-[260px]">
-            <MonochromeStackedTimeline
-              months={eda.months}
-              datasets={eda.timelineDatasets}
-              isDark={isDark}
-              onMonthClick={(ym) => {
-                if (/^\d{4}-\d{2}$/.test(ym)) {
-                  onFilterYearMonth(ym.slice(0, 4), ym.slice(5, 7));
-                }
-              }}
-            />
-          </div>
-        </Card>
       </section>
 
-      {/* AUTHORS & CODE */}
-      <section id="authors" className="pb-14 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-5 border-b border-border">
-          <div>
-            <h2 className="text-xl font-semibold tracking-tight">Authors &amp; Code Coverage</h2>
-            <p className="text-xs text-muted-foreground mt-0.5">Contributors and open-source artifact rates · {scopeLabel}</p>
+      {/* AUTHORS & CODE COVERAGE */}
+      <section id="authors" className="space-y-6">
+        <div className="hb-kicker">Contributors &amp; artifact coverage</div>
+
+        <div className="border-y border-hb-line py-4 flex flex-wrap gap-x-12 gap-y-4 hb-mono-half">
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] text-hb-dim">median authors</span>
+            <b className="text-[24px] font-normal text-hb-ink hb-mono">{eda.medianAuth}</b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] text-hb-dim">unique authors</span>
+            <b className="text-[24px] font-normal text-hb-ink hb-mono">{eda.uniqueAuthors.toLocaleString()}</b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] text-hb-dim">with code ({eda.withCode})</span>
+            <b className="text-[24px] font-normal text-hb-hot hb-mono">
+              {Math.round((eda.withCode / totalScoped) * 100)}%
+            </b>
+          </div>
+          <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
+            <span className="text-[11px] text-hb-dim">project pages ({eda.withProj})</span>
+            <b className="text-[24px] font-normal text-hb-ink hb-mono">
+              {Math.round((eda.withProj / totalScoped) * 100)}%
+            </b>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-4">
-          <Card className="p-4">
-            <div className="text-xs font-medium text-muted-foreground">Median Authors</div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums">{eda.medianAuth}</div>
-            <div className="text-xs text-muted-foreground mt-0.5">Per paper</div>
-          </Card>
-          <Card className="p-4">
-            <div className="text-xs font-medium text-muted-foreground">Unique Authors</div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums">{eda.uniqueAuthors.toLocaleString()}</div>
-            <div className="text-xs text-muted-foreground mt-0.5">Across corpus</div>
-          </Card>
-          <Card className="p-4">
-            <div className="text-xs font-medium text-muted-foreground">With Code</div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums">{Math.round((eda.withCode / totalScoped) * 100)}%</div>
-            <div className="text-xs text-muted-foreground mt-0.5">{eda.withCode} items</div>
-          </Card>
-          <Card className="p-4">
-            <div className="text-xs font-medium text-muted-foreground">With Project Page</div>
-            <div className="mt-1 text-2xl font-semibold tabular-nums">{Math.round((eda.withProj / totalScoped) * 100)}%</div>
-            <div className="text-xs text-muted-foreground mt-0.5">{eda.withProj} items</div>
-          </Card>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div>
+            <div className="hb-kicker mb-4">Most frequent authors</div>
+            <CombBarList
+              rows={eda.topAuthors.map(([label, count]) => ({ label, count }))}
+              onClickRow={(a) => onFilterAuthor(a)}
+            />
+          </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Most Frequent Authors</span>
-              <span className="text-xs text-muted-foreground">Click bar to filter</span>
-            </div>
-            <div className="h-[330px]">
-              <MonochromeBarChart
-                labels={eda.topAuthors.map((x) => x[0])}
-                values={eda.topAuthors.map((x) => x[1])}
-                isDark={isDark}
-                onBarClick={(a) => onFilterAuthor(a)}
-              />
-            </div>
-          </Card>
-
-          <Card className="p-4 sm:p-5">
-            <div className="flex items-center justify-between mb-3">
-              <span className="text-sm font-semibold">Authors per Item</span>
-              <span className="text-xs text-muted-foreground">Team size distribution</span>
-            </div>
-            <div className="h-[330px]">
+          <div>
+            <div className="hb-kicker mb-4">Team size distribution (authors / paper)</div>
+            <div className="h-[290px]">
               <MonochromeBarChart
                 labels={eda.bins}
                 values={eda.binCounts}
@@ -558,9 +534,9 @@ export function AnalyticsSections({
                 isDark={isDark}
               />
             </div>
-          </Card>
+          </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

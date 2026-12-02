@@ -3,59 +3,158 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    color-scheme: light;
-    --background: 210 25% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
-    --primary: 221 68% 36%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 214 24% 94%;
-    --secondary-foreground: 222 47% 15%;
-    --muted: 214 22% 95%;
-    --muted-foreground: 215 16% 43%;
-    --accent: 214 28% 93%;
-    --accent-foreground: 222 47% 11%;
-    --border: 214 20% 89%;
-    --input: 214 20% 87%;
-    --ring: 221 68% 42%;
-    --radius: 0.5rem;
-  }
-
+  :root,
   .dark {
     color-scheme: dark;
-    --background: 222 33% 7%;
-    --foreground: 210 25% 95%;
-    --card: 222 28% 10%;
-    --card-foreground: 210 25% 95%;
-    --popover: 222 28% 11%;
-    --popover-foreground: 210 25% 95%;
-    --primary: 217 85% 68%;
-    --primary-foreground: 222 47% 11%;
-    --secondary: 220 22% 15%;
-    --secondary-foreground: 210 25% 93%;
-    --muted: 220 22% 14%;
-    --muted-foreground: 215 16% 62%;
-    --accent: 220 22% 17%;
-    --accent-foreground: 210 25% 96%;
-    --border: 220 18% 19%;
-    --input: 220 18% 22%;
-    --ring: 217 85% 68%;
+    /* Exact HexBrain visual system */
+    --bg: #13120e;
+    --inset: #17150f;
+    --field: #191712;
+    --raise: #1f1d17;
+    --line: #322f25;
+    --leader: #4a4536;
+    --ink: #efe6d0;
+    --dim: #8f8874;
+    --hot: #ff6a3d;
+    --red: #ff3b30;
+
+    /* Mapped shadcn/ui HSL tokens */
+    --background: 48 15% 6.5%;
+    --foreground: 43 52% 88%;
+    --card: 48 15% 6.5%;
+    --card-foreground: 43 52% 88%;
+    --popover: 45 14% 9%;
+    --popover-foreground: 43 52% 88%;
+    --primary: 43 52% 88%;
+    --primary-foreground: 48 15% 6.5%;
+    --secondary: 45 15% 11%;
+    --secondary-foreground: 43 52% 88%;
+    --muted: 45 15% 11%;
+    --muted-foreground: 45 12% 51%;
+    --accent: 45 15% 16%;
+    --accent-foreground: 43 52% 88%;
+    --border: 46 16% 17%;
+    --input: 46 16% 17%;
+    --ring: 14 100% 62%;
+    --radius: 0.4375rem;
   }
 
   html {
     scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
   }
 
   body {
-    @apply bg-background text-foreground antialiased font-sans;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-hb-bg text-hb-ink antialiased font-sans;
+    font-weight: 400;
+    font-variation-settings: "MONO" 0;
+  }
+
+  ::selection {
+    background: var(--hot);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--hot);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  /* Subtle warm scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #322f25;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4a4536;
   }
 }
 
+.hb-mono-half {
+  font-variation-settings: "MONO" 0.5;
+}
+
+.hb-mono {
+  font-variation-settings: "MONO" 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature HexBrain section heading: • Section ——————————————————— */
+.hb-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  font-variation-settings: "MONO" 0.5;
+  letter-spacing: 0.07em;
+  color: var(--dim);
+}
+.hb-kicker::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--hot);
+  flex: none;
+}
+.hb-kicker::after {
+  content: "";
+  height: 1px;
+  background: var(--line);
+  flex: 1;
+}
+
+/* Signature HexBrain vertical tick-comb bar chart */
+.hb-comb-track {
+  position: relative;
+  height: 14px;
+  display: flex;
+  align-items: center;
+}
+.hb-comb-bar {
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 4px);
+  opacity: 0.62;
+  transition: opacity 150ms ease, background 150ms ease;
+}
+.group:hover .hb-comb-bar {
+  opacity: 1;
+  background: repeating-linear-gradient(90deg, var(--hot) 0 1px, transparent 1px 4px);
+}
+
+.hb-dotted-leader {
+  flex: 1;
+  min-width: 12px;
+  border-bottom: 1px dotted #4a4536;
+  transform: translateY(-3px);
+}
+
+@keyframes hb-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hb-spin-slow {
+  animation: hb-slow-spin 240s linear infinite;
+  transform-origin: center;
+}
+
 mark {
-  @apply rounded-sm px-0.5 font-medium bg-primary/15 text-foreground;
+  background: rgba(255, 106, 61, 0.22);
+  color: var(--ink);
+  border-radius: 2px;
+  padding: 0 2px;
 }

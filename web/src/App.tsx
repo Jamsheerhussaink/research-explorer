@@ -1,16 +1,24 @@
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import { ChevronLeft, ChevronRight, Menu, Moon, Plus, Search, SlidersHorizontal, Sun, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Search, SlidersHorizontal, X } from "lucide-react";
 import { AnalyticsSections } from "@/components/AnalyticsSections";
+import { CommandSearchModal } from "@/components/CommandSearchModal";
 import { DashboardHub } from "@/components/DashboardHub";
 import { GlobalStreams } from "@/components/GlobalStreams";
+import {
+  CornerCrosshairs,
+  HexFooter,
+  HexHeader,
+  RotatingDial,
+  type AppView,
+} from "@/components/HexChrome";
 import { AddItemDialog, BackupDialog } from "@/components/Modals";
 import { PaperCard } from "@/components/PaperCard";
+import { RadialResearchMap, type MapLens } from "@/components/RadialResearchMap";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import {
+  DOMAIN_OPTIONS,
   MONTH_NAMES,
   RANK_VIEW_KEYS,
   REGION_OPTIONS,
@@ -52,6 +60,19 @@ const INITIAL_FILTER: FilterState = {
   page: 1,
 };
 
+function readInitialView(): AppView {
+  const p = new URLSearchParams(window.location.search);
+  const v = (p.get("view") || "").toLowerCase();
+  if (v === "dashboard" || v === "browse" || v === "global" || v === "queue" || v === "map") {
+    return v;
+  }
+  // If user arrives with active search/filter query params, open Browse directly
+  if (p.get("q") || p.get("domain") || p.get("stream") || p.get("region") || p.get("link")) {
+    return "browse";
+  }
+  return "map";
+}
+
 function readInitialQuery(): FilterState {
   const p = new URLSearchParams(window.location.search);
   return {
@@ -87,11 +108,14 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
+  const [view, setView] = useState<AppView>(() => readInitialView());
+  const [mapLens, setMapLens] = useState<MapLens>("topics");
+  const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
+
   const [filter, setFilter] = useState<FilterState>(() => readInitialQuery());
   const deferredFilter = useDeferredValue(filter);
 
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const [addOpen, setAddOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
   const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
@@ -140,9 +164,40 @@ export default function App() {
     };
   }, []);
 
+  // Global [F], Cmd/Ctrl+K and [Esc] keyboard shortcuts
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const inInput =
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((o) => !o);
+        return;
+      }
+      if (!inInput && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        setCommandOpen(true);
+        return;
+      }
+      if (e.key === "Escape" && !commandOpen && !addOpen && !backupOpen && view === "map" && selectedClusterId) {
+        e.preventDefault();
+        setSelectedClusterId(null);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [commandOpen, addOpen, backupOpen, view, selectedClusterId]);
+
   // Sync URL query params
   useEffect(() => {
     const p = new URLSearchParams();
+    if (view !== "map") p.set("view", view);
     if (filter.q) p.set("q", filter.q);
     if (filter.q2) p.set("q2", filter.q2);
     if (filter.q3) p.set("q3", filter.q3);
@@ -167,17 +222,8 @@ export default function App() {
     if (filter.pageSize !== 25) p.set("size", String(filter.pageSize));
     if (filter.page > 1) p.set("page", String(filter.page));
     const qs = p.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`);
-  }, [filter]);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    document.documentElement.classList.toggle("dark", next);
-    setIsDark(next);
-    try {
-      localStorage.setItem("rr-theme", next ? "dark" : "light");
-    } catch {}
-  };
+    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
+  }, [filter, view]);
 
   const allItems = useMemo(() => prepareCorpus(baseItems, userState, meta), [baseItems, userState, meta]);
   const vocab = useMemo(() => buildVocabulary(allItems), [allItems]);
@@ -293,8 +339,9 @@ export default function App() {
     return out;
   }, [totalPages, safePage]);
 
-  const scrollToFeed = () => {
-    document.getElementById("search")?.scrollIntoView({ behavior: "smooth" });
+  const navigateView = (nextView: AppView) => {
+    setView(nextView);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const patchFilter = (patch: Partial<FilterState>) => {
@@ -320,9 +367,17 @@ export default function App() {
     }));
   };
 
+  const exportJson = () => {
+    const out = filteredItems.map(({ _blob, _isNew, ...rest }) => ({
+      ...rest,
+      user_state: getItemMeta(rest.id),
+    }));
+    downloadBlob("physical_ai_research.json", JSON.stringify(out, null, 2), "application/json");
+  };
+
   const exportMarkdownDigest = () => {
     const lines = [
-      `# ${meta.site?.title || "Research Radar"} — Study Digest`,
+      `# ${meta.site?.title || "Physical AI Research Intelligence"} — Study Digest`,
       `Exported: ${new Date().toISOString().slice(0, 10)}`,
       "",
     ];
@@ -356,8 +411,8 @@ export default function App() {
     rated: "Most Rated",
   };
   const activeStreamObj = RESEARCH_STREAMS.find((s) => s.id === filter.stream);
-  const feedHeading = `${filter.domain || activeStreamObj?.title || filter.region || "All Research"} · ${
-    viewLabels[filter.link] || (filter.status ? STATUS_LABELS[filter.status] || filter.status : "Latest Feed")
+  const feedHeading = `${filter.domain || activeStreamObj?.title || filter.region || "Browse"} ${
+    viewLabels[filter.link] || (filter.status ? STATUS_LABELS[filter.status] || filter.status : "research index")
   }`;
 
   const activeChips: Array<{ key: string; val?: string; label: string }> = [];
@@ -382,18 +437,18 @@ export default function App() {
   for (const t of filter.tags) activeChips.push({ key: "tag", val: t, label: `Tag: ${t}` });
 
   const quickPills = [
-    { key: "", label: "Latest", group: "feed" },
-    { key: "status:new", label: "New", group: "feed" },
-    { key: "link:popular", label: "Most Popular", group: "feed" },
-    { key: "link:monthly_top", label: "Monthly Top", group: "feed" },
-    { key: "link:yearly_top", label: "Yearly Top", group: "feed" },
-    { key: "link:rated", label: "Most Rated", group: "feed" },
-    { key: "status:to_read", label: "To Read", group: "study" },
-    { key: "status:reading", label: "Reading", group: "study" },
-    { key: "status:read", label: "Read", group: "study" },
-    { key: "status:implemented", label: "Implemented", group: "study" },
-    { key: "link:starred", label: "Starred", group: "study" },
-    { key: "link:notes", label: "Notes", group: "study" },
+    { key: "", label: "Latest" },
+    { key: "status:new", label: "New" },
+    { key: "link:popular", label: "Most Popular" },
+    { key: "link:monthly_top", label: "Monthly Top" },
+    { key: "link:yearly_top", label: "Yearly Top" },
+    { key: "link:rated", label: "Most Rated" },
+    { key: "status:to_read", label: "To Read" },
+    { key: "status:reading", label: "Reading" },
+    { key: "status:read", label: "Read" },
+    { key: "status:implemented", label: "Implemented" },
+    { key: "link:starred", label: "Starred" },
+    { key: "link:notes", label: "Notes" },
   ];
   const rankLinks = new Set(["monthly_top", "yearly_top", "all_time", "trending", "popular", "rated", "starred", "notes"]);
   const currentQuick = filter.status ? `status:${filter.status}` : rankLinks.has(filter.link) ? `link:${filter.link}` : "";
@@ -414,124 +469,60 @@ export default function App() {
   const displayedTopics = showAllTags ? tagCloud.topics : tagCloud.topics.slice(0, 10);
   const displayedSources = showAllTags ? tagCloud.sources : tagCloud.sources.slice(0, 4);
 
+  const selectedClusterLabel = selectedClusterId
+    ? selectedClusterId.replace(/^(topic|lab|method|stream):/, "").split(" > ").pop() || ""
+    : "";
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* STICKY TOPBAR */}
-      <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-14 max-w-[1280px] items-center justify-between gap-4 px-4 sm:px-7">
-          <div className="flex items-center gap-3 min-w-0">
-            <Sheet open={drawerOpen} onOpenChange={setDrawerOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Open navigation menu" title="Menu">
-                  <Menu className="h-4 w-4" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent>
-                <SheetHeader>
-                  <SheetTitle>Navigation</SheetTitle>
-                </SheetHeader>
-                <nav className="mt-5 flex flex-col gap-1">
-                  <div className="px-3 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Workspace</div>
-                  {[
-                    { href: "#dashboard", label: "Dashboard" },
-                    { href: "#streams", label: "Global Coverage" },
-                    { href: "#search", label: "Explore & Feed" },
-                    { href: "#learning", label: "Learning Queue" },
-                    { href: "#taxonomy", label: "Taxonomy" },
-                  ].map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setDrawerOpen(false)}
-                      className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                  <div className="px-3 pt-4 pb-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">Analytics</div>
-                  {[
-                    { href: "#topics", label: "Areas & Methods" },
-                    { href: "#timeline", label: "Timeline" },
-                    { href: "#authors", label: "Authors & Code" },
-                  ].map((item) => (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setDrawerOpen(false)}
-                      className="rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </nav>
-              </SheetContent>
-            </Sheet>
+    <div className="relative min-h-screen flex flex-col overflow-x-clip bg-hb-bg text-hb-ink">
+      <CornerCrosshairs />
+      {view !== "map" && <RotatingDial />}
 
-            <a href="#dashboard" className="shrink-0">
-              <div className="text-[15px] font-semibold tracking-tight whitespace-nowrap text-foreground">
-                {meta.site?.title || "Physical AI Research Intelligence"}
-              </div>
-              <div className="hidden sm:block text-[11px] text-muted-foreground whitespace-nowrap">
-                {meta.site?.subtitle || "Research library · Global coverage"}
-              </div>
-            </a>
+      <HexHeader
+        view={view}
+        isZoomedMap={Boolean(selectedClusterId)}
+        zoomLabel={selectedClusterLabel}
+        onChangeView={navigateView}
+        onResetZoom={() => setSelectedClusterId(null)}
+        onOpenSearch={() => setCommandOpen(true)}
+        onOpenAdd={() => setAddOpen(true)}
+        onOpenBackup={() => setBackupOpen(true)}
+      />
 
-            <nav className="hidden lg:flex items-center gap-1 ml-3 pl-4 border-l border-border">
-              {[
-                { href: "#dashboard", label: "Dashboard" },
-                { href: "#streams", label: "Global" },
-                { href: "#search", label: "Explore" },
-                { href: "#learning", label: "Queue" },
-                { href: "#topics", label: "Analytics" },
-              ].map((nav) => (
-                <a
-                  key={nav.href}
-                  href={nav.href}
-                  className="rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
-                >
-                  {nav.label}
-                </a>
-              ))}
-            </nav>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            <Button variant="outline" size="sm" onClick={() => setAddOpen(true)}>
-              <Plus className="h-3.5 w-3.5" /> Add
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setBackupOpen(true)}>
-              Backup
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                const out = filteredItems.map(({ _blob, _isNew, ...rest }) => ({
-                  ...rest,
-                  user_state: getItemMeta(rest.id),
-                }));
-                downloadBlob("research_radar_filtered.json", JSON.stringify(out, null, 2), "application/json");
-              }}
-            >
-              JSON
-            </Button>
-            <Button variant="ghost" size="sm" onClick={exportMarkdownDigest}>
-              MD
-            </Button>
-            <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme" title="Toggle light / dark theme">
-              {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1280px] px-4 sm:px-7 py-7">
-        {loading ? (
-          <Card className="p-12 text-center text-sm text-muted-foreground">Loading research feed…</Card>
-        ) : loadError ? (
-          <Card className="p-10 text-center text-sm text-muted-foreground">Could not load feed data: {loadError}</Card>
-        ) : (
-          <>
+      {loading ? (
+        <main className="mx-auto w-full max-w-[960px] px-5 sm:px-9 py-20 text-center text-[13px] text-hb-dim hb-mono-half">
+          Loading Physical AI Research Intelligence…
+        </main>
+      ) : loadError ? (
+        <main className="mx-auto w-full max-w-[960px] px-5 sm:px-9 py-20 text-center text-[13px] text-hb-red hb-mono-half">
+          Could not load feed data: {loadError}
+        </main>
+      ) : view === "map" ? (
+        <RadialResearchMap
+          allItems={allItems}
+          recentCount={globalStats.recent}
+          lens={mapLens}
+          selectedClusterId={selectedClusterId}
+          getItemMeta={getItemMeta}
+          onChangeLens={setMapLens}
+          onSelectCluster={setSelectedClusterId}
+          onOpenSearch={() => setCommandOpen(true)}
+          onChangeView={navigateView}
+          onBrowseCluster={(patch) => {
+            setFilter({ ...INITIAL_FILTER, ...patch });
+            setSelectedClusterId(null);
+            navigateView("browse");
+          }}
+          onInspectItem={(item) => {
+            setFilter({ ...INITIAL_FILTER, q: item.title });
+            setExpandedIds(new Set([item.id]));
+            setSelectedClusterId(null);
+            navigateView("browse");
+          }}
+        />
+      ) : (
+        <main className="relative z-10 mx-auto w-full max-w-[960px] flex-1 px-5 sm:px-9 pt-6 pb-20">
+          {view === "dashboard" && (
             <DashboardHub
               allItems={allItems}
               meta={meta}
@@ -555,7 +546,7 @@ export default function App() {
                   sort: RANK_VIEW_KEYS.has(mode) ? (mode as SortMode) : "newest",
                   page: 1,
                 }));
-                scrollToFeed();
+                navigateView("browse");
               }}
               onSelectItem={(item) => {
                 setFilter((prev) => ({
@@ -565,92 +556,126 @@ export default function App() {
                   q: item.title,
                 }));
                 setExpandedIds((prev) => new Set(prev).add(item.id));
-                scrollToFeed();
+                navigateView("browse");
               }}
             />
+          )}
 
+          {view === "global" && (
             <GlobalStreams
               allItems={allItems}
               activeStream={filter.stream}
               onSelectStream={(streamId) => {
                 patchFilter({ stream: streamId });
-                if (streamId) scrollToFeed();
+                if (streamId) navigateView("browse");
+              }}
+              onFilterLab={(labQuery) => {
+                setFilter({ ...INITIAL_FILTER, q: labQuery });
+                navigateView("browse");
               }}
             />
+          )}
 
-            {/* ONE UNIFIED EXPLORE & FEED FRAME */}
-            <section id="search" className="pb-14 scroll-mt-20">
-              <div className="flex flex-wrap items-end justify-between gap-4 pb-3 mb-4 border-b border-border">
-                <div>
-                  <h2 className="text-xl font-semibold tracking-tight">{feedHeading}</h2>
-                  <p className="text-xs text-muted-foreground mt-0.5">Search across titles, authors, abstracts, and research methods</p>
-                </div>
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">{filteredItems.length} results</span>
-              </div>
-
-              {/* CLEAN SEGMENTED VIEW & QUEUE BAR */}
-              <div className="flex flex-wrap items-center gap-1 mb-3.5">
-                {quickPills.map((q, idx) => (
-                  <div key={q.key || "latest"} className="contents">
-                    {idx === 6 && <span className="mx-1.5 h-4 w-px bg-border hidden sm:inline-block" />}
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!q.key) {
-                          setFilter((prev) => ({
-                            ...prev,
-                            status: "",
-                            link: rankLinks.has(prev.link) ? "" : prev.link,
-                            sort: "newest",
-                            page: 1,
-                          }));
-                        } else if (q.key.startsWith("status:")) {
-                          patchFilter({ status: q.key.slice(7), link: rankLinks.has(filter.link) ? "" : filter.link });
-                        } else {
-                          const lk = q.key.slice(5);
-                          setFilter((prev) => ({
-                            ...prev,
-                            status: "",
-                            link: lk,
-                            sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
-                            year: lk === "yearly_top" && !prev.year ? defaultYear : prev.year,
-                            page: 1,
-                          }));
-                        }
-                      }}
-                      className={cn(
-                        "rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
-                        currentQuick === q.key
-                          ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                      )}
-                    >
-                      {q.label}
-                    </button>
-                  </div>
+          {view === "browse" && (
+            <section id="search" className="pb-10">
+              {/* DOMAIN SWITCHER + EDITORIAL HEADER */}
+              <div className="flex flex-wrap items-center gap-1.5 mb-6">
+                <button
+                  type="button"
+                  onClick={() => patchFilter({ domain: "" })}
+                  className={cn(
+                    "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                    filter.domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                  )}
+                >
+                  All categories
+                </button>
+                {DOMAIN_OPTIONS.map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => patchFilter({ domain: filter.domain === d ? "" : d })}
+                    className={cn(
+                      "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                      filter.domain === d ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                    )}
+                  >
+                    {d}
+                  </button>
                 ))}
               </div>
 
-              {/* STREAMLINED SEARCH & FILTER PANEL */}
-              <Card className="p-4 mb-4 space-y-3">
+              <div className="max-w-[700px] mb-6">
+                <h1 className="text-[clamp(1.75rem,3.6vw,2.75rem)] font-normal leading-[1.08] tracking-[-0.012em] text-hb-ink">
+                  {feedHeading}
+                </h1>
+                <p className="mt-2.5 text-[16px] leading-[1.6] text-hb-dim">
+                  {filteredItems.length.toLocaleString()} matching English works. Click any row title to expand its
+                  abstract, BibTeX citation block, and auto-saved study notes.
+                </p>
+              </div>
+
+              {/* QUICK RANK & STATUS PILLS */}
+              <div className="flex flex-wrap items-center gap-1.5 mb-5">
+                {quickPills.map((q) => (
+                  <button
+                    key={q.key || "latest"}
+                    type="button"
+                    onClick={() => {
+                      if (!q.key) {
+                        setFilter((prev) => ({
+                          ...prev,
+                          status: "",
+                          link: rankLinks.has(prev.link) ? "" : prev.link,
+                          sort: "newest",
+                          page: 1,
+                        }));
+                      } else if (q.key.startsWith("status:")) {
+                        patchFilter({ status: q.key.slice(7), link: rankLinks.has(filter.link) ? "" : filter.link });
+                      } else {
+                        const lk = q.key.slice(5);
+                        setFilter((prev) => ({
+                          ...prev,
+                          status: "",
+                          link: lk,
+                          sort: RANK_VIEW_KEYS.has(lk) ? (lk as SortMode) : prev.sort,
+                          year: lk === "yearly_top" && !prev.year ? defaultYear : prev.year,
+                          page: 1,
+                        }));
+                      }
+                    }}
+                    className={cn(
+                      "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                      currentQuick === q.key
+                        ? "bg-hb-ink text-hb-bg"
+                        : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                    )}
+                  >
+                    {q.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* SEARCH & FACET CONTROLS */}
+              <div className="space-y-3 border-t border-hb-line pt-4 pb-5">
                 <div className="flex flex-col sm:flex-row gap-2">
                   <div className="relative flex-1">
-                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                    <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-hb-dim" />
                     <Input
                       type="search"
                       className="pl-9"
                       value={filter.q}
                       onChange={(e) => patchFilter({ q: e.target.value })}
-                      placeholder="Search papers, authors, topics, or methods (supports typos)…"
+                      placeholder="Filter by title, author, lab, or keyword (supports typos)…"
                     />
                   </div>
                   <div className="flex items-center gap-2">
                     <Button
-                      variant={advancedOpen ? "secondary" : "outline"}
+                      variant="secondary"
                       size="default"
                       onClick={() => setShowAdvancedFilters((v) => !v)}
                     >
-                      <SlidersHorizontal className="h-3.5 w-3.5" />
+                      <SlidersHorizontal className="h-3.5 w-3.5 text-hb-dim" />
                       <span>Filters{advancedCount > 0 ? ` (${advancedCount})` : ""}</span>
                     </Button>
                     {activeChips.length > 0 && (
@@ -729,10 +754,9 @@ export default function App() {
                   </Select>
                 </div>
 
-                {/* EXPANDABLE ADVANCED QUERIES & FACETS */}
                 {advancedOpen && (
-                  <div className="space-y-2.5 pt-2 border-t border-border">
-                    <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_92px] gap-2">
+                  <div className="space-y-2.5 pt-2 border-t border-hb-line/60">
+                    <div className="grid grid-cols-1 sm:grid-cols-[1fr_1fr_90px] gap-2">
                       <Input
                         type="search"
                         value={filter.q2}
@@ -746,9 +770,7 @@ export default function App() {
                         placeholder="Additional term 3 (optional)"
                       />
                       <Select value={filter.mode} onValueChange={(v) => patchFilter({ mode: v as "and" | "or" })}>
-                        <SelectTrigger className="font-mono font-medium">
-                          <SelectValue />
-                        </SelectTrigger>
+                        <SelectTrigger><SelectValue /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="and">AND</SelectItem>
                           <SelectItem value="or">OR</SelectItem>
@@ -766,7 +788,7 @@ export default function App() {
                       </Select>
 
                       <Select value={filter.stream || "all"} onValueChange={(v) => patchFilter({ stream: v === "all" ? "" : v })}>
-                        <SelectTrigger><SelectValue placeholder="All focus areas" /></SelectTrigger>
+                        <SelectTrigger><SelectValue placeholder="All streams" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="all">All focus areas</SelectItem>
                           {RESEARCH_STREAMS.map((s) => <SelectItem key={s.id} value={s.id}>{s.title}</SelectItem>)}
@@ -874,8 +896,8 @@ export default function App() {
                   </div>
                 )}
 
-                {/* CONCISE QUICK TAG STRIP */}
-                <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-border">
+                {/* DYNAMIC TAG BAR */}
+                <div className="flex flex-wrap items-center gap-1.5 pt-2">
                   {displayedTopics.map(([name, cnt]) => {
                     const active = filter.tags.includes(name);
                     return (
@@ -888,15 +910,15 @@ export default function App() {
                           })
                         }
                         className={cn(
-                          "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11.5px] transition-colors",
+                          "inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[11.5px] transition-colors hb-mono-half",
                           active
-                            ? "bg-primary text-primary-foreground"
-                            : "bg-secondary/80 text-secondary-foreground hover:bg-accent",
+                            ? "bg-hb-ink text-hb-bg"
+                            : "bg-hb-raise text-hb-dim hover:text-hb-ink hover:bg-hb-line",
                           cnt === 0 && !active && "opacity-40"
                         )}
                       >
                         <span>{name}</span>
-                        <span className="font-mono text-[10px] opacity-70">{cnt}</span>
+                        <span className="hb-mono text-[10px] opacity-75">{cnt}</span>
                       </button>
                     );
                   })}
@@ -912,15 +934,15 @@ export default function App() {
                           })
                         }
                         className={cn(
-                          "inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11.5px] border transition-colors",
+                          "inline-flex items-center gap-1 rounded-[5px] px-2 py-0.5 text-[11.5px] border transition-colors hb-mono-half",
                           active
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-muted-foreground hover:text-foreground hover:border-foreground/30",
+                            ? "border-hb-hot bg-hb-hot text-hb-bg"
+                            : "border-hb-line text-hb-dim hover:text-hb-ink hover:border-hb-dim",
                           cnt === 0 && !active && "opacity-40"
                         )}
                       >
                         <span>{name}</span>
-                        <span className="font-mono text-[10px] opacity-70">{cnt}</span>
+                        <span className="hb-mono text-[10px] opacity-75">{cnt}</span>
                       </button>
                     );
                   })}
@@ -928,14 +950,14 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setShowAllTags((v) => !v)}
-                      className="px-2 py-0.5 text-[11px] font-medium text-primary hover:underline underline-offset-2"
+                      className="px-2 py-0.5 text-[11.5px] text-hb-hot hover:underline underline-offset-2 hb-mono-half"
                     >
                       {showAllTags ? "Show fewer" : "+ More tags"}
                     </button>
                   )}
                 </div>
 
-                {/* ACTIVE CHIPS */}
+                {/* ACTIVE FILTER CHIPS */}
                 {activeChips.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {activeChips.map((chip) => (
@@ -949,7 +971,7 @@ export default function App() {
                             patchFilter({ [chip.key]: "" } as Partial<FilterState>);
                           }
                         }}
-                        className="inline-flex items-center gap-1 rounded bg-primary/10 text-primary px-2 py-0.5 text-xs font-medium hover:bg-primary/20"
+                        className="inline-flex items-center gap-1 rounded-[4px] border border-hb-hot px-2 py-0.5 text-[11px] text-hb-hot hover:bg-hb-hot hover:text-hb-bg hb-mono-half transition-colors"
                       >
                         <span>{chip.label}</span>
                         <X className="h-3 w-3" />
@@ -957,39 +979,39 @@ export default function App() {
                     ))}
                   </div>
                 )}
-              </Card>
+              </div>
 
               {/* PAGINATION TOP */}
-              <div className="flex flex-wrap items-center justify-between gap-3 my-3">
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {pageStart}–{pageEnd} of {filteredItems.length} items
+              <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-t border-hb-line">
+                <span className="text-[12px] text-hb-dim hb-mono">
+                  {pageStart}–{pageEnd} of {filteredItems.length} works
                 </span>
                 {pageNumbers.length > 0 && (
                   <div className="flex items-center gap-1">
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="icon"
                       className="h-7 w-7"
                       disabled={safePage <= 1}
                       onClick={() => {
                         setFilter((prev) => ({ ...prev, page: safePage - 1 }));
-                        scrollToFeed();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                     </Button>
                     {pageNumbers.map((n, idx) =>
                       n === "..." ? (
-                        <span key={`el-${idx}`} className="px-1 font-mono text-xs text-muted-foreground">…</span>
+                        <span key={`el-${idx}`} className="px-1 text-[12px] text-hb-dim hb-mono">…</span>
                       ) : (
                         <Button
                           key={n}
-                          variant={n === safePage ? "default" : "outline"}
+                          variant={n === safePage ? "default" : "secondary"}
                           size="sm"
-                          className="h-7 min-w-7 px-2"
+                          className="h-7 min-w-7 px-2 hb-mono"
                           onClick={() => {
                             setFilter((prev) => ({ ...prev, page: n }));
-                            scrollToFeed();
+                            window.scrollTo({ top: 0, behavior: "smooth" });
                           }}
                         >
                           {n}
@@ -997,13 +1019,13 @@ export default function App() {
                       )
                     )}
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="icon"
                       className="h-7 w-7"
                       disabled={safePage >= totalPages}
                       onClick={() => {
                         setFilter((prev) => ({ ...prev, page: safePage + 1 }));
-                        scrollToFeed();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -1012,9 +1034,9 @@ export default function App() {
                 )}
               </div>
 
-              {/* CARD LIST */}
+              {/* HEXBRAIN REPORT ROWS */}
               {pagedItems.length ? (
-                <div className="space-y-2.5">
+                <div className="border-b border-hb-line">
                   {pagedItems.map((item, idx) => (
                     <PaperCard
                       key={item.id}
@@ -1034,10 +1056,7 @@ export default function App() {
                       }
                       onUpdateMeta={(patch) => updateItemMeta(item.id, patch)}
                       onToggleCollection={(c) => toggleCollectionOnItem(item.id, c)}
-                      onFilterAuthor={(author) => {
-                        patchFilter({ author });
-                        scrollToFeed();
-                      }}
+                      onFilterAuthor={(author) => patchFilter({ author })}
                       onFilterTopic={(topic) => patchFilter({ topic })}
                       onToggleTag={(tag) =>
                         patchFilter({
@@ -1049,42 +1068,45 @@ export default function App() {
                   ))}
                 </div>
               ) : (
-                <Card className="p-10 text-center border-dashed text-sm text-muted-foreground">
-                  No tracked items match your active filters. Try clearing one or broadening your search.
-                </Card>
+                <div className="py-12 border-t border-hb-line text-center text-[14px] text-hb-dim">
+                  No tracked items match your active filters.{" "}
+                  <button type="button" onClick={clearAllFilters} className="text-hb-hot underline underline-offset-4">
+                    Clear all filters
+                  </button>
+                </div>
               )}
 
               {/* PAGINATION BOTTOM */}
-              <div className="flex flex-wrap items-center justify-between gap-3 mt-4">
-                <span className="font-mono text-xs tabular-nums text-muted-foreground">
-                  {pageStart}–{pageEnd} of {filteredItems.length} items
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
+                <span className="text-[12px] text-hb-dim hb-mono">
+                  {pageStart}–{pageEnd} of {filteredItems.length} works
                 </span>
                 {pageNumbers.length > 0 && (
                   <div className="flex items-center gap-1">
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="icon"
                       className="h-7 w-7"
                       disabled={safePage <= 1}
                       onClick={() => {
                         setFilter((prev) => ({ ...prev, page: safePage - 1 }));
-                        scrollToFeed();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
                       <ChevronLeft className="h-3.5 w-3.5" />
                     </Button>
                     {pageNumbers.map((n, idx) =>
                       n === "..." ? (
-                        <span key={`el-b-${idx}`} className="px-1 font-mono text-xs text-muted-foreground">…</span>
+                        <span key={`el-b-${idx}`} className="px-1 text-[12px] text-hb-dim hb-mono">…</span>
                       ) : (
                         <Button
                           key={n}
-                          variant={n === safePage ? "default" : "outline"}
+                          variant={n === safePage ? "default" : "secondary"}
                           size="sm"
-                          className="h-7 min-w-7 px-2"
+                          className="h-7 min-w-7 px-2 hb-mono"
                           onClick={() => {
                             setFilter((prev) => ({ ...prev, page: n }));
-                            scrollToFeed();
+                            window.scrollTo({ top: 0, behavior: "smooth" });
                           }}
                         >
                           {n}
@@ -1092,13 +1114,13 @@ export default function App() {
                       )
                     )}
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="icon"
                       className="h-7 w-7"
                       disabled={safePage >= totalPages}
                       onClick={() => {
                         setFilter((prev) => ({ ...prev, page: safePage + 1 }));
-                        scrollToFeed();
+                        window.scrollTo({ top: 0, behavior: "smooth" });
                       }}
                     >
                       <ChevronRight className="h-3.5 w-3.5" />
@@ -1107,66 +1129,88 @@ export default function App() {
                 )}
               </div>
             </section>
+          )}
 
+          {view === "queue" && (
             <AnalyticsSections
               allItems={allItems}
               scopedItems={scopedItems}
               scopeLabel={scopeLabel}
               collections={userState.collections}
               activeCollection={filter.collection}
-              isDark={isDark}
+              isDark={true}
               getItemMeta={getItemMeta}
               onFilterStatus={(status) => {
                 patchFilter({ status });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterCollection={(collection) => {
                 patchFilter({ collection });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onCreateCollection={createCollection}
               onFilterArea={(area) => {
                 patchFilter({ area });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterTopic={(topic) => {
                 patchFilter({ topic });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterMethod={(method) => {
                 patchFilter({ method });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterTag={(tag) => {
                 patchFilter({ tags: filter.tags.includes(tag) ? filter.tags : [...filter.tags, tag] });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterAuthor={(author) => {
                 patchFilter({ author });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterYearMonth={(year, month) => {
                 patchFilter({ year, month });
-                scrollToFeed();
+                navigateView("browse");
               }}
               onFilterHeatmap={(area, method) => {
                 patchFilter({ area, method });
-                scrollToFeed();
+                navigateView("browse");
               }}
             />
-          </>
-        )}
+          )}
+        </main>
+      )}
 
-        <footer className="pt-6 border-t border-border text-xs text-muted-foreground space-y-1.5">
-          <div>
-            Sources: arXiv RSS (<code>cs.RO</code>, <code>cs.LG</code>, <code>cs.CV</code>, <code>cs.AI</code>, <code>cs.SY</code>),
-            Hugging Face Daily Papers, OpenAlex, GitHub Search, and manual entries. Built with React + shadcn/ui.
-          </div>
-          <div className="font-mono text-[11px]">
-            Generated {meta.generated_at || "locally"} · {allItems.length} tracked items
-          </div>
-        </footer>
-      </main>
+      {view !== "map" && (
+        <HexFooter
+          totalItems={allItems.length}
+          generatedAt={meta.generated_at}
+          onChangeView={navigateView}
+          onExportJson={exportJson}
+          onExportMd={exportMarkdownDigest}
+        />
+      )}
+
+      <CommandSearchModal
+        open={commandOpen}
+        onOpenChange={setCommandOpen}
+        allItems={allItems}
+        vocab={vocab}
+        onSelectPaper={(item) => {
+          setFilter({ ...INITIAL_FILTER, q: item.title });
+          setExpandedIds(new Set([item.id]));
+          navigateView("browse");
+        }}
+        onSelectStream={(streamId) => {
+          setFilter({ ...INITIAL_FILTER, stream: streamId });
+          navigateView("browse");
+        }}
+        onSearchBrowse={(q) => {
+          setFilter({ ...INITIAL_FILTER, q });
+          navigateView("browse");
+        }}
+      />
 
       <AddItemDialog open={addOpen} onOpenChange={setAddOpen} onSaveItem={addCustomItem} />
       <BackupDialog

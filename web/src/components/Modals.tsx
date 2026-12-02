@@ -64,16 +64,17 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Add Research Item</DialogTitle>
+          <DialogTitle>Add research item</DialogTitle>
           <DialogDescription>
-            Saves immediately in your browser and generates a JSON block you can commit to <code>data/manual_items.json</code>.
+            Saves immediately in your browser and generates a JSON snippet for{" "}
+            <code className="hb-mono text-hb-ink">data/manual_items.json</code>.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Kind</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Kind</label>
               <Select value={kind} onValueChange={setKind}>
                 <SelectTrigger>
                   <SelectValue />
@@ -89,45 +90,45 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
             </div>
 
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Date</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Date</label>
               <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="font-mono text-[11px] text-muted-foreground">Title *</label>
+            <label className="text-[11px] text-hb-dim hb-mono-half">Title *</label>
             <Input required value={title} onChange={(e) => setTitle(e.target.value)} placeholder="e.g., Physical Intelligence π0.5 Blog / Notes" />
           </div>
 
           <div className="space-y-1">
-            <label className="font-mono text-[11px] text-muted-foreground">Primary URL *</label>
+            <label className="text-[11px] text-hb-dim hb-mono-half">Primary URL *</label>
             <Input type="url" required value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://..." />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Authors (comma-separated)</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Authors (comma-separated)</label>
               <Input value={authors} onChange={(e) => setAuthors(e.target.value)} placeholder="Author A, Author B" />
             </div>
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Venue / Source</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Venue / Source</label>
               <Input value={venue} onChange={(e) => setVenue(e.target.value)} placeholder="CoRL 2026, RSS, Blog…" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Code URL (optional)</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Code URL (optional)</label>
               <Input type="url" value={code} onChange={(e) => setCode(e.target.value)} placeholder="https://github.com/..." />
             </div>
             <div className="space-y-1">
-              <label className="font-mono text-[11px] text-muted-foreground">Tags (comma-separated)</label>
+              <label className="text-[11px] text-hb-dim hb-mono-half">Tags (comma-separated)</label>
               <Input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="VLA, Flow Matching, Sim2Real" />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="font-mono text-[11px] text-muted-foreground">Summary / Abstract</label>
+            <label className="text-[11px] text-hb-dim hb-mono-half">Summary / Abstract</label>
             <Textarea value={abstract} onChange={(e) => setAbstract(e.target.value)} placeholder="Key idea, summary, or why you saved this…" />
           </div>
 
@@ -137,14 +138,15 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
         </form>
 
         {jsonSnippet && (
-          <div className="rounded-xl border border-border bg-muted/50 p-3 space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span>
-                Snippet for <code className="font-mono">data/manual_items.json</code>
+          <figure className="overflow-hidden rounded-[8px] border border-hb-line bg-hb-inset">
+            <figcaption className="flex h-[32px] items-center justify-between border-b border-hb-line bg-hb-raise px-3 text-[11px] uppercase tracking-[0.08em] hb-mono-half">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-[5px] w-[5px] rounded-full bg-hb-hot" />
+                <span className="text-hb-ink">data/manual_items.json</span>
               </span>
-              <Button
-                variant="outline"
-                size="sm"
+              <button
+                type="button"
+                className="text-hb-dim hover:text-hb-hot"
                 onClick={async () => {
                   try {
                     await navigator.clipboard.writeText(jsonSnippet);
@@ -153,11 +155,11 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
                   } catch {}
                 }}
               >
-                {copied ? "Copied ✓" : "Copy JSON"}
-              </Button>
-            </div>
-            <pre className="font-mono text-[11px] whitespace-pre-wrap overflow-x-auto">{jsonSnippet}</pre>
-          </div>
+                {copied ? "COPIED" : "COPY"}
+              </button>
+            </figcaption>
+            <pre className="p-3 text-[11px] text-[#e9c9a0] whitespace-pre-wrap overflow-x-auto hb-mono">{jsonSnippet}</pre>
+          </figure>
         )}
       </DialogContent>
     </Dialog>
@@ -200,10 +202,10 @@ export function BackupDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Study State Backup &amp; Export</DialogTitle>
+          <DialogTitle>Study state backup &amp; export</DialogTitle>
           <DialogDescription>
-            Reading statuses, stars, collections, study notes, and browser-added items are saved locally in{" "}
-            <code>localStorage</code>. Export backups anytime to sync across browsers.
+            Reading statuses, stars, collections, study notes, and browser-added items persist locally in{" "}
+            <code className="hb-mono text-hb-ink">localStorage</code>.
           </DialogDescription>
         </DialogHeader>
 
@@ -214,30 +216,31 @@ export function BackupDialog({
               setFeedback("Backup JSON downloaded.");
             }}
           >
-            Download State Backup (.json)
+            Download Backup (.json)
           </Button>
-          <Button variant="outline" onClick={onExportMd}>
-            Download Study Digest (.md)
+          <Button variant="secondary" onClick={onExportMd}>
+            Study Digest (.md)
           </Button>
-          <label className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3.5 py-2 text-sm font-medium cursor-pointer hover:bg-accent">
+          <label className="inline-flex h-8 items-center justify-center rounded-[7px] bg-hb-raise px-3.5 text-[13px] text-hb-ink cursor-pointer hover:bg-hb-line transition-colors">
             Import Backup (.json)
             <input type="file" accept=".json,application/json" onChange={handleImport} className="hidden" />
           </label>
         </div>
 
-        {feedback && <p className="text-xs font-mono text-muted-foreground">{feedback}</p>}
-        <Separator />
+        {feedback && <p className="text-[12px] text-hb-hot hb-mono-half">{feedback}</p>}
+        <Separator className="bg-hb-line" />
         <div>
           <Button
-            variant="outline"
+            variant="ghost"
             size="sm"
+            className="text-hb-red hover:text-hb-red hover:bg-hb-raise"
             onClick={() => {
               if (!window.confirm("Clear all local study notes, stars, statuses, and custom browser items?")) return;
               onResetState();
               setFeedback("Local study state cleared.");
             }}
           >
-            Clear Local Notes &amp; Statuses
+            Clear local notes &amp; statuses
           </Button>
         </div>
       </DialogContent>

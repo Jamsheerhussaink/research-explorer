@@ -1,11 +1,8 @@
 import { Fragment, useState } from "react";
-import { Check, Copy, ExternalLink, FileText, Star, Trash2 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Check, Copy, ExternalLink, Star, Trash2 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { formatDisplayTitle, makeBibtex, safeUrl } from "@/lib/research";
+import { formatDisplayTitle, formatMetricBadge, makeBibtex, safeUrl } from "@/lib/research";
 import type { ReadingStatus, ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +41,14 @@ function Highlighted({ text, terms }: { text: string; terms: string[] }) {
   );
 }
 
+/** Compute 1..4 impact dots matching HexBrain's 4-dot severity indicator */
+function getImpactTier(item: ResearchItem, starred: boolean): number {
+  if (starred || (item.citations || 0) >= 1000 || (item.upvotes || 0) >= 40 || (item.stars || 0) >= 3000) return 4;
+  if ((item.citations || 0) >= 50 || (item.upvotes || 0) >= 15 || (item.stars || 0) >= 500) return 3;
+  if ((item.citations || 0) >= 5 || (item.upvotes || 0) >= 4 || item.code || item.project) return 2;
+  return 1;
+}
+
 export function PaperCard({
   item,
   indexNumber,
@@ -65,22 +70,24 @@ export function PaperCard({
 
   const domains = item.domains?.length ? item.domains : ["AI and ML"];
   const allAuthors = item.authors || [];
-  const shownAuthors = showAllAuthors || allAuthors.length <= 10 ? allAuthors : allAuthors.slice(0, 8);
+  const shownAuthors = showAllAuthors || allAuthors.length <= 8 ? allAuthors : allAuthors.slice(0, 6);
   const hasNotes = Boolean(userMeta.notes.trim());
+  const impactLevel = getImpactTier(item, userMeta.starred);
 
   const shortVenue = item.venue && item.venue.length <= 36 ? item.venue : "";
   const sourceStr = (item.sources || []).filter((s) => s !== "Conference / Index").join(", ");
   const labLabel = item.labs?.length ? item.labs.slice(0, 2).join(", ") : "";
   const regionLabel = !labLabel && item.regions?.length ? item.regions[0] : "";
-  const metaParts = [
+
+  const subMeta = [
+    ...domains,
     labLabel || regionLabel,
     shortVenue,
     item.published || item.added_at || "",
     sourceStr,
-    item.citations ? `${Number(item.citations).toLocaleString()} cites` : "",
-    item.upvotes ? `▲ ${item.upvotes}` : "",
-    item.stars ? `★ ${Number(item.stars).toLocaleString()}` : "",
-  ].filter(Boolean);
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   const visibleTopics = (item.topics || []).filter((t) => !t.endsWith("General")).slice(0, 2);
   const visibleTags = (item.tags || []).slice(0, 3);
@@ -90,278 +97,317 @@ export function PaperCard({
   const projUrl = safeUrl(item.project);
   const codeUrl = safeUrl(item.code);
   const hfUrl = safeUrl(item.hf_url);
+  const bibText = makeBibtex(item);
 
   const handleCopyBibtex = async () => {
-    const bib = makeBibtex(item);
     try {
-      await navigator.clipboard.writeText(bib);
+      await navigator.clipboard.writeText(bibText);
       setCopiedBib(true);
       setTimeout(() => setCopiedBib(false), 1500);
     } catch {
-      window.prompt("Copy BibTeX:", bib);
+      window.prompt("Copy BibTeX:", bibText);
     }
   };
 
   return (
-    <Card className="px-4 py-3.5 sm:px-5 sm:py-4 transition-colors hover:border-foreground/25">
-      <div className="flex gap-3.5">
-        <div className="hidden sm:block w-7 shrink-0 pt-0.5 text-right font-mono text-[11px] tabular-nums text-muted-foreground">
-          {String(indexNumber).padStart(3, "0")}
+    <article className="group relative border-t border-hb-line py-3.5 pr-1 transition-colors">
+      {/* HEXBRAIN LEFT HOVER DASH */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-3.5 top-6 h-px w-[6px] bg-hb-hot opacity-0 transition-opacity group-hover:opacity-100"
+      />
+
+      <div className="grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[44px_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2">
+        {/* COL 1: 4-DOT IMPACT INDICATOR */}
+        <div className="flex flex-col gap-1 pt-0.5" title={`Impact tier ${impactLevel}/4 · #${indexNumber}`}>
+          <span className="inline-flex gap-[3px]" aria-label={`Impact tier ${impactLevel} of 4`}>
+            {[1, 2, 3, 4].map((dot) => {
+              const filled = dot <= impactLevel;
+              const isHot = impactLevel === 4 && filled;
+              return (
+                <span
+                  key={dot}
+                  className={cn(
+                    "h-[5px] w-[5px] rounded-full",
+                    isHot
+                      ? "bg-hb-hot"
+                      : filled
+                        ? "bg-hb-ink"
+                        : "shadow-[inset_0_0_0_1px_#5a5443]"
+                  )}
+                />
+              );
+            })}
+          </span>
+          <span className="text-[10px] text-hb-dim hb-mono">#{String(indexNumber).padStart(3, "0")}</span>
         </div>
 
-        <div className="min-w-0 flex-1 space-y-2">
-          {/* TOP ROW: DOMAIN CATEGORIES + QUIET METADATA + STAR/STATUS */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {domains.map((d, idx) => (
-                <Badge key={d} variant={idx === 0 ? "default" : "muted"}>
-                  {d}
-                </Badge>
-              ))}
-              {item._isNew && (
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-primary ml-0.5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-primary" /> New
-                </span>
-              )}
-              {metaParts.length > 0 && (
-                <span className="text-xs text-muted-foreground ml-1">{metaParts.join(" · ")}</span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-1.5">
-              <Button
-                variant="ghost"
-                size="icon"
-                className={cn("h-7 w-7", userMeta.starred ? "text-primary" : "text-muted-foreground")}
-                title="Star / Prioritize"
-                aria-label="Star item"
-                onClick={() => onUpdateMeta({ starred: !userMeta.starred })}
-              >
-                <Star className={cn("h-3.5 w-3.5", userMeta.starred && "fill-current")} />
-              </Button>
-
-              <Select
-                value={userMeta.status || "inbox"}
-                onValueChange={(val) => onUpdateMeta({ status: (val === "inbox" ? "" : val) as ReadingStatus })}
-              >
-                <SelectTrigger
-                  className={cn(
-                    "h-7 w-[108px] text-[11.5px]",
-                    userMeta.status ? "border-primary/40 text-primary font-medium" : "text-muted-foreground"
-                  )}
-                >
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="inbox">Inbox</SelectItem>
-                  <SelectItem value="to_read">To Read</SelectItem>
-                  <SelectItem value="reading">Reading</SelectItem>
-                  <SelectItem value="read">Read</SelectItem>
-                  <SelectItem value="implemented">Implemented</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
-
-          {/* TITLE */}
-          <div>
+        {/* COL 2: TITLE, DOMAIN/LAB METADATA, AUTHORS & LINKS */}
+        <div className="min-w-0 space-y-1.5">
+          <div className="flex items-start gap-2">
             <button
               type="button"
               onClick={onToggleExpand}
-              className="text-left text-[15.5px] font-semibold leading-snug tracking-tight text-foreground hover:text-primary transition-colors"
+              className="text-left text-[16.5px] sm:text-[17px] font-normal leading-[1.3] text-hb-ink group-hover:text-hb-hot transition-colors"
             >
+              <span className="mr-1.5 text-[14px] text-hb-dim hb-mono">
+                {isExpanded ? "−" : "+"}
+              </span>
               <Highlighted text={formatDisplayTitle(item.title)} terms={highlightTerms} />
             </button>
           </div>
 
-          {/* AUTHORS */}
-          <div className="flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[13px] text-muted-foreground">
-            {allAuthors.length ? (
-              <>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-hb-dim hb-mono-half">
+            {item._isNew && (
+              <span className="rounded-[4px] border border-hb-hot px-1 py-0 text-[10px] text-hb-hot">NEW</span>
+            )}
+            <span>{subMeta}</span>
+          </div>
+
+          {/* AUTHORS & TAGS */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-hb-dim">
+            {allAuthors.length > 0 && (
+              <span className="inline-flex flex-wrap items-center gap-x-1">
                 {shownAuthors.map((author, idx) => (
                   <span key={`${author}-${idx}`}>
                     <button
                       type="button"
                       onClick={() => onFilterAuthor(author)}
-                      className="hover:text-foreground hover:underline underline-offset-2"
+                      className="hover:text-hb-ink hover:underline underline-offset-2"
                     >
                       {author}
                     </button>
                     {idx < shownAuthors.length - 1 && ","}
                   </span>
                 ))}
-                {!showAllAuthors && allAuthors.length > 10 && (
+                {!showAllAuthors && allAuthors.length > 8 && (
                   <button
                     type="button"
                     onClick={() => setShowAllAuthors(true)}
-                    className="ml-1 text-xs font-medium text-primary hover:underline underline-offset-2"
+                    className="ml-1 text-[11.5px] text-hb-hot hover:underline"
                   >
-                    +{allAuthors.length - 8} more
+                    +{allAuthors.length - 6} more
                   </button>
                 )}
-              </>
-            ) : (
-              <span>No author listed</span>
+              </span>
+            )}
+
+            {(visibleTopics.length > 0 || visibleTags.length > 0) && (
+              <span className="inline-flex flex-wrap items-center gap-1.5">
+                {visibleTopics.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    title={t}
+                    onClick={() => onFilterTopic(t)}
+                    className="rounded-[4px] bg-hb-raise px-1.5 py-0.5 text-[11px] text-hb-dim hover:text-hb-ink hb-mono-half"
+                  >
+                    {t.split(" > ")[1] || t}
+                  </button>
+                ))}
+                {visibleTags.map((t) => (
+                  <button
+                    key={t}
+                    type="button"
+                    onClick={() => onToggleTag(t)}
+                    className="text-[11px] text-hb-dim hover:text-hb-hot hb-mono-half"
+                  >
+                    #{t}
+                  </button>
+                ))}
+              </span>
             )}
           </div>
 
-          {/* CLEAN FOOTER ROW: TOPICS & INLINE LINKS */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-            <div className="flex flex-wrap items-center gap-1.5">
-              {visibleTopics.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  title={t}
-                  onClick={() => onFilterTopic(t)}
-                  className="rounded bg-secondary px-2 py-0.5 text-[11px] font-medium text-secondary-foreground hover:bg-accent transition-colors"
-                >
-                  {t.split(" > ")[1] || t}
-                </button>
-              ))}
-              {visibleTags.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => onToggleTag(t)}
-                  className="rounded px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
-                >
-                  #{t}
-                </button>
-              ))}
+          {/* EXTERNAL LINKS ROW */}
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 pt-0.5 text-[12px] hb-mono-half">
+            {item.arxiv_id && mainUrl ? (
+              <a
+                href={mainUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-hb-ink underline decoration-hb-dim underline-offset-[3px] hover:text-hb-hot hover:decoration-hb-hot"
+              >
+                arXiv:{item.arxiv_id} <ExternalLink className="h-3 w-3" />
+              </a>
+            ) : mainUrl ? (
+              <a
+                href={mainUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-hb-ink underline decoration-hb-dim underline-offset-[3px] hover:text-hb-hot hover:decoration-hb-hot"
+              >
+                Source <ExternalLink className="h-3 w-3" />
+              </a>
+            ) : null}
+            {pdfUrl && (
+              <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="text-hb-dim hover:text-hb-ink">
+                PDF
+              </a>
+            )}
+            {hfUrl && (
+              <a href={hfUrl} target="_blank" rel="noopener noreferrer" className="text-hb-dim hover:text-hb-ink">
+                HF Daily
+              </a>
+            )}
+            {projUrl && (
+              <a href={projUrl} target="_blank" rel="noopener noreferrer" className="text-hb-dim hover:text-hb-ink">
+                Project
+              </a>
+            )}
+            {codeUrl && (
+              <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="text-hb-dim hover:text-hb-ink">
+                Code
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={onToggleExpand}
+              className={cn(
+                "text-left transition-colors",
+                hasNotes ? "text-hb-hot" : "text-hb-dim hover:text-hb-ink"
+              )}
+            >
+              {hasNotes ? "Notes ●" : isExpanded ? "Close" : "Abstract & Notes"}
+            </button>
+          </div>
+        </div>
+
+        {/* COL 3: RIGHT TABULAR METRICS + STAR + STATUS */}
+        <div className="col-start-2 md:col-start-3 flex items-center justify-start md:justify-end gap-2.5 pt-1 md:pt-0">
+          <span className="text-[12.5px] text-hb-ink hb-mono whitespace-nowrap">
+            {formatMetricBadge(item, "popular")}
+          </span>
+
+          <button
+            type="button"
+            onClick={() => onUpdateMeta({ starred: !userMeta.starred })}
+            aria-label="Star item"
+            title="Star / Prioritize"
+            className={cn(
+              "inline-flex h-7 w-7 items-center justify-center rounded-[5px] bg-hb-raise transition-colors hover:bg-hb-line",
+              userMeta.starred ? "text-hb-hot" : "text-hb-dim hover:text-hb-ink"
+            )}
+          >
+            <Star className={cn("h-3.5 w-3.5", userMeta.starred && "fill-current")} />
+          </button>
+
+          <Select
+            value={userMeta.status || "inbox"}
+            onValueChange={(val) => onUpdateMeta({ status: (val === "inbox" ? "" : val) as ReadingStatus })}
+          >
+            <SelectTrigger
+              aria-label="Reading status"
+              className={cn(
+                "h-7 w-[108px] text-[11.5px]",
+                userMeta.status && "border-hb-hot/70 text-hb-hot"
+              )}
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="inbox">Inbox</SelectItem>
+              <SelectItem value="to_read">To Read</SelectItem>
+              <SelectItem value="reading">Reading</SelectItem>
+              <SelectItem value="read">Read</SelectItem>
+              <SelectItem value="implemented">Implemented</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* EXPANDED +/− ACCORDION DRAWER (ABSTRACT, NOTES, COLLECTIONS & BIBTEX CODE BLOCK) */}
+      {isExpanded && (
+        <div className="mt-4 ml-0 sm:ml-[58px] space-y-4 rounded-[8px] border border-hb-line bg-hb-inset p-4 sm:p-5">
+          <p className="text-[14.5px] leading-[1.6] text-hb-ink/95">
+            <Highlighted text={item.abstract || "No abstract provided."} terms={highlightTerms} />
+          </p>
+
+          {(item.tracks?.length || item.methods?.length || item.added_at) && (
+            <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-hb-dim hb-mono-half">
+              {item.tracks?.length ? <span>Tracks: {item.tracks.join(", ")}</span> : null}
+              {item.methods?.length ? <span>Methods: {item.methods.join(", ")}</span> : null}
+              {item.added_at ? <span>Synced: {item.added_at}</span> : null}
             </div>
+          )}
 
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-              {item.arxiv_id && mainUrl ? (
-                <a
-                  href={mainUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-2"
+          {/* STUDY NOTES */}
+          <div className="border-t border-hb-line pt-3.5 space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[12px] text-hb-dim hb-mono-half">Study &amp; research notes</span>
+              <span className="text-[11px] text-hb-hot hb-mono-half">{noteStatus}</span>
+            </div>
+            <Textarea
+              value={userMeta.notes}
+              onChange={(e) => {
+                onUpdateMeta({ notes: e.target.value });
+                setNoteStatus(e.target.value.trim() ? "Saved ✓" : "Cleared");
+              }}
+              placeholder="Key takeaways, architecture details, hyperparameters, or follow-up ideas…"
+            />
+            <div className="flex flex-wrap items-center gap-1.5 pt-1">
+              <span className="text-[11.5px] text-hb-dim hb-mono-half mr-1">Collections:</span>
+              {collections.map((c) => {
+                const active = userMeta.collections.includes(c);
+                return (
+                  <button
+                    key={c}
+                    type="button"
+                    onClick={() => onToggleCollection(c)}
+                    className={cn(
+                      "rounded-[5px] px-2 py-0.5 text-[11px] transition-colors hb-mono-half",
+                      active
+                        ? "bg-hb-ink text-hb-bg"
+                        : "bg-hb-raise text-hb-dim hover:bg-hb-line hover:text-hb-ink"
+                    )}
+                  >
+                    {active ? "✓ " : "+ "}
+                    {c}
+                  </button>
+                );
+              })}
+              {item.isCustom && onDeleteCustom && (
+                <button
+                  type="button"
+                  onClick={onDeleteCustom}
+                  className="ml-auto inline-flex items-center gap-1 rounded-[5px] bg-hb-raise px-2 py-0.5 text-[11px] text-hb-red hover:bg-hb-line"
                 >
-                  arXiv:{item.arxiv_id} <ExternalLink className="h-3 w-3" />
-                </a>
-              ) : mainUrl ? (
-                <a
-                  href={mainUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-primary hover:underline underline-offset-2"
-                >
-                  Source <ExternalLink className="h-3 w-3" />
-                </a>
-              ) : null}
-              {pdfUrl && (
-                <a href={pdfUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline underline-offset-2">
-                  PDF
-                </a>
+                  <Trash2 className="h-3 w-3" /> Delete Custom
+                </button>
               )}
-              {hfUrl && (
-                <a href={hfUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline underline-offset-2">
-                  HF Daily
-                </a>
-              )}
-              {projUrl && (
-                <a href={projUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline underline-offset-2">
-                  Project
-                </a>
-              )}
-              {codeUrl && (
-                <a href={codeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-foreground hover:underline underline-offset-2">
-                  Code
-                </a>
-              )}
-
-              <button
-                type="button"
-                onClick={onToggleExpand}
-                className={cn(
-                  "inline-flex items-center gap-1 font-medium hover:text-foreground transition-colors",
-                  hasNotes && "text-primary"
-                )}
-              >
-                <FileText className="h-3 w-3" />
-                {hasNotes ? "Notes ●" : isExpanded ? "Hide" : "Notes"}
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCopyBibtex}
-                className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
-              >
-                {copiedBib ? (
-                  <>
-                    <Check className="h-3 w-3 text-primary" /> Copied
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3 w-3" /> BibTeX
-                  </>
-                )}
-              </button>
             </div>
           </div>
 
-          {/* EXPANDABLE ABSTRACT & NOTES */}
-          {isExpanded && (
-            <div className="mt-3 rounded-md border border-border bg-muted/35 p-4 space-y-3">
-              <p className="text-[13.5px] leading-relaxed text-foreground/90">
-                <Highlighted text={item.abstract || "No abstract provided."} terms={highlightTerms} />
-              </p>
-
-              {(item.tracks?.length || item.methods?.length || item.added_at) && (
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                  {item.tracks?.length ? <span>Tracks: {item.tracks.join(", ")}</span> : null}
-                  {item.methods?.length ? <span>Methods: {item.methods.join(", ")}</span> : null}
-                  {item.added_at ? <span>Synced: {item.added_at}</span> : null}
-                </div>
-              )}
-
-              <div className="border-t border-border/70 pt-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-foreground">Study &amp; Research Notes</span>
-                  <span className="font-mono text-[11px] text-muted-foreground">{noteStatus}</span>
-                </div>
-                <Textarea
-                  value={userMeta.notes}
-                  onChange={(e) => {
-                    onUpdateMeta({ notes: e.target.value });
-                    setNoteStatus(e.target.value.trim() ? "Saved ✓" : "Cleared");
-                  }}
-                  placeholder="Key takeaways, architecture details, hyperparameters, or follow-up ideas…"
-                />
-                <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                  <span className="text-xs text-muted-foreground mr-1">Collections:</span>
-                  {collections.map((c) => {
-                    const active = userMeta.collections.includes(c);
-                    return (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => onToggleCollection(c)}
-                        className={cn(
-                          "rounded px-2 py-0.5 text-[11px] font-medium border transition-colors",
-                          active
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border bg-background text-muted-foreground hover:border-foreground/40 hover:text-foreground"
-                        )}
-                      >
-                        {active ? "✓ " : "+ "}
-                        {c}
-                      </button>
-                    );
-                  })}
-                  {item.isCustom && onDeleteCustom && (
-                    <Button variant="outline" size="sm" className="ml-auto h-6 px-2 text-[11px]" onClick={onDeleteCustom}>
-                      <Trash2 className="h-3 w-3" /> Delete Custom
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-          )}
+          {/* HEXBRAIN CODE BLOCK FOR BIBTEX */}
+          <figure className="overflow-hidden rounded-[8px] border border-hb-line bg-[#191712]">
+            <figcaption className="flex h-[34px] items-center justify-between border-b border-hb-line bg-hb-raise px-3 text-[11px] uppercase tracking-[0.08em] hb-mono-half">
+              <span className="inline-flex items-center gap-2">
+                <span className="h-[5px] w-[5px] rounded-full bg-hb-hot" />
+                <span className="text-hb-ink">BibTeX Citation</span>
+                <span className="text-hb-dim">· 5 lines</span>
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyBibtex}
+                className="inline-flex items-center gap-1 text-hb-dim hover:text-hb-hot transition-colors"
+              >
+                {copiedBib ? (
+                  <>
+                    <Check className="h-3 w-3 text-hb-hot" /> COPIED
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" /> COPY
+                  </>
+                )}
+              </button>
+            </figcaption>
+            <pre className="overflow-x-auto p-3 text-[12px] leading-relaxed text-[#e9c9a0] hb-mono">
+              <code>{bibText}</code>
+            </pre>
+          </figure>
         </div>
-      </div>
-    </Card>
+      )}
+    </article>
   );
 }
