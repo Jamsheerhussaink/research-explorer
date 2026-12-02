@@ -42,9 +42,9 @@ function CombBarList({
             key={r.label}
             type="button"
             onClick={() => onClickRow(r.value || r.label, idx)}
-            className="group grid w-full grid-cols-[minmax(120px,220px)_1fr_auto] items-center gap-4 py-1 text-left transition-colors"
+            className="group grid w-full grid-cols-[minmax(95px,140px)_1fr_auto] sm:grid-cols-[minmax(140px,220px)_1fr_auto] items-center gap-3 sm:gap-4 py-1 text-left transition-colors"
           >
-            <span className="truncate text-[13.5px] text-hb-ink group-hover:text-hb-hot transition-colors">
+            <span className="truncate text-[13px] sm:text-[13.5px] text-hb-ink group-hover:text-hb-hot transition-colors">
               {r.label}
             </span>
             <span className="hb-comb-track">
@@ -416,9 +416,9 @@ export function AnalyticsSections({
 
         <div>
           <div className="hb-kicker mb-4">Area × Method co-occurrence matrix</div>
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto pb-2">
             <div
-              className="grid gap-1"
+              className="grid gap-1 min-w-[520px]"
               style={{ gridTemplateColumns: `minmax(140px, 180px) repeat(${eda.hmMethods.length}, minmax(32px, 1fr))` }}
             >
               <div className="text-[10.5px] text-hb-dim p-1 hb-mono-half">AREA \ METHOD</div>

@@ -191,8 +191,8 @@ export function DashboardHub({
       </div>
 
       {/* SIGNATURE HEXBRAIN FACTS STRIP */}
-      <div className="my-7 border-y border-hb-line py-4 flex flex-wrap items-end justify-between gap-6">
-        <div className="flex flex-wrap gap-x-10 gap-y-4 hb-mono-half">
+      <div className="my-7 border-y border-hb-line py-4 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-10 gap-y-4 hb-mono-half">
           <div className="flex flex-col-reverse gap-0.5 min-w-[6.5rem]">
             <span className="text-[11px] tracking-[0.04em] text-hb-dim">tracked works</span>
             <b className="text-[24px] font-normal leading-[1.15] text-hb-ink hb-mono">
@@ -220,12 +220,12 @@ export function DashboardHub({
         </div>
 
         {/* RANKING FEED + YEAR + MONTH CONTROLS */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2">
           <Select
             value={activeMode === "newest" ? "latest" : activeMode}
             onValueChange={(v) => onViewChange(v === "latest" ? "" : v)}
           >
-            <SelectTrigger aria-label="Feed ranking" className="h-8 w-[144px]">
+            <SelectTrigger aria-label="Feed ranking" className="h-8 w-full sm:w-[144px]">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
@@ -238,7 +238,7 @@ export function DashboardHub({
           </Select>
 
           <Select value={year || "all"} onValueChange={(v) => onYearChange(v === "all" ? "" : v)}>
-            <SelectTrigger aria-label="Filter year" className="h-8 w-[122px]">
+            <SelectTrigger aria-label="Filter year" className="h-8 w-full sm:w-[122px]">
               <SelectValue placeholder="All years" />
             </SelectTrigger>
             <SelectContent>
@@ -252,7 +252,7 @@ export function DashboardHub({
           </Select>
 
           <Select value={month || "all"} onValueChange={(v) => onMonthChange(v === "all" ? "" : v)}>
-            <SelectTrigger aria-label="Filter month" className="h-8 w-[142px]">
+            <SelectTrigger aria-label="Filter month" className="h-8 w-full sm:w-[142px]">
               <SelectValue placeholder="All months" />
             </SelectTrigger>
             <SelectContent>
@@ -273,7 +273,7 @@ export function DashboardHub({
       </div>
 
       {/* 3 ARCHITECTURAL TOP-10 LEADERBOARD COLUMNS */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8">
         {topCards.map((card) => (
           <div key={card.title} className="flex flex-col">
             <div className="hb-kicker mb-1.5">

@@ -50,10 +50,10 @@ export function HexLogoMark({ size = 22 }: { size?: number }) {
 
 export function CornerCrosshairs() {
   const pos = [
-    "top-3 left-3",
-    "top-3 right-3",
-    "bottom-3 left-3",
-    "bottom-3 right-3",
+    "top-2 left-2 sm:top-3 sm:left-3",
+    "top-2 right-2 sm:top-3 sm:right-3",
+    "bottom-2 left-2 sm:bottom-3 sm:left-3",
+    "bottom-2 right-2 sm:bottom-3 sm:right-3",
   ];
   return (
     <>
@@ -123,7 +123,7 @@ export function HexHeader({
   return (
     <header
       className={cn(
-        "z-30 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 px-5 sm:px-9 py-5",
+        "z-30 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2.5 md:gap-3 px-4 sm:px-9 py-3.5 sm:py-5",
         isMap ? "absolute inset-x-0 top-0 pointer-events-none" : "relative"
       )}
     >
@@ -139,12 +139,12 @@ export function HexHeader({
               Map
             </button>
             <span className="text-hb-dim">/</span>
-            <span className="text-hb-hot truncate max-w-[260px]">{zoomLabel}</span>
+            <span className="text-hb-hot truncate max-w-[240px] sm:max-w-[300px]">{zoomLabel}</span>
           </div>
         ) : (
           <nav
             aria-label="Primary workspace navigation"
-            className="inline-flex flex-wrap items-center gap-0.5 rounded-[7px] bg-hb-raise p-[2px]"
+            className="inline-flex max-w-full overflow-x-auto items-center gap-0.5 rounded-[7px] bg-hb-raise p-[2px]"
           >
             {NAV_TABS.map((tab) => {
               const active = view === tab.id;
@@ -177,15 +177,15 @@ export function HexHeader({
           }}
           className="inline-flex items-center gap-2.5 text-hb-ink hover:text-hb-hot transition-colors"
         >
-          <HexLogoMark size={22} />
-          <span className="text-[18px] sm:text-[22px] font-normal uppercase tracking-[0.28em] pl-[0.14em] whitespace-nowrap">
+          <HexLogoMark size={20} />
+          <span className="text-[16px] sm:text-[22px] font-normal uppercase tracking-[0.22em] sm:tracking-[0.28em] pl-[0.12em] whitespace-nowrap">
             PHYSICAL AI
           </span>
         </button>
       </div>
 
       {/* RIGHT: Compact Action Pills */}
-      <div className="flex items-center justify-center md:justify-end gap-2 pointer-events-auto">
+      <div className="flex flex-wrap items-center justify-center md:justify-end gap-1.5 sm:gap-2 pointer-events-auto">
         {isMap && isZoomedMap && onResetZoom && (
           <Button variant="secondary" size="sm" onClick={onResetZoom} className="h-[30px] px-3 text-[12px]">
             Back <span className="text-hb-dim hb-mono-half">[Esc]</span>

@@ -114,10 +114,10 @@ export function PaperCard({
       {/* HEXBRAIN LEFT HOVER DASH */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -left-3.5 top-6 h-px w-[6px] bg-hb-hot opacity-0 transition-opacity group-hover:opacity-100"
+        className="pointer-events-none hidden sm:block absolute -left-3.5 top-6 h-px w-[6px] bg-hb-hot opacity-0 transition-opacity group-hover:opacity-100"
       />
 
-      <div className="grid grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[44px_minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-2">
+      <div className="grid grid-cols-[38px_minmax(0,1fr)] sm:grid-cols-[44px_minmax(0,1fr)] md:grid-cols-[44px_minmax(0,1fr)_auto] items-baseline gap-x-3 sm:gap-x-4 gap-y-2">
         {/* COL 1: 4-DOT IMPACT INDICATOR */}
         <div className="flex flex-col gap-1 pt-0.5" title={`Impact tier ${impactLevel}/4 · #${indexNumber}`}>
           <span className="inline-flex gap-[3px]" aria-label={`Impact tier ${impactLevel} of 4`}>

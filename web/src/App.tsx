@@ -521,7 +521,13 @@ export default function App() {
           }}
         />
       ) : (
-        <main className="relative z-10 mx-auto w-full max-w-[960px] flex-1 px-5 sm:px-9 pt-6 pb-20">
+        <main
+          key={view}
+          className={cn(
+            "hb-view-enter relative z-10 mx-auto w-full flex-1 px-4 sm:px-9 pt-6 pb-20",
+            view === "dashboard" ? "max-w-[1140px]" : "max-w-[960px]"
+          )}
+        >
           {view === "dashboard" && (
             <DashboardHub
               allItems={allItems}
