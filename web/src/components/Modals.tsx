@@ -158,7 +158,7 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
                 {copied ? "COPIED" : "COPY"}
               </button>
             </figcaption>
-            <pre className="p-3 text-[11px] text-[#e9c9a0] whitespace-pre-wrap overflow-x-auto hb-mono">{jsonSnippet}</pre>
+            <pre className="p-3 text-[11px] text-[#e2e2e8] whitespace-pre-wrap overflow-x-auto hb-mono">{jsonSnippet}</pre>
           </figure>
         )}
       </DialogContent>

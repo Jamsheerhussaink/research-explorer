@@ -131,7 +131,7 @@ export function CommandSearchModal({
       aria-modal="true"
       aria-label="Find research"
       onClick={() => onOpenChange(false)}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-[#13120ed6] px-5 pt-[11vh] pb-5"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-[#070708e0] px-5 pt-[11vh] pb-5"
     >
       <div
         onClick={(e) => e.stopPropagation()}

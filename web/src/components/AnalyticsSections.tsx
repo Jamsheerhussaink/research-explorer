@@ -449,11 +449,11 @@ export function AnalyticsSections({
                     const ratio = val / eda.hmMax;
                     const bg =
                       val === 0
-                        ? "#17150f"
+                        ? "#0c0c0e"
                         : ratio > 0.45
-                          ? `rgba(255, 106, 61, ${(0.28 + ratio * 0.62).toFixed(2)})`
-                          : `rgba(239, 230, 208, ${(0.08 + ratio * 0.25).toFixed(2)})`;
-                    const fg = val > 0 && ratio > 0.6 ? "#13120e" : val === 0 ? "#4a4536" : "#efe6d0";
+                          ? `rgba(255, 85, 51, ${(0.28 + ratio * 0.62).toFixed(2)})`
+                          : `rgba(242, 242, 244, ${(0.08 + ratio * 0.25).toFixed(2)})`;
+                    const fg = val > 0 && ratio > 0.6 ? "#070708" : val === 0 ? "#383842" : "#f2f2f4";
                     return (
                       <button
                         key={`${a}-${m}`}

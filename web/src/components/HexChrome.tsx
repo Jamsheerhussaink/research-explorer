@@ -32,7 +32,7 @@ export function HexLogoMark({ size = 22 }: { size?: number }) {
       aria-hidden="true"
       className="shrink-0"
     >
-      <g stroke="#8f8874" strokeWidth="1.25" strokeLinecap="round">
+      <g stroke="#8b8b96" strokeWidth="1.25" strokeLinecap="round">
         <line x1="12" y1="2" x2="12" y2="5.5" />
         <line x1="12" y1="18.5" x2="12" y2="22" />
         <line x1="2" y1="12" x2="5.5" y2="12" />
@@ -42,8 +42,8 @@ export function HexLogoMark({ size = 22 }: { size?: number }) {
         <line x1="19.1" y1="4.9" x2="16.6" y2="7.4" />
         <line x1="7.4" y1="16.6" x2="4.9" y2="19.1" />
       </g>
-      <circle cx="12" cy="12" r="4.5" stroke="#efe6d0" strokeWidth="1.25" />
-      <circle cx="12" cy="12" r="1.9" fill="#ff6a3d" />
+      <circle cx="12" cy="12" r="4.5" stroke="#f2f2f4" strokeWidth="1.25" />
+      <circle cx="12" cy="12" r="1.9" fill="#ff5533" />
     </svg>
   );
 }
@@ -79,13 +79,13 @@ export function RotatingDial() {
       className="pointer-events-none fixed -top-[390px] -right-[330px] z-0 h-[860px] w-[860px] opacity-80"
     >
       <svg viewBox="0 0 860 860" className="h-full w-full fill-none">
-        <circle cx="430" cy="430" r="395" stroke="#2a271f" strokeWidth="1" />
-        <circle cx="430" cy="430" r="332" stroke="#322f25" strokeWidth="1" />
-        <circle cx="430" cy="430" r="248" stroke="#262319" strokeWidth="1" />
-        <line x1="430" y1="35" x2="430" y2="75" stroke="#322f25" strokeWidth="1" />
-        <line x1="430" y1="785" x2="430" y2="825" stroke="#322f25" strokeWidth="1" />
-        <line x1="35" y1="430" x2="75" y2="430" stroke="#322f25" strokeWidth="1" />
-        <line x1="785" y1="430" x2="825" y2="430" stroke="#322f25" strokeWidth="1" />
+        <circle cx="430" cy="430" r="395" stroke="#1b1b21" strokeWidth="1" />
+        <circle cx="430" cy="430" r="332" stroke="#25252c" strokeWidth="1" />
+        <circle cx="430" cy="430" r="248" stroke="#16161a" strokeWidth="1" />
+        <line x1="430" y1="35" x2="430" y2="75" stroke="#25252c" strokeWidth="1" />
+        <line x1="430" y1="785" x2="430" y2="825" stroke="#25252c" strokeWidth="1" />
+        <line x1="35" y1="430" x2="75" y2="430" stroke="#25252c" strokeWidth="1" />
+        <line x1="785" y1="430" x2="825" y2="430" stroke="#25252c" strokeWidth="1" />
         <g className="hb-spin-slow">
           {ticks.map((deg) => {
             const major = deg % 30 === 0;
@@ -96,7 +96,7 @@ export function RotatingDial() {
                 y1={major ? "20" : "28"}
                 x2="430"
                 y2="40"
-                stroke="#4a4536"
+                stroke="#383842"
                 strokeWidth="1"
                 transform={`rotate(${deg} 430 430)`}
               />

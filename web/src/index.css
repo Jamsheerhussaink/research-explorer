@@ -6,36 +6,39 @@
   :root,
   .dark {
     color-scheme: dark;
-    /* Exact HexBrain visual system */
-    --bg: #13120e;
-    --inset: #17150f;
-    --field: #191712;
-    --raise: #1f1d17;
-    --line: #322f25;
-    --leader: #4a4536;
-    --ink: #efe6d0;
-    --dim: #8f8874;
-    --hot: #ff6a3d;
+    /* Black Shades · 60-30-10 Rule of 3 Theme */
+    /* 60% Dominant: True Deep Black & Dark Charcoal Surfaces */
+    --bg: #070708;
+    --inset: #0c0c0e;
+    --field: #101013;
+    --raise: #16161a;
+    --line: #25252c;
+    --leader: #383842;
+    /* 30% Secondary: Crisp Neutral Off-White & Slate */
+    --ink: #f2f2f4;
+    --dim: #8b8b96;
+    /* 10% Accent: Single Signal Vermilion */
+    --hot: #ff5533;
     --red: #ff3b30;
 
     /* Mapped shadcn/ui HSL tokens */
-    --background: 48 15% 6.5%;
-    --foreground: 43 52% 88%;
-    --card: 48 15% 6.5%;
-    --card-foreground: 43 52% 88%;
-    --popover: 45 14% 9%;
-    --popover-foreground: 43 52% 88%;
-    --primary: 43 52% 88%;
-    --primary-foreground: 48 15% 6.5%;
-    --secondary: 45 15% 11%;
-    --secondary-foreground: 43 52% 88%;
-    --muted: 45 15% 11%;
-    --muted-foreground: 45 12% 51%;
-    --accent: 45 15% 16%;
-    --accent-foreground: 43 52% 88%;
-    --border: 46 16% 17%;
-    --input: 46 16% 17%;
-    --ring: 14 100% 62%;
+    --background: 240 7% 3%;
+    --foreground: 240 12% 95%;
+    --card: 240 7% 3%;
+    --card-foreground: 240 12% 95%;
+    --popover: 240 9% 6%;
+    --popover-foreground: 240 12% 95%;
+    --primary: 240 12% 95%;
+    --primary-foreground: 240 7% 3%;
+    --secondary: 240 9% 10%;
+    --secondary-foreground: 240 12% 95%;
+    --muted: 240 9% 10%;
+    --muted-foreground: 240 5% 57%;
+    --accent: 240 9% 14%;
+    --accent-foreground: 240 12% 95%;
+    --border: 240 9% 16%;
+    --input: 240 9% 16%;
+    --ring: 10 100% 60%;
     --radius: 0.4375rem;
   }
 
@@ -71,11 +74,11 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: #322f25;
+    background: #25252c;
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #4a4536;
+    background: #383842;
   }
 }
 
@@ -138,7 +141,7 @@
 .hb-dotted-leader {
   flex: 1;
   min-width: 12px;
-  border-bottom: 1px dotted #4a4536;
+  border-bottom: 1px dotted #383842;
   transform: translateY(-3px);
 }
 
@@ -230,7 +233,7 @@
 
 .hb-dial-link {
   fill: none;
-  stroke: #4a4536;
+  stroke: #383842;
   stroke-width: 1;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;

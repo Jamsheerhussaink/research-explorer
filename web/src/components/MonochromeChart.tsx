@@ -39,8 +39,8 @@ export function MonochromeBarChart({ labels, values, horizontal = true, onBarCli
         datasets: [
           {
             data: values,
-            backgroundColor: "#efe6d0",
-            hoverBackgroundColor: "#ff6a3d",
+            backgroundColor: "#f2f2f4",
+            hoverBackgroundColor: "#ff5533",
             borderRadius: 2,
             barPercentage: 0.6,
           },
@@ -54,11 +54,11 @@ export function MonochromeBarChart({ labels, values, horizontal = true, onBarCli
         plugins: {
           legend: { display: false },
           tooltip: {
-            backgroundColor: "#1f1d17",
-            borderColor: "#322f25",
+            backgroundColor: "#16161a",
+            borderColor: "#25252c",
             borderWidth: 1,
-            titleColor: "#efe6d0",
-            bodyColor: "#ff6a3d",
+            titleColor: "#f2f2f4",
+            bodyColor: "#ff5533",
             cornerRadius: 6,
             padding: 10,
           },
@@ -67,14 +67,14 @@ export function MonochromeBarChart({ labels, values, horizontal = true, onBarCli
           x: {
             beginAtZero: !horizontal,
             border: { display: false },
-            grid: horizontal ? { color: "#262319" } : { display: false },
-            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
+            grid: horizontal ? { color: "#1c1c22" } : { display: false },
+            ticks: { color: "#8b8b96", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
           y: {
             beginAtZero: horizontal,
             border: { display: false },
-            grid: horizontal ? { display: false } : { color: "#262319" },
-            ticks: { color: "#efe6d0", font: { family: "Recursive, ui-sans-serif, sans-serif", size: 11.5 } },
+            grid: horizontal ? { display: false } : { color: "#1c1c22" },
+            ticks: { color: "#f2f2f4", font: { family: "Recursive, ui-sans-serif, sans-serif", size: 11.5 } },
           },
         },
         onClick: (_, elements) => {
@@ -117,7 +117,7 @@ export function MonochromeStackedTimeline({ months, datasets, onMonthClick }: St
       chartRef.current = null;
     }
 
-    const palette = ["#ff6a3d", "#efe6d0", "#b8af98", "#8f8874", "#4a4536"];
+    const palette = ["#ff5533", "#f2f2f4", "#b4b4be", "#8b8b96", "#383842"];
 
     chartRef.current = new Chart(canvas, {
       type: "bar",
@@ -139,7 +139,7 @@ export function MonochromeStackedTimeline({ months, datasets, onMonthClick }: St
           legend: {
             position: "bottom",
             labels: {
-              color: "#8f8874",
+              color: "#8b8b96",
               boxWidth: 10,
               boxHeight: 10,
               usePointStyle: true,
@@ -148,11 +148,11 @@ export function MonochromeStackedTimeline({ months, datasets, onMonthClick }: St
             },
           },
           tooltip: {
-            backgroundColor: "#1f1d17",
-            borderColor: "#322f25",
+            backgroundColor: "#16161a",
+            borderColor: "#25252c",
             borderWidth: 1,
-            titleColor: "#efe6d0",
-            bodyColor: "#efe6d0",
+            titleColor: "#f2f2f4",
+            bodyColor: "#f2f2f4",
             cornerRadius: 6,
             padding: 10,
           },
@@ -162,14 +162,14 @@ export function MonochromeStackedTimeline({ months, datasets, onMonthClick }: St
             stacked: true,
             border: { display: false },
             grid: { display: false },
-            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
+            ticks: { color: "#8b8b96", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
           y: {
             stacked: true,
             beginAtZero: true,
             border: { display: false },
-            grid: { color: "#262319" },
-            ticks: { color: "#8f8874", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
+            grid: { color: "#1c1c22" },
+            ticks: { color: "#8b8b96", font: { family: "Recursive, ui-monospace, monospace", size: 11 } },
           },
         },
         onClick: (_, elements) => {

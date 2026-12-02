@@ -120,11 +120,11 @@ interface RadialResearchMapProps {
 }
 
 const TAU = Math.PI * 2;
-const INK_RGB = "239, 230, 208";
-const DIM_RGB = "143, 136, 116";
-const HOT_RGB = "255, 106, 61";
+const INK_RGB = "242, 242, 244";
+const DIM_RGB = "139, 139, 150";
+const HOT_RGB = "255, 85, 51";
 const RED_RGB = "255, 59, 48";
-const BG_HEX = "#13120e";
+const BG_HEX = "#070708";
 
 const LAB_DEFS: Array<{ id: string; label: string; code: string; region: string; rx: RegExp; q: string }> = [
   { id: "lab:unitree", label: "Unitree", code: "UNI", region: "China", rx: /\bunitree\b/i, q: "Unitree" },
@@ -962,7 +962,7 @@ export function RadialResearchMap({
             ctx.globalAlpha = sg.bloom;
             ctx.beginPath();
             ctx.arc(dCx, dCy, discScreenR, 0, TAU);
-            ctx.fillStyle = "rgba(19, 18, 14, 0.88)";
+            ctx.fillStyle = "rgba(7, 7, 8, 0.90)";
             ctx.fill();
             ctx.strokeStyle = `rgba(${HOT_RGB}, 0.78)`;
             ctx.lineWidth = 1.3;
@@ -1333,7 +1333,7 @@ export function RadialResearchMap({
           const isHot = activeLab?.id === lab.id;
 
           if (lx > -rad && lx < W + rad && ly > -rad && ly < H + rad) {
-            ctx.fillStyle = isHot ? `rgb(${HOT_RGB})` : "#232017";
+            ctx.fillStyle = isHot ? `rgb(${HOT_RGB})` : "#16161a";
             ctx.beginPath();
             ctx.arc(lx, ly, rad, 0, TAU);
             ctx.fill();
@@ -1441,7 +1441,7 @@ export function RadialResearchMap({
           const rad = isHot ? 15 : 12.5;
 
           ctx.globalAlpha = fadeAlpha * edgeFade;
-          ctx.fillStyle = isHot ? `rgb(${HOT_RGB})` : "#232017";
+          ctx.fillStyle = isHot ? `rgb(${HOT_RGB})` : "#16161a";
           ctx.beginPath();
           ctx.arc(lx, ly, rad, 0, TAU);
           ctx.fill();
@@ -1656,7 +1656,7 @@ export function RadialResearchMap({
           ctx.setLineDash([]);
         }
         if (L.hot && !L.fix) {
-          ctx.fillStyle = "rgba(19, 18, 14, 0.9)";
+          ctx.fillStyle = "rgba(7, 7, 8, 0.92)";
           ctx.fillRect(p.rect[0], p.rect[1], p.rect[2] - p.rect[0], p.rect[3] - p.rect[1]);
         }
 
@@ -1981,7 +1981,7 @@ export function RadialResearchMap({
           "pointer-events-auto absolute bottom-5 sm:bottom-7 left-4 right-4 sm:right-auto sm:left-9 z-20 sm:max-w-[330px] text-[12.5px] sm:text-[13px] leading-[1.38] transition-all duration-400",
           activeCluster && "opacity-0 pointer-events-none translate-y-2"
         )}
-        style={{ background: "radial-gradient(ellipse at 30% 60%, #13120e 48%, transparent 84%)" }}
+        style={{ background: "radial-gradient(ellipse at 30% 60%, #070708 48%, transparent 84%)" }}
       >
         <h1 className="text-[13px] font-normal text-hb-ink mb-1.5">
           Physical AI Research Intelligence

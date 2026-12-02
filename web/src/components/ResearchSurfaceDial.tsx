@@ -107,14 +107,14 @@ export function ResearchSurfaceDial({
             <circle
               r="262"
               fill="none"
-              stroke="#322f25"
+              stroke="#25252c"
               strokeWidth="1"
               strokeDasharray="2 7"
             />
             <circle
               r="114"
               fill="none"
-              stroke="#322f25"
+              stroke="#25252c"
               strokeWidth="1"
             />
 
@@ -169,8 +169,8 @@ export function ResearchSurfaceDial({
                     <circle
                       cx={96}
                       r={isOn ? 6.5 : 4.2}
-                      fill="#13120e"
-                      stroke="#efe6d0"
+                      fill="#070708"
+                      stroke="#f2f2f4"
                       strokeWidth="1.2"
                       className="hb-dial-node transition-all duration-200"
                     />
@@ -188,7 +188,7 @@ export function ResearchSurfaceDial({
                       transform={onLeft ? "rotate(180 270 0)" : undefined}
                       textAnchor={onLeft ? "end" : "start"}
                       dominantBaseline="central"
-                      fill="#efe6d0"
+                      fill="#f2f2f4"
                       fontSize="12.5"
                       className="hb-dial-label transition-opacity duration-200"
                     >
@@ -203,15 +203,15 @@ export function ResearchSurfaceDial({
             <g className="cursor-pointer" onClick={() => setSelectedIdx(-1)}>
               <circle
                 r="48"
-                fill="#13120e"
-                stroke={selectedIdx >= 0 ? "#ff6a3d" : "#4a4536"}
+                fill="#070708"
+                stroke={selectedIdx >= 0 ? "#ff5533" : "#383842"}
                 strokeWidth="1.2"
                 className="transition-colors"
               />
               <circle
                 r="31"
-                fill="#17150f"
-                stroke="#322f25"
+                fill="#0c0c0e"
+                stroke="#25252c"
                 strokeWidth="1"
               />
               <text
@@ -219,7 +219,7 @@ export function ResearchSurfaceDial({
                 y="-5"
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill={activeBranch ? "#ff6a3d" : "#efe6d0"}
+                fill={activeBranch ? "#ff5533" : "#f2f2f4"}
                 fontSize="13"
                 className="hb-mono"
               >
@@ -230,7 +230,7 @@ export function ResearchSurfaceDial({
                 y="12"
                 textAnchor="middle"
                 dominantBaseline="central"
-                fill="#8f8874"
+                fill="#8b8b96"
                 fontSize="9.5"
                 className="hb-mono"
               >

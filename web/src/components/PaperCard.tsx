@@ -133,7 +133,7 @@ export function PaperCard({
                       ? "bg-hb-hot"
                       : filled
                         ? "bg-hb-ink"
-                        : "shadow-[inset_0_0_0_1px_#5a5443]"
+                        : "shadow-[inset_0_0_0_1px_#484854]"
                   )}
                 />
               );
@@ -379,7 +379,7 @@ export function PaperCard({
           </div>
 
           {/* HEXBRAIN CODE BLOCK FOR BIBTEX */}
-          <figure className="overflow-hidden rounded-[8px] border border-hb-line bg-[#191712]">
+          <figure className="overflow-hidden rounded-[8px] border border-hb-line bg-[#0c0c0e]">
             <figcaption className="flex h-[34px] items-center justify-between border-b border-hb-line bg-hb-raise px-3 text-[11px] uppercase tracking-[0.08em] hb-mono-half">
               <span className="inline-flex items-center gap-2">
                 <span className="h-[5px] w-[5px] rounded-full bg-hb-hot" />
@@ -402,7 +402,7 @@ export function PaperCard({
                 )}
               </button>
             </figcaption>
-            <pre className="overflow-x-auto p-3 text-[12px] leading-relaxed text-[#e9c9a0] hb-mono">
+            <pre className="overflow-x-auto p-3 text-[12px] leading-relaxed text-[#e2e2e8] hb-mono">
               <code>{bibText}</code>
             </pre>
           </figure>
