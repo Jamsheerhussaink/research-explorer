@@ -1165,7 +1165,8 @@
             backgroundColor: pal.ink,
             borderColor: pal.ink,
             borderWidth: 0,
-            barPercentage: 0.72,
+            borderRadius: 6,
+            barPercentage: 0.68,
           },
         ],
       },
@@ -1384,7 +1385,7 @@
         }
       }
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      let gridHtml = `<div class="heatmap-grid" style="grid-template-columns: 165px repeat(${hmMethods.length}, minmax(44px, 1fr))">`;
+      let gridHtml = `<div class="heatmap-grid" style="grid-template-columns: minmax(120px, 145px) repeat(${hmMethods.length}, minmax(30px, 1fr))">`;
       gridHtml += '<div class="hm-corner">AREA \\ METHOD</div>';
       for (const m of hmMethods) {
         gridHtml += `<button type="button" class="hm-col-head" data-hm-method="${escHtml(m)}">${escHtml(m)}</button>`;
@@ -1447,6 +1448,7 @@
               data: months.map((m) => monthBuckets.get(m).get(st) || 0),
               backgroundColor: pal.bars[idx % pal.bars.length],
               borderColor: pal.border,
+              borderRadius: 4,
               borderWidth: idx === 4 ? 1 : 0,
             })),
           },
@@ -1538,7 +1540,7 @@
           type: 'bar',
           data: {
             labels: bins,
-            datasets: [{ data: binCounts, backgroundColor: pal.ink, barPercentage: 0.72 }],
+            datasets: [{ data: binCounts, backgroundColor: pal.ink, borderRadius: 6, barPercentage: 0.68 }],
           },
           options: {
             responsive: true,
