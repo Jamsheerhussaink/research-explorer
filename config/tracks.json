@@ -4,7 +4,7 @@
     "subtitle": "Minimalist black-and-white explorer for tracking papers, code, models, and personal study notes across robot learning and AI.",
     "eyebrow": "PERSONAL RESEARCH & LEARNING INDEX",
     "new_days": 7,
-    "max_items": 650
+    "max_items": 700
   },
   "sources": {
     "arxiv_rss": {
@@ -28,6 +28,13 @@
         "\"IMLE Policy\"",
         "\"Implicit Maximum Likelihood Estimation\" robot",
         "\"IMLE-VLA\""
+      ],
+      "all_time_queries": [
+        "\"Diffusion Policy\" robot",
+        "\"Vision-Language-Action\" OR \"OpenVLA\" OR \"RT-2\" robot",
+        "\"Action Chunking\" OR \"ALOHA\" robot",
+        "reinforcement learning robotics sim-to-real",
+        "\"World Model\" OR \"Dreamer\" reinforcement learning"
       ]
     },
     "github": {

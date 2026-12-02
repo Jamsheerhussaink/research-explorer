@@ -241,6 +241,8 @@
     scope: '',
     kind: '',
     source: '',
+    year: '',
+    month: '',
     area: '',
     topic: '',
     method: '',
@@ -266,6 +268,8 @@
     state.scope = p.get('scope') || '';
     state.kind = p.get('kind') || '';
     state.source = p.get('source') || '';
+    state.year = p.get('year') || '';
+    state.month = p.get('month') || '';
     state.area = p.get('area') || '';
     state.topic = p.get('topic') || '';
     state.method = p.get('method') || '';
@@ -288,6 +292,8 @@
     if (state.scope) p.set('scope', state.scope);
     if (state.kind) p.set('kind', state.kind);
     if (state.source) p.set('source', state.source);
+    if (state.year) p.set('year', state.year);
+    if (state.month) p.set('month', state.month);
     if (state.area) p.set('area', state.area);
     if (state.topic) p.set('topic', state.topic);
     if (state.method) p.set('method', state.method);
@@ -357,7 +363,38 @@
     return [...new Set(out)];
   }
 
-  // ---------- Filtering & Sorting ----------
+  // ---------- Ranking Scores, Filtering & Sorting ----------
+  const MONTH_NAMES = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+
+  function rankingScores(item, u) {
+    const up = Number(item.upvotes) || 0;
+    const st = Number(item.stars) || 0;
+    const ci = Number(item.citations) || 0;
+    const starBoost = u && u.starred ? 1 : 0;
+    return {
+      months_top: up * 12 + ci * 20 + Math.round(Math.sqrt(st) * 4) + starBoost * 50,
+      all_time: ci * 25 + up * 12 + Math.round(st / 25) + starBoost * 100,
+      popular: st + ci * 15 + up * 25 + starBoost * 500,
+      rated: up * 100 + starBoost * 50000 + Math.round(st / 10),
+    };
+  }
+
+  function formatMetricBadge(item, mode) {
+    const up = Number(item.upvotes) || 0;
+    const st = Number(item.stars) || 0;
+    const ci = Number(item.citations) || 0;
+    if (mode === 'rated' && up > 0) return `▲ ${up}`;
+    if (mode === 'all_time' && ci > 0) return `${ci.toLocaleString()} cites`;
+    if (mode === 'popular' && st > 0 && st >= ci * 5) return `★ ${st.toLocaleString()}`;
+    if (ci >= 10) return `${ci.toLocaleString()} cites`;
+    if (up > 0) return `▲ ${up}`;
+    if (st > 0) return `★ ${st.toLocaleString()}`;
+    return (item.published || '').slice(0, 7);
+  }
+
   function filterItems(ignoreTagCloud) {
     const queries = [state.q, state.q2, state.q3].map((s) => s.trim()).filter(Boolean);
     const expandedQueries = queries.map(expandSearchWords);
@@ -368,6 +405,8 @@
       if (state.scope && !(item.tracks || []).includes(state.scope)) continue;
       if (state.kind && item.kind !== state.kind) continue;
       if (state.source && !(item.sources || []).includes(state.source)) continue;
+      if (state.year && !(item.published || '').startsWith(state.year)) continue;
+      if (state.month && (item.published || '').slice(5, 7) !== state.month) continue;
       if (state.area && !(item.areas || []).includes(state.area)) continue;
       if (state.topic && !(item.topics || []).includes(state.topic)) continue;
       if (state.method && !(item.methods || []).includes(state.method)) continue;
@@ -377,6 +416,15 @@
       if (state.status && state.status !== 'new' && state.status !== 'unreviewed' && u.status !== state.status) continue;
 
       if (state.collection && !(u.collections || []).includes(state.collection)) continue;
+
+      const scores = rankingScores(item, u);
+      if (state.link === 'months_top') {
+        if (!state.year && !state.month && !isRecentDate(item.published || item.added_at, 31)) continue;
+        if (scores.months_top <= 0) continue;
+      }
+      if (state.link === 'all_time' && !((item.citations || 0) >= 5 || (item.stars || 0) >= 100 || (item.upvotes || 0) >= 20 || u.starred)) continue;
+      if (state.link === 'popular' && scores.popular <= 0) continue;
+      if (state.link === 'rated' && !((item.upvotes || 0) > 0 || u.starred)) continue;
       if (state.link === 'code' && !item.code) continue;
       if (state.link === 'project' && !item.project) continue;
       if (state.link === 'pdf' && !item.pdf) continue;
@@ -412,10 +460,13 @@
           if (sb !== sa) return sb - sa;
           return (b.published || '').localeCompare(a.published || '');
         }
-        case 'impact': {
-          const ia = (Number(a.upvotes) || 0) * 5 + (Number(a.stars) || 0) + (Number(a.citations) || 0) * 3;
-          const ib = (Number(b.upvotes) || 0) * 5 + (Number(b.stars) || 0) + (Number(b.citations) || 0) * 3;
-          if (ib !== ia) return ib - ia;
+        case 'months_top':
+        case 'all_time':
+        case 'popular':
+        case 'rated': {
+          const sa = rankingScores(a, ua)[state.sort];
+          const sb = rankingScores(b, ub)[state.sort];
+          if (sb !== sa) return sb - sa;
           return (b.published || '').localeCompare(a.published || '');
         }
         case 'title_az':
@@ -450,6 +501,36 @@
     srcEl.innerHTML = '<option value="">All sources</option>' +
       sources.map((s) => `<option value="${escHtml(s)}">${escHtml(s)}</option>`).join('');
     srcEl.value = state.source;
+
+    const yearCounts = new Map();
+    const monthCounts = new Map();
+    for (const item of ALL_ITEMS) {
+      const pub = item.published || '';
+      if (/^\d{4}/.test(pub)) {
+        const y = pub.slice(0, 4);
+        yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+      }
+      if (/^\d{4}-\d{2}/.test(pub)) {
+        const m = pub.slice(5, 7);
+        monthCounts.set(m, (monthCounts.get(m) || 0) + 1);
+      }
+    }
+    const yearEl = document.getElementById('yearFilter');
+    yearEl.innerHTML = '<option value="">All years</option>' +
+      [...yearCounts.entries()]
+        .sort((a, b) => b[0].localeCompare(a[0]))
+        .map(([y, cnt]) => `<option value="${y}">${y} (${cnt})</option>`)
+        .join('');
+    yearEl.value = state.year;
+
+    const monthEl = document.getElementById('monthFilter');
+    monthEl.innerHTML = '<option value="">All months</option>' +
+      MONTH_NAMES.map((name, idx) => {
+        const code = String(idx + 1).padStart(2, '0');
+        const cnt = monthCounts.get(code) || 0;
+        return `<option value="${code}">${code} · ${name}${cnt ? ` (${cnt})` : ''}</option>`;
+      }).join('');
+    monthEl.value = state.month;
 
     const areaEl = document.getElementById('areaFilter');
     areaEl.innerHTML = '<option value="">All areas</option>' +
@@ -589,6 +670,10 @@
     const queueDefs = [
       { key: '', label: 'All' },
       { key: 'status:new', label: 'New' },
+      { key: 'link:months_top', label: "Month's Top" },
+      { key: 'link:all_time', label: 'All-Time Best' },
+      { key: 'link:popular', label: 'Most Popular' },
+      { key: 'link:rated', label: 'Most Rated' },
       { key: 'status:to_read', label: 'To Read' },
       { key: 'status:reading', label: 'Reading' },
       { key: 'status:read', label: 'Read' },
@@ -596,9 +681,10 @@
       { key: 'link:starred', label: 'Starred ★' },
       { key: 'link:notes', label: 'Has Notes' },
     ];
+    const rankLinks = new Set(['months_top', 'all_time', 'popular', 'rated', 'starred', 'notes']);
     const currentQuick = state.status
       ? `status:${state.status}`
-      : state.link === 'starred' || state.link === 'notes'
+      : rankLinks.has(state.link)
         ? `link:${state.link}`
         : '';
 
@@ -614,12 +700,136 @@
       btn.addEventListener('click', () => {
         const val = btn.getAttribute('data-quick') || '';
         state.status = '';
-        if (state.link === 'starred' || state.link === 'notes') state.link = '';
-        if (val.startsWith('status:')) state.status = val.slice(7);
-        if (val.startsWith('link:')) state.link = val.slice(5);
+        if (rankLinks.has(state.link)) state.link = '';
+        if (val.startsWith('status:')) {
+          state.status = val.slice(7);
+        } else if (val.startsWith('link:')) {
+          const lk = val.slice(5);
+          state.link = lk;
+          if (['months_top', 'all_time', 'popular', 'rated'].includes(lk)) {
+            state.sort = lk;
+          }
+        } else {
+          state.sort = 'newest';
+        }
         state.page = 1;
         applyStateToControls();
         renderAll();
+      });
+    });
+  }
+
+  function renderHighlights() {
+    const grid = document.getElementById('highlightsGrid');
+    if (!grid) return;
+    const scoped = getScopedItems().filter((it) => {
+      if (state.year && !(it.published || '').startsWith(state.year)) return false;
+      if (state.month && (it.published || '').slice(5, 7) !== state.month) return false;
+      return true;
+    });
+
+    const periodLabel = state.year || state.month
+      ? [state.year || 'All years', state.month ? MONTH_NAMES[Number(state.month) - 1] : ''].filter(Boolean).join(' · ')
+      : 'Last 30 days';
+
+    const specs = [
+      {
+        mode: 'months_top',
+        title: "Month's Top",
+        sub: `${periodLabel} · Upvotes, stars & cites`,
+        list: scoped
+          .filter((it) => (state.year || state.month) ? true : isRecentDate(it.published || it.added_at, 31))
+          .filter((it) => rankingScores(it, getItemMeta(it.id)).months_top > 0)
+          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).months_top - rankingScores(a, getItemMeta(a.id)).months_top)
+          .slice(0, 5),
+      },
+      {
+        mode: 'all_time',
+        title: 'All-Time Best',
+        sub: 'Landmark impact · Citations & stars',
+        list: scoped
+          .filter((it) => {
+            const u = getItemMeta(it.id);
+            return (it.citations || 0) >= 5 || (it.stars || 0) >= 100 || (it.upvotes || 0) >= 20 || u.starred;
+          })
+          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
+          .slice(0, 5),
+      },
+      {
+        mode: 'popular',
+        title: 'Most Popular',
+        sub: 'Repos & papers · GitHub ★, cites & ▲',
+        list: scoped
+          .filter((it) => rankingScores(it, getItemMeta(it.id)).popular > 0)
+          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).popular - rankingScores(a, getItemMeta(a.id)).popular)
+          .slice(0, 5),
+      },
+      {
+        mode: 'rated',
+        title: 'Most Rated',
+        sub: 'Community HF upvotes ▲ & personal ★',
+        list: scoped
+          .filter((it) => (it.upvotes || 0) > 0 || getItemMeta(it.id).starred)
+          .sort((a, b) => rankingScores(b, getItemMeta(b.id)).rated - rankingScores(a, getItemMeta(a.id)).rated)
+          .slice(0, 5),
+      },
+    ];
+
+    grid.innerHTML = specs
+      .map(
+        (sp) => `
+      <div class="rank-card">
+        <div class="rank-head">
+          <div>
+            <h3 class="rank-title">${escHtml(sp.title)}</h3>
+            <div class="rank-sub">${escHtml(sp.sub)}</div>
+          </div>
+          <button type="button" class="btn-link" data-rank-all="${sp.mode}">Show all →</button>
+        </div>
+        <div class="rank-list">
+          ${
+            sp.list.length
+              ? sp.list
+                  .map(
+                    (it, idx) => `
+              <button type="button" class="rank-row" data-rank-item="${escHtml(it.id)}">
+                <span class="rank-num">0${idx + 1}</span>
+                <span class="rank-name">${escHtml(it.title)}</span>
+                <span class="rank-metric">${escHtml(formatMetricBadge(it, sp.mode))}</span>
+              </button>`
+                  )
+                  .join('')
+              : '<div class="modal-note">No matching ranked items in this date/track slice.</div>'
+          }
+        </div>
+      </div>`
+      )
+      .join('');
+
+    grid.querySelectorAll('[data-rank-all]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-rank-all');
+        state.link = mode;
+        state.sort = mode;
+        state.status = '';
+        state.page = 1;
+        applyStateToControls();
+        renderAll();
+        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    grid.querySelectorAll('[data-rank-item]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-rank-item');
+        const item = ALL_ITEMS.find((x) => x.id === id);
+        if (!item) return;
+        clearAllFilters(true);
+        state.q = item.title;
+        state.expandedIds.add(item.id);
+        applyStateToControls();
+        renderAll();
+        document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
       });
     });
   }
@@ -671,6 +881,8 @@
     if (state.scope) chips.push({ k: 'scope', label: `Track: ${state.scope}` });
     if (state.kind) chips.push({ k: 'kind', label: `Kind: ${state.kind}` });
     if (state.source) chips.push({ k: 'source', label: `Source: ${state.source}` });
+    if (state.year) chips.push({ k: 'year', label: `Year: ${state.year}` });
+    if (state.month) chips.push({ k: 'month', label: `Month: ${MONTH_NAMES[Number(state.month) - 1] || state.month}` });
     if (state.area) chips.push({ k: 'area', label: `Area: ${state.area}` });
     if (state.topic) chips.push({ k: 'topic', label: `Subtopic: ${state.topic.split(' > ').pop()}` });
     if (state.method) chips.push({ k: 'method', label: `Method: ${state.method}` });
@@ -931,6 +1143,7 @@
         const u = getItemMeta(id);
         updateItemMeta(id, { starred: !u.starred });
         renderHeaderAndOverview();
+        renderHighlights();
         renderLearningSection();
         renderPapers(LAST_FILTERED);
       });
@@ -1475,6 +1688,19 @@
                 ticks: { color: pal.muted, font: { family: 'ui-monospace, monospace', size: 11 } },
               },
             },
+            onClick: (_, elements) => {
+              if (elements && elements.length) {
+                const ym = months[elements[0].index];
+                if (/^\d{4}-\d{2}$/.test(ym)) {
+                  state.year = ym.slice(0, 4);
+                  state.month = ym.slice(5, 7);
+                  state.page = 1;
+                  applyStateToControls();
+                  renderAll();
+                  document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
+                }
+              }
+            },
           },
         });
       }
@@ -1568,6 +1794,8 @@
     document.getElementById('scopeFilter').value = state.scope;
     document.getElementById('kindFilter').value = state.kind;
     document.getElementById('sourceFilter').value = state.source;
+    document.getElementById('yearFilter').value = state.year;
+    document.getElementById('monthFilter').value = state.month;
     document.getElementById('areaFilter').value = state.area;
     document.getElementById('topicFilter').value = state.topic;
     document.getElementById('methodFilter').value = state.method;
@@ -1585,6 +1813,8 @@
     state.scope = '';
     state.kind = '';
     state.source = '';
+    state.year = '';
+    state.month = '';
     state.area = '';
     state.topic = '';
     state.method = '';
@@ -1600,6 +1830,7 @@
 
   function renderAll(rebuildCharts) {
     syncQueryParams();
+    renderHighlights();
     renderTrackAndQueueBars();
     const baseForTags = filterItems(true);
     renderTagCloud(baseForTags);
@@ -1824,12 +2055,22 @@
     bindSelect('scopeFilter', 'scope', true);
     bindSelect('kindFilter', 'kind', false);
     bindSelect('sourceFilter', 'source', false);
+    bindSelect('yearFilter', 'year', false);
+    bindSelect('monthFilter', 'month', false);
     bindSelect('areaFilter', 'area', false);
     bindSelect('topicFilter', 'topic', false);
     bindSelect('methodFilter', 'method', false);
     bindSelect('statusFilter', 'status', false);
     bindSelect('collectionFilter', 'collection', false);
-    bindSelect('linkFilter', 'link', false);
+    document.getElementById('linkFilter').addEventListener('change', (e) => {
+      state.link = e.target.value;
+      if (['months_top', 'all_time', 'popular', 'rated'].includes(state.link)) {
+        state.sort = state.link;
+        document.getElementById('sortFilter').value = state.sort;
+      }
+      state.page = 1;
+      renderAll();
+    });
     bindSelect('sortFilter', 'sort', false);
     bindSelect('pageSizeFilter', 'pageSize', false);
 

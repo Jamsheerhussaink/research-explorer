@@ -172,18 +172,7 @@ def fetch_arxiv_rss(cfg: dict[str, Any], tracks: list[dict[str, Any]], include_u
     return results
 
 
-def fetch_hf_daily(cfg: dict[str, Any]) -> list[dict[str, Any]]:
-    src = cfg.get("sources", {}).get("huggingface_daily", {})
-    if not src.get("enabled", True):
-        return []
-    limit = int(src.get("limit", 60))
-    url = f"https://huggingface.co/api/daily_papers?limit={limit}"
-    try:
-        data = json.loads(http_get(url, timeout=20))
-    except Exception as exc:
-        print(f"[warn] HuggingFace Daily Papers failed: {exc}", file=sys.stderr)
-        return []
-
+def _parse_hf_entries(data: list[dict[str, Any]]) -> list[dict[str, Any]]:
     results: list[dict[str, Any]] = []
     for entry in data:
         paper = entry.get("paper") or {}
@@ -221,6 +210,32 @@ def fetch_hf_daily(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     return results
 
 
+def fetch_hf_daily(cfg: dict[str, Any]) -> list[dict[str, Any]]:
+    src = cfg.get("sources", {}).get("huggingface_daily", {})
+    if not src.get("enabled", True):
+        return []
+    limit = int(src.get("limit", 60))
+    now = datetime.now(timezone.utc)
+    cur_month = now.strftime("%Y-%m")
+    prev_year, prev_m = (now.year - 1, 12) if now.month == 1 else (now.year, now.month - 1)
+    prev_month = f"{prev_year:04d}-{prev_m:02d}"
+
+    urls = [
+        f"https://huggingface.co/api/daily_papers?limit={limit}",
+        f"https://huggingface.co/api/daily_papers?month={cur_month}&limit=40",
+        f"https://huggingface.co/api/daily_papers?month={prev_month}&limit=40",
+    ]
+    results: list[dict[str, Any]] = []
+    for url in urls:
+        try:
+            data = json.loads(http_get(url, timeout=20))
+            if isinstance(data, list):
+                results.extend(_parse_hf_entries(data))
+        except Exception as exc:
+            print(f"[warn] HuggingFace Daily Papers ({url}) failed: {exc}", file=sys.stderr)
+    return results
+
+
 def _reconstruct_abstract(inv: dict[str, list[int]] | None) -> str:
     if not inv:
         return ""
@@ -232,6 +247,57 @@ def _reconstruct_abstract(inv: dict[str, list[int]] | None) -> str:
     return clean_text(" ".join(w for _, w in words))
 
 
+def _parse_openalex_works(works: list[dict[str, Any]], tracks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    for w in works:
+        title = clean_text(w.get("title") or w.get("display_name") or "")
+        if not title:
+            continue
+        abstract = _reconstruct_abstract(w.get("abstract_inverted_index"))
+        if not matches_any_track(f"{title}\n{abstract}", tracks):
+            continue
+        authors = [
+            (au.get("author") or {}).get("display_name", "").strip()
+            for au in (w.get("authorships") or [])
+            if (au.get("author") or {}).get("display_name")
+        ]
+        pub = parse_date(w.get("publication_date") or "")
+        prim = w.get("primary_location") or {}
+        src_info = prim.get("source") or {}
+        venue = (src_info.get("display_name") or "").strip()
+        if venue.lower() in ("arxiv (cornell university)", "arxiv"):
+            venue = ""
+        landing = prim.get("landing_page_url") or (w.get("open_access") or {}).get("oa_url") or w.get("id") or ""
+        pdf = prim.get("pdf_url") or (w.get("best_oa_location") or {}).get("pdf_url") or ""
+
+        arxiv_id = ""
+        for cand in (landing, pdf, w.get("doi") or ""):
+            m = re.search(r"(\d{4}\.\d{4,5})", str(cand))
+            if m:
+                arxiv_id = m.group(1)
+                break
+
+        keywords = [kw.get("display_name", "") for kw in (w.get("keywords") or []) if kw.get("display_name")]
+        results.append({
+            "kind": "paper",
+            "title": title,
+            "authors": authors,
+            "abstract": abstract,
+            "published": pub,
+            "updated": pub,
+            "source": "openalex",
+            "sources": ["Conference / Index"] + (["arXiv"] if arxiv_id else []),
+            "arxiv_id": arxiv_id,
+            "url": f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else landing,
+            "pdf": pdf or (f"https://arxiv.org/pdf/{arxiv_id}" if arxiv_id else ""),
+            "venue": venue,
+            "citations": int(w.get("cited_by_count") or 0),
+            "keywords": keywords[:8],
+            "categories": [],
+        })
+    return results
+
+
 def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[dict[str, Any]]:
     src = cfg.get("sources", {}).get("openalex", {})
     if not src.get("enabled", True):
@@ -240,67 +306,29 @@ def fetch_openalex(cfg: dict[str, Any], tracks: list[dict[str, Any]]) -> list[di
     from_date = src.get("from_date", "2025-01-01")
     to_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     queries = src.get("queries") or []
+    all_time_queries = src.get("all_time_queries") or []
     results: list[dict[str, Any]] = []
 
-    for q in queries:
+    query_specs = [
+        (q, f"title_and_abstract.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},has_abstract:true", "publication_date:desc", per_query)
+        for q in queries
+    ] + [
+        (q, f"title_and_abstract.search:{q},to_publication_date:{to_date},has_abstract:true", "cited_by_count:desc", 8)
+        for q in all_time_queries
+    ]
+
+    for q, flt, sort_by, count in query_specs:
         params = urllib.parse.urlencode({
-            "filter": f"title_and_abstract.search:{q},from_publication_date:{from_date},to_publication_date:{to_date},has_abstract:true",
-            "sort": "publication_date:desc",
-            "per-page": per_query,
+            "filter": flt,
+            "sort": sort_by,
+            "per-page": count,
         })
         url = f"https://api.openalex.org/works?{params}"
         try:
             payload = json.loads(http_get(url, timeout=20))
+            results.extend(_parse_openalex_works(payload.get("results") or [], tracks))
         except Exception as exc:
             print(f"[warn] OpenAlex query '{q}' failed: {exc}", file=sys.stderr)
-            continue
-
-        for w in payload.get("results") or []:
-            title = clean_text(w.get("title") or w.get("display_name") or "")
-            if not title:
-                continue
-            abstract = _reconstruct_abstract(w.get("abstract_inverted_index"))
-            if not matches_any_track(f"{title}\n{abstract}", tracks):
-                continue
-            authors = [
-                (au.get("author") or {}).get("display_name", "").strip()
-                for au in (w.get("authorships") or [])
-                if (au.get("author") or {}).get("display_name")
-            ]
-            pub = parse_date(w.get("publication_date") or "")
-            prim = w.get("primary_location") or {}
-            src_info = prim.get("source") or {}
-            venue = (src_info.get("display_name") or "").strip()
-            if venue.lower() in ("arxiv (cornell university)", "arxiv"):
-                venue = ""
-            landing = prim.get("landing_page_url") or (w.get("open_access") or {}).get("oa_url") or w.get("id") or ""
-            pdf = prim.get("pdf_url") or (w.get("best_oa_location") or {}).get("pdf_url") or ""
-
-            arxiv_id = ""
-            for cand in (landing, pdf, w.get("doi") or ""):
-                m = re.search(r"(\d{4}\.\d{4,5})", str(cand))
-                if m:
-                    arxiv_id = m.group(1)
-                    break
-
-            keywords = [kw.get("display_name", "") for kw in (w.get("keywords") or []) if kw.get("display_name")]
-            results.append({
-                "kind": "paper",
-                "title": title,
-                "authors": authors,
-                "abstract": abstract,
-                "published": pub,
-                "updated": pub,
-                "source": "openalex",
-                "sources": ["Conference / Index"] + (["arXiv"] if arxiv_id else []),
-                "arxiv_id": arxiv_id,
-                "url": f"https://arxiv.org/abs/{arxiv_id}" if arxiv_id else landing,
-                "pdf": pdf or (f"https://arxiv.org/pdf/{arxiv_id}" if arxiv_id else ""),
-                "venue": venue,
-                "citations": int(w.get("cited_by_count") or 0),
-                "keywords": keywords[:8],
-                "categories": [],
-            })
     return results
 
 

@@ -42,6 +42,7 @@
       <nav class="side-nav" id="sideNav">
         <div class="nav-label">INDEX</div>
         <a href="#overview" class="nav-link active" data-section="overview">Overview</a>
+        <a href="#highlights" class="nav-link" data-section="highlights">Rankings &amp; Best</a>
         <a href="#search" class="nav-link" data-section="search">Explore &amp; Feed</a>
         <a href="#learning" class="nav-link" data-section="learning">Learning Queue</a>
         <a href="#taxonomy" class="nav-link" data-section="taxonomy">Taxonomy</a>
@@ -60,6 +61,19 @@
         <p class="lede" id="heroSubtitle"></p>
 
         <div class="kpis" id="heroKpis"></div>
+      </section>
+
+      <!-- RANKINGS & BEST -->
+      <section id="highlights" class="section">
+        <div class="sec-head">
+          <div>
+            <div class="eyebrow">CURATED RANKINGS</div>
+            <h2>Top, Popular &amp; All-Time Best</h2>
+          </div>
+          <span class="badge-outline scope-label">All tracks</span>
+        </div>
+
+        <div class="highlights-grid" id="highlightsGrid"></div>
       </section>
 
       <!-- EXPLORE & SEARCH -->
@@ -97,6 +111,8 @@
               <option value="resource">Resources &amp; Docs</option>
             </select>
             <select id="sourceFilter" class="select" aria-label="Source filter"></select>
+            <select id="yearFilter" class="select" aria-label="Year filter"></select>
+            <select id="monthFilter" class="select" aria-label="Month filter"></select>
             <select id="areaFilter" class="select" aria-label="Area filter"></select>
             <select id="topicFilter" class="select" aria-label="Subtopic filter"></select>
             <select id="methodFilter" class="select" aria-label="Method filter"></select>
@@ -110,8 +126,12 @@
               <option value="implemented">Implemented</option>
             </select>
             <select id="collectionFilter" class="select" aria-label="Collection filter"></select>
-            <select id="linkFilter" class="select" aria-label="Links & notes filter">
-              <option value="">Any links / notes</option>
+            <select id="linkFilter" class="select" aria-label="Rankings &amp; filters">
+              <option value="">Any links / ranking</option>
+              <option value="months_top">Month's Top</option>
+              <option value="all_time">All-Time Best</option>
+              <option value="popular">Most Popular</option>
+              <option value="rated">Most Rated</option>
               <option value="code">Has code repo</option>
               <option value="project">Has project page</option>
               <option value="pdf">Has PDF</option>
@@ -120,9 +140,12 @@
             </select>
             <select id="sortFilter" class="select" aria-label="Sort order">
               <option value="newest">Sort: newest first</option>
+              <option value="months_top">Sort: month's top</option>
+              <option value="all_time">Sort: all-time best</option>
+              <option value="popular">Sort: most popular</option>
+              <option value="rated">Sort: most rated</option>
               <option value="oldest">Sort: oldest first</option>
               <option value="priority">Sort: starred &amp; status</option>
-              <option value="impact">Sort: upvotes / stars</option>
               <option value="title_az">Sort: title A–Z</option>
               <option value="title_za">Sort: title Z–A</option>
               <option value="authors_desc">Sort: # authors</option>
