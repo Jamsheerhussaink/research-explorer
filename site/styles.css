@@ -1351,14 +1351,16 @@ select option {
 }
 
 .hm-row-head {
-  font-size: 11.5px;
+  font-size: 11px;
+  line-height: 1.2;
   text-align: left;
   background: none;
   border: none;
-  padding: 4px 8px 4px 0;
+  padding: 2px 8px 2px 0;
   color: var(--ink-2);
   cursor: pointer;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
 }
 
 .hm-cell {

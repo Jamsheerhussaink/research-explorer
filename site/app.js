@@ -1385,7 +1385,7 @@
         }
       }
       const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      let gridHtml = `<div class="heatmap-grid" style="grid-template-columns: minmax(120px, 145px) repeat(${hmMethods.length}, minmax(30px, 1fr))">`;
+      let gridHtml = `<div class="heatmap-grid" style="grid-template-columns: minmax(125px, 158px) repeat(${hmMethods.length}, minmax(28px, 1fr))">`;
       gridHtml += '<div class="hm-corner">AREA \\ METHOD</div>';
       for (const m of hmMethods) {
         gridHtml += `<button type="button" class="hm-col-head" data-hm-method="${escHtml(m)}">${escHtml(m)}</button>`;
