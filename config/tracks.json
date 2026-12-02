@@ -28,7 +28,9 @@
         "\"world model\" robot",
         "\"IMLE Policy\"",
         "\"Implicit Maximum Likelihood Estimation\" robot",
-        "\"IMLE-VLA\""
+        "\"IMLE-VLA\"",
+        "\"LIBERO\" OR \"RoboCasa\" OR \"CALVIN\" robot",
+        "\"visual servoing\" OR \"3D perception\" robot"
       ],
       "all_time_queries": [
         "\"Attention Is All You Need\"",
@@ -68,7 +70,12 @@
         "vision-language-action", "vla", "action chunking", "lerobot", "embodied",
         "mobile manipulation", "sim-to-real", "sim2real", "whole-body", "gripper",
         "end-effector", "trajectory", "pick-and-place", "deformable",
-        "imle", "implicit maximum likelihood", "physical ai", "cosmos"
+        "imle", "implicit maximum likelihood", "physical ai", "cosmos",
+        "pi0", "pi0.5", "π0", "π0.5", "openvla", "rt-2",
+        "online adaptation", "action generation", "embodied reasoning",
+        "physical dynamics", "rgb-d", "rgbd", "visual servoing", "3d perception",
+        "system identification", "dynamics transfer", "generalist policy",
+        "generalist policies", "cross-embodiment", "libero", "robocasa", "calvin"
       ]
     },
     {
@@ -93,11 +100,11 @@
       "description": "Reinforcement learning, policy optimization, MPC, physics simulators, Isaac Lab, MuJoCo, and digital twins.",
       "categories": ["cs.LG", "cs.SY", "cs.RO"],
       "keywords": [
-        "reinforcement learning", "offline rl", "ppo", "grpo", "rlhf",
+        "reinforcement learning", "offline rl", "model-based rl", "ppo", "sac", "td3", "grpo", "rlhf",
         "model predictive control", "mpc", "optimal control", "mujoco", "isaac",
         "physics simulation", "digital twin", "domain randomization", "residual policy",
         "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
-        "sim-to-real", "control barrier", "simulator"
+        "sim-to-real", "system identification", "dynamics transfer", "control barrier", "simulator"
       ]
     }
   ],

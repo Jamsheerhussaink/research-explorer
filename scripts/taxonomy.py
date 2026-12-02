@@ -30,12 +30,14 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
     },
     "Policy Learning & Imitation": {
         "VLA & Action Models": [
-            r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bgeneralist robot polic",
-            r"\bopenvla\b", r"\bpi0\b", r"\bπ0\b", r"\bocto\b", r"\brt-2\b",
+            r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bgeneralist (?:robot )?polic",
+            r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ0(?:\.5)?\b", r"\bocto\b", r"\brt-2\b",
+            r"\bcross[- ]embodiment\b",
         ],
         "Diffusion & Flow Policies": [
             r"\bdiffusion polic", r"\bflow matching\b", r"\brectified flow\b",
             r"\bdenoising\b", r"\bscore[- ]based polic", r"\bconsistency polic",
+            r"\baction generation\b", r"\bgenerative polic",
         ],
         "IMLE & Generative Policies": [
             r"\bimle\b", r"\bimplicit maximum likelihood\b", r"\bgenerative polic",
@@ -44,6 +46,7 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
         "Action Chunking & BC": [
             r"\baction chunk", r"\bimitation learning\b", r"\bbehavior cloning\b",
             r"\bbehaviour cloning\b", r"\bdemonstration", r"\bvisuomotor polic",
+            r"\bonline adaptation\b",
         ],
         "Teleoperation & Human Data": [
             r"\bteleoperat", r"\bhuman video\b", r"\begocentric\b", r"\bumi\b",
@@ -74,6 +77,7 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
         "Sim-to-Real Transfer": [
             r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\breal[- ]?to[- ]?sim\b",
             r"\bdomain randomization\b", r"\bzero[- ]shot transfer\b",
+            r"\bsystem identification\b", r"\bdynamics transfer\b",
         ],
         "Physics Sim & Isaac/MuJoCo": [
             r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bpybullet\b",
@@ -117,7 +121,12 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
         ],
         "Benchmarks & Evaluation": [
             r"\bbenchmark\b", r"\bevaluation suite\b", r"\bsimulated benchmark\b",
-            r"\blibero\b", r"\bcalvin\b", r"\bsimpler\b",
+            r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b", r"\bsimpler\b",
+            r"\bsuccess rates?\b",
+        ],
+        "Vision & 3D Perception": [
+            r"\brgb[- ]?d\b", r"\bvisual servoing\b", r"\b3d perception\b",
+            r"\bdepth estimation\b", r"\b6[- ]?dof pose\b",
         ],
         "Real-Time & Edge Deploy": [
             r"\breal[- ]time\b", r"\bquantiz", r"\bdistill", r"\bedge\b",
@@ -186,7 +195,9 @@ TAG_RULES: dict[str, list[str]] = {
     "LeRobot": [r"\blerobot\b"],
     "Teleop": [r"\bteleoperat", r"\bhuman video\b", r"\begocentric\b"],
     "Dataset": [r"\bdataset\b", r"\bcross[- ]embodiment\b"],
-    "Benchmark": [r"\bbenchmark\b"],
+    "Benchmark": [r"\bbenchmark\b", r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b"],
+    "Vision Robotics": [r"\brgb[- ]?d\b", r"\bvisual servoing\b", r"\b3d perception\b"],
+    "Model-Based RL": [r"\bmodel[- ]based rl\b", r"\bmodel[- ]based reinforcement\b"],
     "Long-Horizon": [r"\blong[- ]horizon\b", r"\bhierarchical\b"],
     "Memory": [r"\bmemory\b"],
     "Reasoning": [r"\breasoning\b", r"\btest[- ]time\b"],

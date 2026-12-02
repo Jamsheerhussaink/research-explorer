@@ -536,6 +536,11 @@ select option {
   border-bottom: 1px solid var(--border-soft);
 }
 
+.top10-head .btn-link {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
 .top10-title {
   margin: 0;
   font-size: 14.5px;

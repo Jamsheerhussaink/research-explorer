@@ -769,7 +769,7 @@
           metricMode: 'all_time',
           featured: false,
           title: 'All-Time Best · Top 10',
-          sub: `${state.domain || 'All categories'} · Citations & landmark impact`,
+          sub: `${state.domain || 'All categories'} · Citations & landmarks`,
           list: allTime10,
         },
         {

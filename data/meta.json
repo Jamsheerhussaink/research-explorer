@@ -48,7 +48,29 @@
         "imle",
         "implicit maximum likelihood",
         "physical ai",
-        "cosmos"
+        "cosmos",
+        "pi0",
+        "pi0.5",
+        "π0",
+        "π0.5",
+        "openvla",
+        "rt-2",
+        "online adaptation",
+        "action generation",
+        "embodied reasoning",
+        "physical dynamics",
+        "rgb-d",
+        "rgbd",
+        "visual servoing",
+        "3d perception",
+        "system identification",
+        "dynamics transfer",
+        "generalist policy",
+        "generalist policies",
+        "cross-embodiment",
+        "libero",
+        "robocasa",
+        "calvin"
       ]
     },
     {
@@ -107,7 +129,10 @@
       "keywords": [
         "reinforcement learning",
         "offline rl",
+        "model-based rl",
         "ppo",
+        "sac",
+        "td3",
         "grpo",
         "rlhf",
         "model predictive control",
@@ -125,6 +150,8 @@
         "quadruped",
         "policy gradient",
         "sim-to-real",
+        "system identification",
+        "dynamics transfer",
         "control barrier",
         "simulator"
       ]
@@ -136,13 +163,13 @@
     "Sim-to-Real & Lab",
     "Implement Next"
   ],
-  "generated_at": "2026-12-02 06:27 UTC",
+  "generated_at": "2026-12-02 06:45 UTC",
   "generated_date": "2026-12-02",
   "total_items": 750,
   "source_counts": {
-    "HF Daily": 128,
-    "arXiv": 655,
-    "Conference / Index": 195,
+    "HF Daily": 132,
+    "arXiv": 635,
+    "Conference / Index": 235,
     "GitHub": 40,
     "Manual": 1
   },
