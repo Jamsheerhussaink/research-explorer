@@ -695,48 +695,89 @@
     const headEl = document.getElementById('feedHeading');
     if (headEl) headEl.textContent = `${catName} · ${viewName}`;
 
-    // Permanent Top 10 Lists (All-Time Best & Monthly Trending)
+    // Permanent Top 10 Lists: Dynamic Selection + All-Time Best + Monthly Trending
     const top10El = document.getElementById('top10Grid');
     if (top10El) {
       const catItems = ALL_ITEMS.filter((it) => !state.domain || (it.domains || []).includes(state.domain));
-      const allTime10 = catItems
-        .filter((it) => !state.year || (it.published || '').startsWith(state.year))
+
+      // 1. Dynamic list reacting to Category + Feed dropdown + Year + Month
+      const activeMode = ['popular', 'monthly_top', 'yearly_top', 'rated'].includes(state.link) ? state.link : 'newest';
+      const dynPool = catItems.filter((it) => {
+        if (state.year && !(it.published || '').startsWith(state.year)) return false;
+        if (state.month && (it.published || '').slice(5, 7) !== state.month) return false;
+        if (activeMode === 'monthly_top' && !state.year && !state.month && !isRecentDate(it.published || it.added_at, 31)) {
+          return false;
+        }
+        if (activeMode === 'yearly_top' && !state.year && !(it.published || '').startsWith(DEFAULT_YEAR)) {
+          return false;
+        }
+        if (activeMode === 'rated' && !((it.upvotes || 0) > 0 || getItemMeta(it.id).starred)) {
+          return false;
+        }
+        return true;
+      });
+      const dynList = [...dynPool]
+        .sort((a, b) => {
+          if (activeMode === 'newest') {
+            return (b.published || '').localeCompare(a.published || '') ||
+              (Number(b.upvotes) || 0) - (Number(a.upvotes) || 0);
+          }
+          const sa = rankingScores(a, getItemMeta(a.id))[activeMode];
+          const sb = rankingScores(b, getItemMeta(b.id))[activeMode];
+          return sb - sa || (b.published || '').localeCompare(a.published || '');
+        })
+        .slice(0, 10);
+
+      // 2. Permanent All-Time Best (by active Category)
+      const allTimeRaw = catItems
         .filter((it) => (it.citations || 0) > 0 || (it.stars || 0) >= 50 || (it.upvotes || 0) >= 15 || getItemMeta(it.id).starred)
         .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
         .slice(0, 10);
-
-      const fallbackAllTime = allTime10.length >= 10
-        ? allTime10
-        : catItems
-            .filter((it) => !state.year || (it.published || '').startsWith(state.year))
+      const allTime10 = allTimeRaw.length >= 10
+        ? allTimeRaw
+        : [...catItems]
             .sort((a, b) => rankingScores(b, getItemMeta(b.id)).all_time - rankingScores(a, getItemMeta(a.id)).all_time)
             .slice(0, 10);
 
-      const trendPool = catItems.filter((it) => {
-        if (state.year && !(it.published || '').startsWith(state.year)) return false;
-        if (state.month && (it.published || '').slice(5, 7) !== state.month) return false;
-        if (!state.year && !state.month && !isRecentDate(it.published || it.added_at, 45)) return false;
-        return true;
-      });
+      // 3. Permanent Monthly Trending (by active Category)
+      const trendPool = catItems.filter((it) => isRecentDate(it.published || it.added_at, 45));
       const monthlyTrending10 = (trendPool.length >= 10 ? trendPool : catItems)
         .sort((a, b) => rankingScores(b, getItemMeta(b.id)).trending - rankingScores(a, getItemMeta(a.id)).trending)
         .slice(0, 10);
 
-      const periodDesc = state.year || state.month
-        ? [state.year || 'All years', state.month ? MONTH_NAMES[Number(state.month) - 1] : ''].filter(Boolean).join(' · ')
-        : 'Last 30–45 days';
+      const selPeriod = [
+        state.domain || 'All categories',
+        state.year || (activeMode === 'yearly_top' ? DEFAULT_YEAR : 'All years'),
+        state.month ? MONTH_NAMES[Number(state.month) - 1] : '',
+      ].filter(Boolean).join(' · ');
+
+      const dynTitle = activeMode === 'newest'
+        ? 'Filtered Selection · Top 10'
+        : `${viewLabels[activeMode]} · Top 10`;
 
       const cards = [
         {
+          mode: activeMode === 'newest' ? '' : activeMode,
+          metricMode: activeMode === 'newest' ? 'newest' : activeMode,
+          featured: true,
+          title: dynTitle,
+          sub: selPeriod,
+          list: dynList,
+        },
+        {
           mode: 'all_time',
+          metricMode: 'all_time',
+          featured: false,
           title: 'All-Time Best · Top 10',
           sub: `${state.domain || 'All categories'} · Citations & landmark impact`,
-          list: fallbackAllTime,
+          list: allTime10,
         },
         {
           mode: 'trending',
+          metricMode: 'trending',
+          featured: false,
           title: 'Monthly Trending · Top 10',
-          sub: `${state.domain || 'All categories'} · ${periodDesc}`,
+          sub: `${state.domain || 'All categories'} · Last 30–45 days`,
           list: monthlyTrending10,
         },
       ];
@@ -744,13 +785,13 @@
       top10El.innerHTML = cards
         .map(
           (card) => `
-        <div class="top10-card">
+        <div class="top10-card ${card.featured ? 'top10-card-featured' : ''}">
           <div class="top10-head">
             <div>
               <h3 class="top10-title">${escHtml(card.title)}</h3>
               <div class="top10-sub">${escHtml(card.sub)}</div>
             </div>
-            <button type="button" class="btn-link" data-top10-all="${card.mode}">View all →</button>
+            <button type="button" class="btn-link" data-top10-all="${escHtml(card.mode)}">View all →</button>
           </div>
           <div class="top10-list">
             ${
@@ -761,11 +802,11 @@
               <button type="button" class="top10-row" data-top10-item="${escHtml(it.id)}">
                 <span class="top10-num">${String(idx + 1).padStart(2, '0')}</span>
                 <span class="top10-name">${escHtml(it.title)}</span>
-                <span class="top10-metric">${escHtml(formatMetricBadge(it, card.mode))}</span>
+                <span class="top10-metric">${escHtml(formatMetricBadge(it, card.metricMode))}</span>
               </button>`
                     )
                     .join('')
-                : '<div class="modal-note">No matching items in this slice.</div>'
+                : '<div class="modal-note">No matching items in this category / year / month slice.</div>'
             }
           </div>
         </div>`
@@ -776,7 +817,7 @@
         btn.addEventListener('click', () => {
           const mode = btn.getAttribute('data-top10-all');
           state.link = mode;
-          state.sort = mode;
+          state.sort = mode || 'newest';
           state.status = '';
           state.page = 1;
           applyStateToControls();
