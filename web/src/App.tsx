@@ -467,19 +467,19 @@ export default function App() {
               </SheetContent>
             </Sheet>
 
-            <a href="#dashboard" className="min-w-0">
-              <div className="text-[14.5px] sm:text-[15.5px] font-semibold tracking-tight truncate text-foreground">
+            <a href="#dashboard" className="shrink-0">
+              <div className="text-[15px] font-semibold tracking-tight whitespace-nowrap text-foreground">
                 {meta.site?.title || "Physical AI Research Intelligence"}
               </div>
-              <div className="hidden sm:block text-[11px] text-muted-foreground truncate">
+              <div className="hidden sm:block text-[11px] text-muted-foreground whitespace-nowrap">
                 {meta.site?.subtitle || "Research library · Global coverage"}
               </div>
             </a>
 
-            <nav className="hidden xl:flex items-center gap-1 ml-4 pl-4 border-l border-border">
+            <nav className="hidden lg:flex items-center gap-1 ml-3 pl-4 border-l border-border">
               {[
                 { href: "#dashboard", label: "Dashboard" },
-                { href: "#streams", label: "Global Coverage" },
+                { href: "#streams", label: "Global" },
                 { href: "#search", label: "Explore" },
                 { href: "#learning", label: "Queue" },
                 { href: "#topics", label: "Analytics" },
@@ -487,7 +487,7 @@ export default function App() {
                 <a
                   key={nav.href}
                   href={nav.href}
-                  className="rounded-md px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+                  className="rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
                 >
                   {nav.label}
                 </a>
@@ -495,10 +495,7 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <span className="hidden xl:inline text-xs text-muted-foreground mr-2 tabular-nums">
-              {globalStats.total} papers{meta.generated_at ? ` · Updated ${meta.generated_at.slice(0, 10)}` : ""}
-            </span>
+          <div className="flex items-center gap-1.5 shrink-0">
             <Button variant="outline" size="sm" onClick={() => setAddOpen(true)}>
               <Plus className="h-3.5 w-3.5" /> Add
             </Button>

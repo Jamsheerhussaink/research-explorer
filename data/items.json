@@ -4766,165 +4766,6 @@
   },
   {
     "kind": "paper",
-    "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes",
-    "authors": [
-      "Liang Yue",
-      "Eric A. Vance"
-    ],
-    "abstract": "When twelve frontier models from three labs agree against MMLU's answer key, the key is wrong on all 63 of those questions that experts or published sources can settle. The 142 public reward models of 17 developers err so alike that they count as 2.6 independent ones. When thirteen graders, the human vote among them, rank thirteen groups of reward models, they crown eleven different champions. Such shared errors and rankings are read as facts about the models. We show that they are made by keys, teachers and graders, and that one law joins the three. As models improve, learn from teachers or are pooled by graders, independent errors wash out and shared tilts concentrate, so the better the models, the more of what they share is made by us. Keys: by the experts' corrected key, frontier models err no more alike than the best earlier models (0.50 against 0.51). Teachers: in an experiment that assigns the teacher of 144 reward models, every LLM judge passes its errors to its students, more than a placebo with its accuracy and taste for length does and, in 28 of 30 cases, more than the real judge most like it. Graders: judges favour their own makers' models on a public leaderboard, and in our experiment no judge ranks the reward models trained on human votes above fifth of thirteen. Recusal grades each model only with the judges unrelated to it, found from the judges' own agreement without human labels. It ranks those models first and raises the rank correlation with the human order from 0.19 to 0.69. Check the key, recuse the teacher, name the grader.",
-    "published": "2026-12-02",
-    "updated": "2026-12-02",
-    "source": "hf_daily",
-    "sources": [
-      "HF Daily",
-      "arXiv"
-    ],
-    "arxiv_id": "2612.02380",
-    "url": "https://arxiv.org/abs/2612.02380",
-    "pdf": "https://arxiv.org/pdf/2612.02380",
-    "hf_url": "https://huggingface.co/papers/2612.02380",
-    "project": "",
-    "code": "https://github.com/liyu2195/taught-alike-graded-alike",
-    "upvotes": 0,
-    "stars": 0,
-    "categories": [],
-    "id": "arxiv:2612.02380",
-    "added_at": "2026-12-02",
-    "areas": [
-      "Other"
-    ],
-    "topics": [
-      "Other > General"
-    ],
-    "methods": [],
-    "tags": [],
-    "tracks": [
-      "General AI & ML"
-    ],
-    "domains": [
-      "AI and ML",
-      "Reinforcement Learning"
-    ]
-  },
-  {
-    "kind": "paper",
-    "title": "OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding",
-    "authors": [
-      "Jaeyoon Lee",
-      "Hojoon Jung",
-      "Woohyeon Kim",
-      "Jihyong Oh",
-      "Jongwon Choi"
-    ],
-    "abstract": "Open-vocabulary 3D visual grounding from streaming observations requires embodied agents to preserve visual and geometric evidence for queries about previously observed objects. Existing methods based on 3D Gaussian Splatting (3DGS) often precompute and store detailed semantic representations, increasing processing and storage costs as observations accumulate and risking a mismatch with the object granularity and spatial relations required by later queries. We propose OnQue, a novel agentic memory framework for efficient grounding using 3DGS. OnQue separates Persistent Spatial Memory (PSM) from Transient Semantic Structure (TSS), preserving scene geometry and appearance in an incrementally updated Gaussian map. For each query, we render relevant views to construct a Query-adaptive Agentic Graph (Q-Graph) containing only the required objects, parts, and spatial relations, without retaining original RGB observations in PSM. Within Q-Graph, the Node Agent associates candidate objects and parts with Gaussian regions, while the Edge Agent evaluates spatial relations using visual and geometric evidence to select targets from these candidates. The Review Agent checks the results against the original query and guides targeted revisions. After grounding, Q-Release discards Q-Graph while retaining PSM, improving storage efficiency by preventing query-specific semantic structures from accumulating. Using the same Gaussian map across methods, OnQue achieves higher grounding accuracy than streaming and offline 3DGS baselines, despite their precomputed or incrementally maintained semantic representations, while also requiring less processing time, persistent storage, and peak GPU memory usage.",
-    "published": "2026-12-02",
-    "updated": "2026-12-02",
-    "source": "arxiv",
-    "sources": [
-      "arXiv",
-      "HF Daily"
-    ],
-    "arxiv_id": "2612.01380",
-    "url": "https://arxiv.org/abs/2612.01380",
-    "pdf": "https://arxiv.org/pdf/2612.01380",
-    "categories": [
-      "cs.CV"
-    ],
-    "announce_type": "new",
-    "id": "arxiv:2612.01380",
-    "added_at": "2026-12-02",
-    "areas": [
-      "Simulation & World Models",
-      "Data, Benchmarks & Systems"
-    ],
-    "topics": [
-      "Simulation & World Models > 3D Gaussians & NeRFs",
-      "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
-    ],
-    "methods": [
-      "3D / Point Cloud / 3DGS"
-    ],
-    "tags": [
-      "Memory",
-      "3DGS"
-    ],
-    "tracks": [
-      "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
-    ],
-    "domains": [
-      "Physical AI",
-      "AI and ML",
-      "Robotics"
-    ],
-    "upvotes": 0,
-    "stars": 0,
-    "citations": 0,
-    "keywords": [],
-    "project": "https://cau-vilab.github.io/OnQue/",
-    "hf_url": "https://huggingface.co/papers/2612.01380",
-    "institutions": [],
-    "countries": []
-  },
-  {
-    "kind": "paper",
-    "title": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
-    "authors": [
-      "Yuxin Chen",
-      "Zhengzhou Cai",
-      "Yi Zhang",
-      "Ziang Ye",
-      "Yaorui Shi",
-      "Mayongyi Jin",
-      "Yaqi Huo",
-      "Fan Wu",
-      "An Wang",
-      "Hansi Yang",
-      "Xi Su",
-      "Yueqing Sun",
-      "Xierui Song",
-      "Xiang Wang",
-      "An Zhang",
-      "Tat-Seng Chua"
-    ],
-    "abstract": "Large language models are increasingly deployed as general-purpose assistants to fulfill everyday user requests across applications and services. As their performance on individual tasks improves, a central question is whether agents can reliably complete entire everyday projects without further human intervention. We introduce HandsOffBench, a benchmark comprising 32 everyday projects in a dynamic simulated world featuring 70 web applications, 194 stateful services, and code execution environments. Collected from individuals with diverse backgrounds, these projects require coordinating multiple subtasks across applications and services. Each project is adapted into an executable task with carefully designed subtask dependencies grounded in its practical requirements. These dependencies link later stages to earlier decisions, computed values, and generated artifacts, creating extended workflows whose execution can span thousands of steps. State checkers and rubric-based verifiers jointly assess subtask outcomes from the final environment state and generated artifacts, using an average of 195 scoring criteria per project. We evaluate a diverse set of frontier models covering different families, using both a minimal scaffold and widely used agent harnesses. The strongest evaluated model fully completes only 31.5% of subtasks with the minimal scaffold and 38.5% with harness support, and no configuration completes an entire project. To isolate the effect of execution horizon, we evaluate a subset of subtasks under identical scoring criteria and find substantially worse performance within complete projects than in isolation. These findings highlight the gap between subtask competence and reliable end-to-end completion of everyday projects, positioning HandsOffBench as a testbed for advancing model capabilities and agent harness design.",
-    "published": "2026-12-02",
-    "updated": "2026-12-02",
-    "source": "hf_daily",
-    "sources": [
-      "HF Daily",
-      "arXiv"
-    ],
-    "arxiv_id": "2612.01122",
-    "url": "https://arxiv.org/abs/2612.01122",
-    "pdf": "https://arxiv.org/pdf/2612.01122",
-    "hf_url": "https://huggingface.co/papers/2612.01122",
-    "project": "",
-    "code": "",
-    "upvotes": 0,
-    "stars": 0,
-    "categories": [],
-    "id": "arxiv:2612.01122",
-    "added_at": "2026-12-02",
-    "areas": [
-      "Data, Benchmarks & Systems"
-    ],
-    "topics": [
-      "Data, Benchmarks & Systems > Benchmarks & Evaluation"
-    ],
-    "methods": [],
-    "tags": [
-      "Benchmark"
-    ],
-    "tracks": [
-      "General AI & ML"
-    ],
-    "domains": [
-      "AI and ML"
-    ]
-  },
-  {
-    "kind": "paper",
     "title": "zk-Sable: Per-Client Zero-Knowledge Proofs of Batched, Bit-Exact LLM Inference with Open Weights",
     "authors": [
       "Tomer Solberg"
@@ -9989,6 +9830,48 @@
     "keywords": [],
     "institutions": [],
     "countries": []
+  },
+  {
+    "kind": "paper",
+    "title": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes",
+    "authors": [
+      "Liang Yue",
+      "Eric A. Vance"
+    ],
+    "abstract": "When twelve frontier models from three labs agree against MMLU's answer key, the key is wrong on all 63 of those questions that experts or published sources can settle. The 142 public reward models of 17 developers err so alike that they count as 2.6 independent ones. When thirteen graders, the human vote among them, rank thirteen groups of reward models, they crown eleven different champions. Such shared errors and rankings are read as facts about the models. We show that they are made by keys, teachers and graders, and that one law joins the three. As models improve, learn from teachers or are pooled by graders, independent errors wash out and shared tilts concentrate, so the better the models, the more of what they share is made by us. Keys: by the experts' corrected key, frontier models err no more alike than the best earlier models (0.50 against 0.51). Teachers: in an experiment that assigns the teacher of 144 reward models, every LLM judge passes its errors to its students, more than a placebo with its accuracy and taste for length does and, in 28 of 30 cases, more than the real judge most like it. Graders: judges favour their own makers' models on a public leaderboard, and in our experiment no judge ranks the reward models trained on human votes above fifth of thirteen. Recusal grades each model only with the judges unrelated to it, found from the judges' own agreement without human labels. It ranks those models first and raises the rank correlation with the human order from 0.19 to 0.69. Check the key, recuse the teacher, name the grader.",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2612.02380",
+    "url": "https://arxiv.org/abs/2612.02380",
+    "pdf": "https://arxiv.org/pdf/2612.02380",
+    "hf_url": "https://huggingface.co/papers/2612.02380",
+    "project": "",
+    "code": "https://github.com/liyu2195/taught-alike-graded-alike",
+    "upvotes": 0,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2612.02380",
+    "added_at": "2026-12-02",
+    "areas": [
+      "Other"
+    ],
+    "topics": [
+      "Other > General"
+    ],
+    "methods": [],
+    "tags": [],
+    "tracks": [
+      "General AI & ML"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ]
   },
   {
     "kind": "paper",
@@ -20321,6 +20204,66 @@
   },
   {
     "kind": "paper",
+    "title": "OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding",
+    "authors": [
+      "Jaeyoon Lee",
+      "Hojoon Jung",
+      "Woohyeon Kim",
+      "Jihyong Oh",
+      "Jongwon Choi"
+    ],
+    "abstract": "Open-vocabulary 3D visual grounding from streaming observations requires embodied agents to preserve visual and geometric evidence for queries about previously observed objects. Existing methods based on 3D Gaussian Splatting (3DGS) often precompute and store detailed semantic representations, increasing processing and storage costs as observations accumulate and risking a mismatch with the object granularity and spatial relations required by later queries. We propose OnQue, a novel agentic memory framework for efficient grounding using 3DGS. OnQue separates Persistent Spatial Memory (PSM) from Transient Semantic Structure (TSS), preserving scene geometry and appearance in an incrementally updated Gaussian map. For each query, we render relevant views to construct a Query-adaptive Agentic Graph (Q-Graph) containing only the required objects, parts, and spatial relations, without retaining original RGB observations in PSM. Within Q-Graph, the Node Agent associates candidate objects and parts with Gaussian regions, while the Edge Agent evaluates spatial relations using visual and geometric evidence to select targets from these candidates. The Review Agent checks the results against the original query and guides targeted revisions. After grounding, Q-Release discards Q-Graph while retaining PSM, improving storage efficiency by preventing query-specific semantic structures from accumulating. Using the same Gaussian map across methods, OnQue achieves higher grounding accuracy than streaming and offline 3DGS baselines, despite their precomputed or incrementally maintained semantic representations, while also requiring less processing time, persistent storage, and peak GPU memory usage.",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "HF Daily"
+    ],
+    "arxiv_id": "2612.01380",
+    "url": "https://arxiv.org/abs/2612.01380",
+    "pdf": "https://arxiv.org/pdf/2612.01380",
+    "categories": [
+      "cs.CV"
+    ],
+    "announce_type": "new",
+    "id": "arxiv:2612.01380",
+    "added_at": "2026-12-02",
+    "areas": [
+      "Simulation & World Models",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Simulation & World Models > 3D Gaussians & NeRFs",
+      "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
+    ],
+    "methods": [
+      "3D / Point Cloud / 3DGS"
+    ],
+    "tags": [
+      "Memory",
+      "3DGS"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ],
+    "upvotes": 0,
+    "stars": 0,
+    "citations": 0,
+    "keywords": [],
+    "project": "https://cau-vilab.github.io/OnQue/",
+    "hf_url": "https://huggingface.co/papers/2612.01380",
+    "institutions": [],
+    "countries": []
+  },
+  {
+    "kind": "paper",
     "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
     "authors": [
       "Junhan Shi",
@@ -25611,6 +25554,63 @@
     ],
     "tracks": [
       "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "AI and ML"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
+    "authors": [
+      "Yuxin Chen",
+      "Zhengzhou Cai",
+      "Yi Zhang",
+      "Ziang Ye",
+      "Yaorui Shi",
+      "Mayongyi Jin",
+      "Yaqi Huo",
+      "Fan Wu",
+      "An Wang",
+      "Hansi Yang",
+      "Xi Su",
+      "Yueqing Sun",
+      "Xierui Song",
+      "Xiang Wang",
+      "An Zhang",
+      "Tat-Seng Chua"
+    ],
+    "abstract": "Large language models are increasingly deployed as general-purpose assistants to fulfill everyday user requests across applications and services. As their performance on individual tasks improves, a central question is whether agents can reliably complete entire everyday projects without further human intervention. We introduce HandsOffBench, a benchmark comprising 32 everyday projects in a dynamic simulated world featuring 70 web applications, 194 stateful services, and code execution environments. Collected from individuals with diverse backgrounds, these projects require coordinating multiple subtasks across applications and services. Each project is adapted into an executable task with carefully designed subtask dependencies grounded in its practical requirements. These dependencies link later stages to earlier decisions, computed values, and generated artifacts, creating extended workflows whose execution can span thousands of steps. State checkers and rubric-based verifiers jointly assess subtask outcomes from the final environment state and generated artifacts, using an average of 195 scoring criteria per project. We evaluate a diverse set of frontier models covering different families, using both a minimal scaffold and widely used agent harnesses. The strongest evaluated model fully completes only 31.5% of subtasks with the minimal scaffold and 38.5% with harness support, and no configuration completes an entire project. To isolate the effect of execution horizon, we evaluate a subset of subtasks under identical scoring criteria and find substantially worse performance within complete projects than in isolation. These findings highlight the gap between subtask competence and reliable end-to-end completion of everyday projects, positioning HandsOffBench as a testbed for advancing model capabilities and agent harness design.",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2612.01122",
+    "url": "https://arxiv.org/abs/2612.01122",
+    "pdf": "https://arxiv.org/pdf/2612.01122",
+    "hf_url": "https://huggingface.co/papers/2612.01122",
+    "project": "",
+    "code": "",
+    "upvotes": 0,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2612.01122",
+    "added_at": "2026-12-02",
+    "areas": [
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation"
+    ],
+    "methods": [],
+    "tags": [
+      "Benchmark"
+    ],
+    "tracks": [
+      "General AI & ML"
     ],
     "domains": [
       "AI and ML"
@@ -45779,13 +45779,13 @@
     "id": "arxiv:2410.07864",
     "added_at": "2026-12-02",
     "areas": [
-      "Policy Learning & Imitation",
       "Manipulation & Dexterity",
+      "Policy Learning & Imitation",
       "Data, Benchmarks & Systems"
     ],
     "topics": [
-      "Policy Learning & Imitation > VLA & Action Models",
       "Manipulation & Dexterity > Bimanual & Dual-Arm",
+      "Policy Learning & Imitation > VLA & Action Models",
       "Data, Benchmarks & Systems > Datasets & Scaling"
     ],
     "methods": [
@@ -45794,10 +45794,10 @@
       "Transformer / ACT"
     ],
     "tags": [
-      "RDT / X-VLA",
       "Bimanual",
       "Diffusion",
       "Manipulation",
+      "RDT / X-VLA",
       "Dataset",
       "Dexterous"
     ],

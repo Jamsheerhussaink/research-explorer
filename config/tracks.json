@@ -48,14 +48,14 @@
         "\"world model\" robot",
         "\"IMLE Policy\" OR \"IMLE-VLA\"",
         "\"LIBERO\" OR \"RoboCasa\" OR \"CALVIN\" robot",
-        "\"RDT\" OR \"X-VLA\" OR \"OpenVLA\" OR \"GR00T\" robot",
+        "\"RDT-1B\" OR \"X-VLA\" OR \"OpenVLA\" OR \"GR00T\" robot",
         "\"MuJoCo\" OR \"Isaac Lab\" \"domain randomization\""
       ],
       "lab_queries": [
         "Tsinghua robotics humanoid embodied",
-        "\"Shanghai AI Lab\" OR \"BAAI\" OR \"Unitree\" OR \"Xiaomi\" robot",
-        "\"Google DeepMind\" OR \"Physical Intelligence\" OR \"NVIDIA\" robot",
-        "\"ETH Zurich\" OR \"TU Munich\" OR \"University of Oxford\" robot learning"
+        "(\"Shanghai AI Lab\" OR \"BAAI\" OR \"Unitree\" OR \"Xiaomi Robotics\") AND (robot OR humanoid OR embodied OR manipulation)",
+        "(\"Google DeepMind\" OR \"Physical Intelligence\" OR \"NVIDIA\") AND (robot OR robotics OR humanoid)",
+        "(\"ETH Zurich\" OR \"TU Munich\" OR \"University of Oxford\") AND (robot OR robotics OR locomotion)"
       ],
       "all_time_queries": [
         "\"Attention Is All You Need\"",

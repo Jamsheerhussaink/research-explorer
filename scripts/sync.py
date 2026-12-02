@@ -294,6 +294,9 @@ def _parse_openalex_works(works: list[dict[str, Any]], tracks: list[dict[str, An
         abstract = _reconstruct_abstract(w.get("abstract_inverted_index"))
         if not is_english_text(title, abstract):
             continue
+        low_oa = f"{title} {abstract}".lower()
+        if any(bad in low_oa for bad in ("mpox", "rapid diagnostic test", "smartphone selection", "clinical assay", "topsis")):
+            continue
         authors = [
             (au.get("author") or {}).get("display_name", "").strip()
             for au in (w.get("authorships") or [])

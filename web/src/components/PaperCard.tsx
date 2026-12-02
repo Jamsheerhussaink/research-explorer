@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { makeBibtex, safeUrl } from "@/lib/research";
+import { formatDisplayTitle, makeBibtex, safeUrl } from "@/lib/research";
 import type { ReadingStatus, ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -170,7 +170,7 @@ export function PaperCard({
               onClick={onToggleExpand}
               className="text-left text-[15.5px] font-semibold leading-snug tracking-tight text-foreground hover:text-primary transition-colors"
             >
-              <Highlighted text={item.title} terms={highlightTerms} />
+              <Highlighted text={formatDisplayTitle(item.title)} terms={highlightTerms} />
             </button>
           </div>
 

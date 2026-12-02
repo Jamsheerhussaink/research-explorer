@@ -95,6 +95,18 @@ export function isEnglishItemText(item: ResearchItem): boolean {
   return !NON_ENGLISH_RE.test(txt);
 }
 
+export function formatDisplayTitle(raw: string): string {
+  return (raw || "")
+    .replace(/\$\\?pi_\{?0\.5\}?\$/gi, "π0.5")
+    .replace(/\$π_\{?0\.5\}?\$/g, "π0.5")
+    .replace(/\$\\?pi_\{?0\}?\$/gi, "π0")
+    .replace(/\$π_\{?0\}?\$/g, "π0")
+    .replace(/\$\\cdot\$/g, "·")
+    .replace(/\$([^$]{1,30})\$/g, "$1")
+    .replace(/\\text\{([^}]*)\}/g, "$1")
+    .trim();
+}
+
 export function matchesStream(item: ResearchItem, streamId: string): boolean {
   if (!streamId) return true;
   const blob = item._blob || `${item.title || ""} ${item.abstract || ""}`.toLowerCase();
@@ -108,7 +120,7 @@ export function matchesStream(item: ResearchItem, streamId: string): boolean {
     case "china":
       return (
         regions.includes("China Research") ||
-        /\b(tsinghua|shanghai ai lab|opendrivelab|internrobotics|baai|robobrain|emu3|xiaomi|unitree|peking university|zhejiang university|cuhk)\b/i.test(blob)
+        /\b(tsinghua|shanghai ai lab|opendrivelab|internrobotics|baai|robobrain|emu3|xiaomi[- ]robotics|unitree|peking university|zhejiang university|cuhk)\b/i.test(blob)
       );
     case "usa":
       return (
@@ -129,7 +141,7 @@ export function matchesStream(item: ResearchItem, streamId: string): boolean {
     case "vla":
       return (
         topics.some((t) => t.includes("VLA") || t.includes("VLMs")) ||
-        /\b(rdt(?:-?1b)?|robotics diffusion transformer|x-?vla|openvla|openpi|π_?0(?:\.5)?|pi0(?:\.5)?|rt-2|gr00t|gemini robotics|vision-language-action|\bvla\b)\b/i.test(blob)
+        /\b(rdt[- ]?1b|robotics diffusion transformer|x-?vla|openvla|openpi|π_?0(?:\.5)?|pi0(?:\.5)?|rt-2|gr00t|gemini robotics|vision-language-action|\bvla\b)\b/i.test(blob)
       );
     case "sim":
       return (

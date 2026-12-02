@@ -32,7 +32,7 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
         "VLA & Action Models": [
             r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bgeneralist (?:robot )?polic",
             r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ_?0(?:\.5)?\b", r"\bopenpi\b",
-            r"\brdt(?:-?1b)?\b", r"\brobotics diffusion transformer\b",
+            r"\brdt[- ]?1b\b", r"\brobotics diffusion transformer\b",
             r"\bx-?vla\b", r"\bocto\b", r"\brt-2\b", r"\bgr00t\b", r"\bgemini robotics\b",
             r"\bcross[- ]embodiment\b",
         ],
@@ -189,7 +189,7 @@ TAG_RULES: dict[str, list[str]] = {
     "Mobile": [r"\bmobile manip", r"\bquadruped\b", r"\blegged\b"],
     "World Model": [r"\bworld model\b"],
     "VLM": [r"\bvlm\b", r"\bvision[- ]language model\b"],
-    "RDT / X-VLA": [r"\brdt(?:-?1b)?\b", r"\brobotics diffusion transformer\b", r"\bx-?vla\b"],
+    "RDT / X-VLA": [r"\brdt[- ]?1b\b", r"\brobotics diffusion transformer\b", r"\bx-?vla\b"],
     "OpenVLA / pi0": [r"\bopenvla\b", r"\bpi0(?:\.5)?\b", r"\bπ_?0(?:\.5)?\b", r"\bopenpi\b", r"\bgr00t\b"],
     "3DGS": [r"\b3dgs\b", r"\bgaussian splatting\b"],
     "Point Cloud": [r"\bpoint cloud\b"],
@@ -272,7 +272,7 @@ PHYSICAL_AI_PATTERNS: list[str] = [
     r"\bworld model\b", r"\bsim[- ]?to[- ]?real\b", r"\bsim2real\b", r"\bdigital twin\b",
     r"\bisaac\s?(?:sim|lab|gym)\b", r"\bmujoco\b", r"\bphysics[- ]?(?:informed|grounded|based)\b",
     r"\bvisuomotor\b", r"\baction[- ]conditioned\b", r"\bopenvla\b", r"\brt-2\b",
-    r"\brdt(?:-?1b)?\b", r"\bx-?vla\b", r"\bopenpi\b", r"\bpi0\b", r"\bπ_?0\b", r"\bgr00t\b",
+    r"\brdt[- ]?1b\b", r"\bx-?vla\b", r"\bopenpi\b", r"\bpi0\b", r"\bπ_?0\b", r"\bgr00t\b",
     r"\bwhole[- ]body\b", r"\bteleoperat", r"\brobobrain\b", r"\bemu3\b",
 ]
 
@@ -281,7 +281,7 @@ REGIONAL_LAB_RULES: list[tuple[str, str, list[str]]] = [
     ("China Research", "Tsinghua", [r"\btsinghua\b", r"\bthu-ml\b", r"\bthu-air\b", r"\brdt-1b\b"]),
     ("China Research", "Shanghai AI Lab", [r"\bshanghai ai lab", r"\bopen ?drivelab\b", r"\binternrobotics\b", r"\bpjlab\b", r"\bsage-physicalai\b", r"\bf1-vla\b", r"\bvlac\b"]),
     ("China Research", "BAAI", [r"\bbaai\b", r"\bbeijing academy of artificial intelligence\b", r"\brobobrain\b", r"\bflagopen\b", r"\bbaaivision\b", r"\bemu3(?:\.5)?\b"]),
-    ("China Research", "Xiaomi", [r"\bxiaomi\b", r"\bcyberdog\b", r"\bcyberone\b"]),
+    ("China Research", "Xiaomi", [r"\bxiaomi[- ]robotics\b", r"\bxiaomi\b(?=.*(?:robot|embodied|cyberdog|cyberone|manipulation|visuomotor|humanoid))", r"\bcyberdog\b", r"\bcyberone\b"]),
     ("China Research", "Unitree", [r"\bunitree\b", r"\bunitreerobotics\b", r"\bunitree g1\b", r"\bunitree h1\b", r"\bunitree go2\b"]),
     ("China Research", "Other China Labs", [r"\bpeking university\b", r"\bzhejiang university\b", r"\bshanghai jiao tong\b", r"\bcuhk\b", r"\bhkust\b", r"\bchinese academy of sciences\b", r"\bagibot\b"]),
     # USA Research

@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DOMAIN_OPTIONS, MONTH_NAMES, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
+import { DOMAIN_OPTIONS, MONTH_NAMES, formatDisplayTitle, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
 import type { MetaData, ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -283,7 +283,7 @@ export function DashboardHub({
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[13px] font-medium text-foreground group-hover:text-primary truncate">
-                      {it.title}
+                      {formatDisplayTitle(it.title)}
                     </span>
                     <span className="font-mono text-[11px] tabular-nums text-muted-foreground whitespace-nowrap">
                       {formatMetricBadge(it, card.metricMode)}
