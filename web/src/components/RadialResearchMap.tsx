@@ -158,6 +158,9 @@ const SHORT_CODE_MAP: Record<string, string> = {
   "Sim-to-Real Transfer": "S2R",
   "Teleoperation & Human Data": "TEL",
   "Physics Sim & Isaac/MuJoCo": "SIM",
+  "Multimodal Agents & Tools": "AGNT",
+  "Offline & Safe RL": "ORL",
+  "Agentic / Multi-Agent": "AGNT",
 };
 
 function detHash(n: number): number {
@@ -2034,7 +2037,7 @@ export function RadialResearchMap({
           { label: "papers", value: allItems.length.toLocaleString() },
           { label: "global labs", value: "12+" },
           { label: "open code", value: graph.openCodeTotal.toLocaleString() },
-          { label: "streams", value: "7" },
+          { label: "streams", value: "8" },
           { label: "this week", value: recentCount.toLocaleString() },
         ].map((st) => (
           <div key={st.label} className="flex flex-col-reverse">

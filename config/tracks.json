@@ -4,12 +4,12 @@
     "subtitle": "Research library · Global coverage",
     "eyebrow": "PHYSICAL AI RESEARCH INTELLIGENCE",
     "new_days": 7,
-    "max_items": 850
+    "max_items": 1000
   },
   "sources": {
     "arxiv_rss": {
       "enabled": true,
-      "categories": ["cs.RO", "cs.LG", "cs.CV", "cs.AI", "cs.SY"],
+      "categories": ["cs.RO", "cs.LG", "cs.CV", "cs.AI", "cs.SY", "cs.MA"],
       "max_per_category": 150
     },
     "huggingface_daily": {
@@ -33,7 +33,20 @@
         "2310.08864",
         "2405.12213",
         "2407.18178",
-        "2402.15391"
+        "2402.15391",
+        "2210.03629",
+        "2305.16291",
+        "2204.01691",
+        "2209.07753",
+        "2207.05608",
+        "2305.05658",
+        "2305.14909",
+        "2303.11366",
+        "2308.08155",
+        "2110.06169",
+        "2106.01345",
+        "2106.06860",
+        "2004.07219"
       ]
     },
     "openalex": {
@@ -49,7 +62,11 @@
         "\"IMLE Policy\" OR \"IMLE-VLA\"",
         "\"LIBERO\" OR \"RoboCasa\" OR \"CALVIN\" robot",
         "\"RDT-1B\" OR \"X-VLA\" OR \"OpenVLA\" OR \"GR00T\" robot",
-        "\"MuJoCo\" OR \"Isaac Lab\" \"domain randomization\""
+        "\"MuJoCo\" OR \"Isaac Lab\" \"domain randomization\"",
+        "\"agentic AI\" OR \"agentic workflow\"",
+        "\"agentic\" robot OR robotics OR embodied",
+        "\"embodied agent\" \"language model\" OR \"vision-language\"",
+        "\"offline reinforcement learning\" OR \"offline rl\""
       ],
       "lab_queries": [
         "Tsinghua robotics humanoid embodied",
@@ -67,7 +84,14 @@
         "\"Vision-Language-Action\" OR \"OpenVLA\" OR \"RT-2\" OR \"RDT-1B\" robot",
         "\"Action Chunking\" OR \"ALOHA\" robot",
         "reinforcement learning robotics sim-to-real",
-        "\"World Model\" OR \"Dreamer\" reinforcement learning"
+        "\"World Model\" OR \"Dreamer\" reinforcement learning",
+        "\"Conservative Q-Learning\" OR \"Implicit Q-Learning\"",
+        "\"Decision Transformer\" reinforcement learning",
+        "\"TD3+BC\" OR \"Cal-QL\" offline reinforcement learning",
+        "\"ReAct: Synergizing Reasoning and Acting\"",
+        "\"Code as Policies\" OR \"SayCan\" OR \"VoxPoser\" robot",
+        "\"Voyager: An Open-Ended Embodied Agent\"",
+        "\"AutoGen\" OR \"Reflexion\" multi-agent"
       ]
     },
     "github": {
@@ -79,7 +103,9 @@
         "lerobot OR \"vision-language-action\" OR \"diffusion-policy\" stars:>25",
         "\"isaac-lab\" OR \"sim2real\" OR \"imitation-learning\" stars:>30",
         "\"mujoco\" OR \"rsl_rl\" OR \"unitree\" reinforcement learning stars:>30",
-        "\"openvla\" OR \"rdt\" OR \"reproduction\" robot checkpoints stars:>15"
+        "\"openvla\" OR \"rdt\" OR \"reproduction\" robot checkpoints stars:>15",
+        "\"agentic ai\" robotics OR embodied stars:>30",
+        "\"offline rl\" OR \"offline-rl\" OR \"conservative q-learning\" stars:>30"
       ],
       "featured_repos": [
         "thu-ml/RoboticsDiffusionTransformer",
@@ -100,7 +126,15 @@
         "Sage-PhysicalAI/VLAC",
         "FlagOpen/RoboBrain2.5",
         "baaivision/Emu3",
-        "real-stanford/diffusion_policy"
+        "real-stanford/diffusion_policy",
+        "takuseno/d3rlpy",
+        "Farama-Foundation/D4RL",
+        "aviralkumar2907/CQL",
+        "ikostrikov/implicit_q_learning",
+        "microsoft/autogen",
+        "langchain-ai/langgraph",
+        "MineDojo/Voyager",
+        "huangwl18/VoxPoser"
       ]
     }
   },
@@ -150,12 +184,29 @@
       "description": "Reinforcement learning (PPO, SAC, Offline RL, Model-based RL), MPC, MuJoCo, Isaac Lab, and domain randomisation.",
       "categories": ["cs.LG", "cs.SY", "cs.RO"],
       "keywords": [
-        "reinforcement learning", "offline rl", "model-based rl", "ppo", "sac", "td3", "grpo", "rlhf",
+        "reinforcement learning", "offline rl", "offline reinforcement learning", "model-based rl", "ppo", "sac", "td3", "grpo", "rlhf",
+        "cql", "conservative q-learning", "iql", "implicit q-learning", "decision transformer", "td3+bc", "cal-ql", "awac", "d4rl", "d3rlpy",
         "model predictive control", "mpc", "optimal control", "mujoco", "isaac", "isaac lab",
         "physics simulation", "digital twin", "domain randomization", "domain randomisation",
         "residual policy", "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
         "sim-to-real", "system identification", "dynamics transfer", "control barrier", "simulator",
         "legged_gym", "rsl_rl", "dm_control", "unitree_rl"
+      ]
+    },
+    {
+      "id": "agentic-ai",
+      "name": "Agentic AI & Robotic Agents",
+      "description": "Autonomous AI agents, tool use, multi-agent systems, planning, and agentic AI in robotics.",
+      "categories": ["cs.AI", "cs.RO", "cs.MA", "cs.CL"],
+      "keywords": [
+        "agentic", "agentic ai", "agentic robotics", "ai agent", "ai agents",
+        "autonomous agent", "autonomous agents", "multi-agent", "multiagent",
+        "embodied agent", "embodied agents", "robot agent", "robotic agent",
+        "tool use", "tool-use", "function calling", "code as policies",
+        "react", "saycan", "voyager", "inner monologue", "reflexion",
+        "planner-executor", "agentic workflow", "agentic system", "agentic reasoning",
+        "llm agent", "vlm agent", "task planning", "computer use", "mobile agent",
+        "voxposer", "tidybot", "autogen", "langgraph"
       ]
     }
   ],

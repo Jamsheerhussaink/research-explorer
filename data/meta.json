@@ -4,7 +4,7 @@
     "subtitle": "Research library · Global coverage",
     "eyebrow": "PHYSICAL AI RESEARCH INTELLIGENCE",
     "new_days": 7,
-    "max_items": 850
+    "max_items": 1000
   },
   "tracks": [
     {
@@ -152,12 +152,23 @@
       "keywords": [
         "reinforcement learning",
         "offline rl",
+        "offline reinforcement learning",
         "model-based rl",
         "ppo",
         "sac",
         "td3",
         "grpo",
         "rlhf",
+        "cql",
+        "conservative q-learning",
+        "iql",
+        "implicit q-learning",
+        "decision transformer",
+        "td3+bc",
+        "cal-ql",
+        "awac",
+        "d4rl",
+        "d3rlpy",
         "model predictive control",
         "mpc",
         "optimal control",
@@ -183,6 +194,54 @@
         "rsl_rl",
         "dm_control",
         "unitree_rl"
+      ]
+    },
+    {
+      "id": "agentic-ai",
+      "name": "Agentic AI & Robotic Agents",
+      "description": "Autonomous AI agents, tool use, multi-agent systems, planning, and agentic AI in robotics.",
+      "categories": [
+        "cs.AI",
+        "cs.RO",
+        "cs.MA",
+        "cs.CL"
+      ],
+      "keywords": [
+        "agentic",
+        "agentic ai",
+        "agentic robotics",
+        "ai agent",
+        "ai agents",
+        "autonomous agent",
+        "autonomous agents",
+        "multi-agent",
+        "multiagent",
+        "embodied agent",
+        "embodied agents",
+        "robot agent",
+        "robotic agent",
+        "tool use",
+        "tool-use",
+        "function calling",
+        "code as policies",
+        "react",
+        "saycan",
+        "voyager",
+        "inner monologue",
+        "reflexion",
+        "planner-executor",
+        "agentic workflow",
+        "agentic system",
+        "agentic reasoning",
+        "llm agent",
+        "vlm agent",
+        "task planning",
+        "computer use",
+        "mobile agent",
+        "voxposer",
+        "tidybot",
+        "autogen",
+        "langgraph"
       ]
     }
   ],

@@ -3,7 +3,12 @@
     "id": "manual:imle-policy-rss2025",
     "kind": "paper",
     "title": "IMLE Policy: Fast and Sample Efficient Visuomotor Policy Learning via Implicit Maximum Likelihood Estimation",
-    "authors": ["Krishan Rana", "Robert Lee", "David Pershouse", "Niko Suenderhauf"],
+    "authors": [
+      "Krishan Rana",
+      "Robert Lee",
+      "David Pershouse",
+      "Niko Suenderhauf"
+    ],
     "published": "2025-06-21",
     "updated": "2025-06-21",
     "url": "https://www.roboticsproceedings.org/rss21/p158.pdf",
@@ -11,8 +16,177 @@
     "project": "https://imle-policy.github.io/",
     "code": "https://github.com/krishanrana/imle_policy",
     "venue": "RSS 2025",
-    "manual_tags": ["IMLE", "Imitation", "Visuomotor"],
+    "manual_tags": [
+      "IMLE",
+      "Imitation",
+      "Visuomotor"
+    ],
     "source": "manual",
-    "sources": ["Manual"]
+    "sources": [
+      "Manual"
+    ]
+  },
+  {
+    "id": "arxiv:2303.05479",
+    "arxiv_id": "2303.05479",
+    "kind": "paper",
+    "title": "Cal-QL: Calibrated Offline RL Pre-Training for Efficient Online Fine-Tuning",
+    "authors": [
+      "Mitsuhiko Nakamoto",
+      "Yuexiang Zhai",
+      "Anikait Singh",
+      "Max Sobol Mark",
+      "Yi Ma",
+      "Chelsea Finn",
+      "Aviral Kumar",
+      "Sergey Levine"
+    ],
+    "abstract": "A compelling use case of offline reinforcement learning (RL) is to obtain a policy initialization from existing datasets followed by fast online fine-tuning with limited interaction. However, existing offline RL methods tend to behave poorly during fine-tuning. In this paper, we devise an approach for learning an effective initialization from offline data that also enables fast online fine-tuning capabilities. Our approach, calibrated Q-learning (Cal-QL), accomplishes this by learning a conservative value function initialization that underestimates the value of the learned policy from offline data, while also being calibrated, in the sense that the learned Q-values are at a reasonable scale. We refer to this property as calibration, and define it formally as providing a lower bound on the true value function of the learned policy and an upper bound on the value of some other (suboptimal) reference policy, which may simply be the behavior policy. We show that offline RL algorithms that learn such calibrated value functions lead to effective online fine-tuning, enabling us to take the benefits of offline initializations in online fine-tuning. In practice, Cal-QL can be implemented on top of the conservative Q learning (CQL) for offline RL within a one-line code change. Empirically, Cal-QL outperforms state-of-the-art methods on 9/11 fine-tuning benchmark tasks that we study in this paper. Code and video are available at https://nakamotoo.github.io/Cal-QL",
+    "published": "2023-03-09",
+    "updated": "2023-03-09",
+    "url": "https://arxiv.org/abs/2303.05479",
+    "pdf": "https://arxiv.org/pdf/2303.05479",
+    "source": "manual",
+    "sources": [
+      "Manual",
+      "arXiv"
+    ]
+  },
+  {
+    "id": "arxiv:2006.04779",
+    "arxiv_id": "2006.04779",
+    "kind": "paper",
+    "title": "Conservative Q-Learning for Offline Reinforcement Learning",
+    "authors": [
+      "Aviral Kumar",
+      "Aurick Zhou",
+      "George Tucker",
+      "Sergey Levine"
+    ],
+    "abstract": "Effectively leveraging large, previously collected datasets in reinforcement learning (RL) is a key challenge for large-scale real-world applications. Offline RL algorithms promise to learn effective policies from previously-collected, static datasets without further interaction. However, in practice, offline RL presents a major challenge, and standard off-policy RL methods can fail due to overestimation of values induced by the distributional shift between the dataset and the learned policy, especially when training on complex and multi-modal data distributions. In this paper, we propose conservative Q-learning (CQL), which aims to address these limitations by learning a conservative Q-function such that the expected value of a policy under this Q-function lower-bounds its true value. We theoretically show that CQL produces a lower bound on the value of the current policy and that it can be incorporated into a policy learning procedure with theoretical improvement guarantees. In practice, CQL augments the standard Bellman error objective with a simple Q-value regularizer which is straightforward to implement on top of existing deep Q-learning and actor-critic implementations. On both discrete and continuous control domains, we show that CQL substantially outperforms existing offline RL methods, often learning policies that attain 2-5 times higher final return, especially when learning from complex and multi-modal data distributions.",
+    "published": "2020-06-08",
+    "updated": "2020-06-08",
+    "url": "https://arxiv.org/abs/2006.04779",
+    "pdf": "https://arxiv.org/pdf/2006.04779",
+    "source": "manual",
+    "sources": [
+      "Manual",
+      "arXiv"
+    ]
+  },
+  {
+    "id": "arxiv:2106.01345",
+    "arxiv_id": "2106.01345",
+    "kind": "paper",
+    "title": "Decision Transformer: Reinforcement Learning via Sequence Modeling",
+    "authors": [
+      "Lili Chen",
+      "Kevin Lu",
+      "Aravind Rajeswaran",
+      "Kimin Lee",
+      "Aditya Grover",
+      "Michael Laskin",
+      "Pieter Abbeel",
+      "Aravind Srinivas",
+      "Igor Mordatch"
+    ],
+    "abstract": "We introduce a framework that abstracts Reinforcement Learning (RL) as a sequence modeling problem. This allows us to draw upon the simplicity and scalability of the Transformer architecture, and associated advances in language modeling such as GPT-x and BERT. In particular, we present Decision Transformer, an architecture that casts the problem of RL as conditional sequence modeling. Unlike prior approaches to RL that fit value functions or compute policy gradients, Decision Transformer simply outputs the optimal actions by leveraging a causally masked Transformer. By conditioning an autoregressive model on the desired return (reward), past states, and actions, our Decision Transformer model can generate future actions that achieve the desired return. Despite its simplicity, Decision Transformer matches or exceeds the performance of state-of-the-art model-free offline RL baselines on Atari, OpenAI Gym, and Key-to-Door tasks.",
+    "published": "2021-06-02",
+    "updated": "2021-06-02",
+    "url": "https://arxiv.org/abs/2106.01345",
+    "pdf": "https://arxiv.org/pdf/2106.01345",
+    "source": "manual",
+    "sources": [
+      "Manual",
+      "arXiv"
+    ]
+  },
+  {
+    "id": "arxiv:2210.03629",
+    "arxiv_id": "2210.03629",
+    "kind": "paper",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": [
+      "Shunyu Yao",
+      "Jeffrey Zhao",
+      "Dian Yu",
+      "Nan Du",
+      "Izhak Shafran",
+      "Karthik Narasimhan",
+      "Yuan Cao"
+    ],
+    "abstract": "While large language models (LLMs) have demonstrated impressive capabilities across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with external sources, such as knowledge bases or environments, to gather additional information. We apply our approach, named ReAct, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines, as well as improved human interpretability and trustworthiness over methods without reasoning or acting components. Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes issues of hallucination and error propagation prevalent in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generates human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. On two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples. Project site with code: https://react-lm.github.io",
+    "published": "2022-10-06",
+    "updated": "2022-10-06",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "pdf": "https://arxiv.org/pdf/2210.03629",
+    "source": "manual",
+    "sources": [
+      "Manual",
+      "arXiv"
+    ]
+  },
+  {
+    "id": "arxiv:2204.01691",
+    "arxiv_id": "2204.01691",
+    "kind": "paper",
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "authors": [
+      "Michael Ahn",
+      "Anthony Brohan",
+      "Noah Brown",
+      "Yevgen Chebotar",
+      "Omar Cortes",
+      "Byron David",
+      "Chelsea Finn",
+      "Chuyuan Fu",
+      "Keerthana Gopalakrishnan",
+      "Karol Hausman",
+      "Alex Herzog",
+      "Daniel Ho",
+      "Jasmine Hsu",
+      "Julian Ibarz",
+      "Brian Ichter",
+      "Alex Irpan",
+      "Eric Jang",
+      "Rosario Jauregui Ruano",
+      "Kyle Jeffrey",
+      "Sally Jesmonth",
+      "Nikhil J Joshi",
+      "Ryan Julian",
+      "Dmitry Kalashnikov",
+      "Yuheng Kuang",
+      "Kuang-Huei Lee",
+      "Sergey Levine",
+      "Yao Lu",
+      "Linda Luu",
+      "Carolina Parada",
+      "Peter Pastor",
+      "Jornell Quiambao",
+      "Kanishka Rao",
+      "Jarek Rettinghouse",
+      "Diego Reyes",
+      "Pierre Sermanet",
+      "Nicolas Sievers",
+      "Clayton Tan",
+      "Alexander Toshev",
+      "Vincent Vanhoucke",
+      "Fei Xia",
+      "Ted Xiao",
+      "Peng Xu",
+      "Sichun Xu",
+      "Mengyuan Yan",
+      "Andy Zeng"
+    ],
+    "abstract": "Large language models can encode a wealth of semantic knowledge about the world. Such knowledge could be extremely useful to robots aiming to act upon high-level, temporally extended instructions expressed in natural language. However, a significant weakness of language models is that they lack real-world experience, which makes it difficult to leverage them for decision making within a given embodiment. For example, asking a language model to describe how to clean a spill might result in a reasonable narrative, but it may not be applicable to a particular agent, such as a robot, that needs to perform this task in a particular environment. We propose to provide real-world grounding by means of pretrained skills, which are used to constrain the model to propose natural language actions that are both feasible and contextually appropriate. The robot can act as the language model's \"hands and eyes,\" while the language model supplies high-level semantic knowledge about the task. We show how low-level skills can be combined with large language models so that the language model provides high-level knowledge about the procedures for performing complex and temporally-extended instructions, while value functions associated with these skills provide the grounding necessary to connect this knowledge to a particular physical environment. We evaluate our method on a number of real-world robotic tasks, where we show the need for real-world grounding and that this approach is capable of completing long-horizon, abstract, natural language instructions on a mobile manipulator. The project's website and the video can be found at https://say-can.github.io/.",
+    "published": "2022-04-04",
+    "updated": "2022-04-04",
+    "url": "https://arxiv.org/abs/2204.01691",
+    "pdf": "https://arxiv.org/pdf/2204.01691",
+    "source": "manual",
+    "sources": [
+      "Manual",
+      "arXiv"
+    ]
   }
 ]

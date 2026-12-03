@@ -13,9 +13,10 @@ interface ResearchSurfaceDialProps {
 
 const FOCUS_HUBS = [
   { id: "vla", code: "VLA", name: "VLA & Foundation", region: "Core Track", q: "OpenVLA", isStream: true },
-  { id: "rl", code: "RL", name: "Reinforcement Learning", region: "Core Track", q: "PPO", isStream: true },
+  { id: "agentic", code: "AGNT", name: "Agentic AI & Robotics", region: "Core Track", q: "Agentic", isStream: true },
+  { id: "rl", code: "RL", name: "RL & Offline RL", region: "Core Track", q: "PPO", isStream: true },
   { id: "sim", code: "SIM", name: "Simulation & Sim-to-Real", region: "Core Track", q: "Isaac Lab", isStream: true },
-  { id: "impl", code: "CODE", name: "Open Implementations", region: "Core Track", q: "GitHub", isStream: true },
+  { id: "implementations", code: "CODE", name: "Open Implementations", region: "Core Track", q: "GitHub", isStream: true },
   { id: "usa", code: "USA", name: "DeepMind · NVIDIA · π0 · Stanford", region: "USA Research", q: "NVIDIA", isStream: true },
   { id: "china", code: "CHN", name: "Tsinghua · SHAI · BAAI · Unitree", region: "China Research", q: "Tsinghua", isStream: true },
   { id: "europe", code: "EUR", name: "ETH Zurich · TUM · Oxford", region: "Europe Research", q: "ETH Zurich", isStream: true },

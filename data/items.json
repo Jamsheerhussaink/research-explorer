@@ -11998,15 +11998,22 @@
     "id": "arxiv:2612.02084",
     "added_at": "2026-12-02",
     "areas": [
+      "Foundation Models & Reasoning",
       "Data, Benchmarks & Systems"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -12573,13 +12580,17 @@
       "Data, Benchmarks & Systems > Datasets & Scaling",
       "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Benchmark",
       "Dataset"
     ],
     "tracks": [
-      "Robot Learning & Embodied AI"
+      "Robot Learning & Embodied AI",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -12942,17 +12953,20 @@
     "id": "arxiv:2611.40962",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Reasoning"
     ],
     "tracks": [
-      "General AI & ML"
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -13679,21 +13693,23 @@
     ],
     "methods": [
       "VLA / VLM",
+      "Agentic / Multi-Agent",
       "Imitation / BC",
       "World Model"
     ],
     "tags": [
       "VLM",
+      "Agentic AI",
       "Benchmark",
       "Dataset",
       "Isaac Lab",
-      "Manipulation",
-      "Post-Training"
+      "Manipulation"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -14511,7 +14527,9 @@
       "Simulation & World Models > Digital Twins & Scenes",
       "Simulation & World Models > Video & World Models"
     ],
-    "methods": [],
+    "methods": [
+      "Reinforcement Learning"
+    ],
     "tags": [
       "Long-Horizon"
     ],
@@ -14683,7 +14701,161 @@
       "Benchmark"
     ],
     "tracks": [
-      "General AI & ML"
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "upvotes": 2,
+    "stars": 2,
+    "citations": 0,
+    "keywords": [],
+    "institutions": [],
+    "countries": [],
+    "code": "https://github.com/ExplainableML/verve",
+    "hf_url": "https://huggingface.co/papers/2612.00589"
+  },
+  {
+    "kind": "paper",
+    "title": "Xiaomi-Robotics-U1: Controllable Multi-View Generation and Editing for Embodied Intelligence",
+    "authors": [
+      "Xinghang Li",
+      "Jiahang Cao",
+      "Jun Guo",
+      "Jingen Qu",
+      "Jiaxi Song",
+      "Hang Lai",
+      "Qiwei Li",
+      "Long Qian",
+      "Yingbo Tang",
+      "Hongyu Yan",
+      "Xiaoshen Han",
+      "Xi Chen",
+      "Knagchen Lv",
+      "Yueze Wang",
+      "Zhengshen Zhang",
+      "Nan Sun",
+      "Jiayi Chen",
+      "Futeng Liu",
+      "Mengzhen Liu",
+      "Wanli Peng",
+      "Yunhong Wang",
+      "Caoyu Xia",
+      "Diyun Xiang",
+      "Hangjun Ye",
+      "Heng Qu",
+      "Huaping Liu",
+      "Tao Kong"
+    ],
+    "abstract": "Visual diversity is essential for learning robot policies from limited demonstrations, but language-controlled editing must preserve fine details and consistency across robot cameras. We present Xiaomi-Robotics-U1, a 34B-parameter autoregressive model for embodied multi-view editing. To our knowledge, U1 is the first general embodied editor to support shape-preserving transfer, replacement, addition, removal, and spatial movement through a single interface that takes multi-view images and an instruction and returns edited multi-view images. This extends style transfer conditioned on intermediate representations to a broader range of scene edits. We train U1 jointly on editing, state-conditioned multi-view scene generation from robot proprioception and scene descriptions, and general image synthesis. This teaches the model robot arm configurations and cross-camera geometry. We then refine editing control with VLM-rewarded GRPO and self-distillation. On a 336-case benchmark scored by Gemini 4 Argon, U1 achieves the highest scores for instruction following (6.75/10) and multi-view consistency (6.54/10) among nine general editors, including Nano Banana 2.1 and GPT-Image-2.5-Sunburst. Co-training XR-1 policies on edited observations without downstream filtering raises out-of-distribution success from 4.4% to 16.3% across 12 simulated generalization tasks in RoboDojo and from 11.1% to 82.2% across five real-robot tasks, with 1-8 hours of demonstrations per real-robot task. The augmented policies also follow instructions more reliably under visual shifts, selecting target objects while ignoring distractors. Code and checkpoints are available at https://robotics.xiaomi.com/xiaomi-robotics-u1.html.",
+    "published": "2026-12-02",
+    "updated": "2026-12-02",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "HF Daily"
+    ],
+    "arxiv_id": "2612.01730",
+    "url": "https://arxiv.org/abs/2612.01730",
+    "pdf": "https://arxiv.org/pdf/2612.01730",
+    "categories": [
+      "cs.RO"
+    ],
+    "announce_type": "new",
+    "id": "arxiv:2612.01730",
+    "added_at": "2026-12-02",
+    "project": "https://robotics.xiaomi.com/xiaomi-robotics-u1.html",
+    "areas": [
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Data, Benchmarks & Systems > Hardware & Sensors",
+      "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
+    ],
+    "methods": [
+      "Imitation / BC",
+      "Reinforcement Learning",
+      "Transformer / ACT",
+      "VLA / VLM"
+    ],
+    "tags": [
+      "Benchmark",
+      "Checkpoints",
+      "Post-Training",
+      "RL",
+      "VLM"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "upvotes": 2,
+    "stars": 0,
+    "citations": 0,
+    "keywords": [],
+    "regions": [
+      "China Research"
+    ],
+    "labs": [
+      "Xiaomi"
+    ],
+    "hf_url": "https://huggingface.co/papers/2612.01730",
+    "institutions": [],
+    "countries": []
+  },
+  {
+    "kind": "paper",
+    "title": "RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video",
+    "authors": [
+      "Wenqi Jia",
+      "Junho Kim",
+      "James Matthew Rehg"
+    ],
+    "abstract": "We introduce RePin, a benchmark for interaction-grounded object memory in egocentric video. Its three connected tasks (Instance Identification, Place Tracking, and Direction Estimation) link a past use event to a specific instance among similar objects, its latest resting place, and that place's direction from the current view. The target object is out of view for place and direction queries. Matched questions about the same object support controlled reference and evidence comparisons, measure joint correctness across tasks, and test whether answers update after the object moves. Built on HD-EPIC, RePin contains 5,669 questions and 20,653 question-reference combinations with human-reviewed components. We evaluate seven open-weight and two proprietary vision-language models. On shared questions with identical visual inputs, humans score 89-91%, exceeding the best proprietary scores by up to 31.7 percentage points. After an object moves, Place Tracking accuracy drops by 13-34 points for eight of the nine models, and six of the seven open-weight models choose the old place more often than the new one. Even with instance images for Place Tracking and correct place images for Direction Estimation, all three answers are correct for at most 38.9% of matched objects with proprietary models and 3.1% with open-weight models. These results show that current models do not reliably update an object's place and direction as it moves and the wearer's viewpoint changes. Project page: https://vjwq.github.io/RePin",
+    "published": "2026-12-02",
+    "updated": "2026-12-03",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "HF Daily"
+    ],
+    "arxiv_id": "2612.01173",
+    "url": "https://arxiv.org/abs/2612.01173",
+    "pdf": "https://arxiv.org/pdf/2612.01173",
+    "categories": [
+      "cs.CV"
+    ],
+    "announce_type": "new",
+    "id": "arxiv:2612.01173",
+    "added_at": "2026-12-02",
+    "project": "https://vjwq.github.io/RePin",
+    "areas": [
+      "Policy Learning & Imitation",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Policy Learning & Imitation > Teleoperation & Human Data",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation"
+    ],
+    "methods": [
+      "VLA / VLM"
+    ],
+    "tags": [
+      "Memory",
+      "Teleop",
+      "Benchmark"
+    ],
+    "tracks": [
+      "Foundation Models & VLMs"
     ],
     "domains": [
       "AI and ML"
@@ -14783,7 +14955,9 @@
     ],
     "hf_url": "https://huggingface.co/papers/2612.01730",
     "institutions": [],
-    "countries": []
+    "countries": [],
+    "code": "https://github.com/VJWQ/RePin",
+    "hf_url": "https://huggingface.co/papers/2612.01173"
   },
   {
     "kind": "paper",
@@ -15569,17 +15743,20 @@
       "RL, Control & Locomotion > Legged & Quadruped"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Reinforcement Learning"
     ],
     "tags": [
       "Humanoid",
+      "Agentic AI",
       "Long-Horizon",
       "RL"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -16130,7 +16307,7 @@
     ],
     "abstract": "Multi-Joint dynamics with Contact. A general purpose physics simulator.",
     "published": "2026-12-02",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "source": "github",
     "sources": [
       "GitHub"
@@ -16385,6 +16562,7 @@
     ],
     "topics": [
       "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL",
       "Simulation & World Models > Physics Sim & Isaac/MuJoCo"
     ],
     "methods": [
@@ -16392,7 +16570,8 @@
     ],
     "tags": [
       "RL",
-      "MuJoCo"
+      "MuJoCo",
+      "Offline RL"
     ],
     "tracks": [
       "RL, Control & Simulation"
@@ -16510,16 +16689,21 @@
     "id": "repo:nvidia/skills",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -16570,18 +16754,22 @@
       "RL, Control & Locomotion"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Foundation Models & Reasoning > Post-Training & Alignment",
       "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
-      "RL"
+      "RL",
+      "Agentic AI"
     ],
     "tracks": [
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -16663,7 +16851,7 @@
     "url": "https://github.com/Farama-Foundation/Minari",
     "code": "https://github.com/Farama-Foundation/Minari",
     "project": "https://minari.farama.org",
-    "stars": 1723,
+    "stars": 1724,
     "language": "Python",
     "keywords": [
       "datasets",
@@ -16695,7 +16883,11 @@
     ],
     "domains": [
       "Reinforcement Learning"
-    ]
+    ],
+    "upvotes": 0,
+    "citations": 0,
+    "institutions": [],
+    "countries": []
   },
   {
     "kind": "repo",
@@ -16792,18 +16984,22 @@
     ],
     "topics": [
       "Foundation Models & Reasoning > Post-Training & Alignment",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
       "Post-Training",
-      "RL"
+      "RL",
+      "Agentic AI"
     ],
     "tracks": [
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -16907,16 +17103,21 @@
     "id": "repo:autonomous-ai/lampos",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -17175,22 +17376,27 @@
     "id": "repo:zju-real/sdar",
     "added_at": "2026-12-02",
     "areas": [
+      "Foundation Models & Reasoning",
       "Data, Benchmarks & Systems",
       "RL, Control & Locomotion"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Data, Benchmarks & Systems > Real-Time & Edge Deploy",
       "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Reinforcement Learning"
     ],
     "tags": [
+      "Agentic AI",
       "RL"
     ],
     "tracks": [
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -17229,16 +17435,21 @@
     "id": "repo:embodied-ai-nexus/eden",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -17396,17 +17607,21 @@
     ],
     "topics": [
       "Foundation Models & Reasoning > Post-Training & Alignment",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
       "Post-Training",
-      "RL"
+      "RL",
+      "Agentic AI"
     ],
     "tracks": [
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -17516,7 +17731,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -18506,7 +18722,7 @@
     ],
     "abstract": "Deployment-focused fork of OpenPI for LimX TRON2 manipulation — pi0.5 policy serving, task fine-tuning, TRON2 transforms, and real-robot client examples.",
     "published": "2026-12-02",
-    "updated": "2026-12-02",
+    "updated": "2026-12-03",
     "source": "github",
     "sources": [
       "GitHub"
@@ -18727,18 +18943,22 @@
     "id": "repo:ragleap/ragleap-core",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Memory"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -19375,7 +19595,8 @@
       "Tactile"
     ],
     "tracks": [
-      "Robot Learning & Embodied AI"
+      "Robot Learning & Embodied AI",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -19418,23 +19639,28 @@
     "id": "arxiv:2612.01380",
     "added_at": "2026-12-02",
     "areas": [
+      "Foundation Models & Reasoning",
       "Simulation & World Models",
       "Data, Benchmarks & Systems"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Simulation & World Models > 3D Gaussians & NeRFs",
       "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "3D / Point Cloud / 3DGS"
     ],
     "tags": [
+      "Agentic AI",
       "Memory",
       "3DGS"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -19793,16 +20019,21 @@
       "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Foundation Models & Reasoning > Memory & Long-Horizon"
+      "Foundation Models & Reasoning > Memory & Long-Horizon",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
       "Long-Horizon",
+      "Agentic AI",
       "Manipulation"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -19983,7 +20214,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -21301,7 +21533,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -21465,22 +21698,27 @@
     "added_at": "2026-12-02",
     "areas": [
       "Policy Learning & Imitation",
+      "Foundation Models & Reasoning",
       "Manipulation & Dexterity"
     ],
     "topics": [
       "Policy Learning & Imitation > Action Chunking & BC",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Manipulation & Dexterity > Bimanual & Dual-Arm"
     ],
     "methods": [
-      "Imitation / BC"
+      "Imitation / BC",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
+      "Agentic AI",
       "Bimanual",
       "Manipulation"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -21606,21 +21844,24 @@
     "added_at": "2026-12-02",
     "areas": [
       "Data, Benchmarks & Systems",
-      "Foundation Models & Reasoning",
-      "Simulation & World Models"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
-      "Foundation Models & Reasoning > Memory & Long-Horizon",
-      "Simulation & World Models > Digital Twins & Scenes"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
+      "Foundation Models & Reasoning > Memory & Long-Horizon"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
       "Benchmark",
+      "Agentic AI",
       "Long-Horizon"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML"
@@ -22016,23 +22257,27 @@
     "id": "arxiv:2611.41420",
     "added_at": "2026-12-02",
     "areas": [
-      "RL, Control & Locomotion",
-      "Foundation Models & Reasoning"
+      "Foundation Models & Reasoning",
+      "RL, Control & Locomotion"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "RL, Control & Locomotion > Reinforcement Learning",
       "Foundation Models & Reasoning > Memory & Long-Horizon"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Reinforcement Learning"
     ],
     "tags": [
+      "Agentic AI",
       "RL",
       "Long-Horizon"
     ],
     "tracks": [
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -22073,19 +22318,22 @@
     "id": "arxiv:2611.37149",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "VLA / VLM"
     ],
     "tags": [
-      "Reasoning"
+      "Reasoning",
+      "Agentic AI"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -31780,7 +32028,7 @@
     "project": "https://os-copilot.github.io/OS-Omni-Home/",
     "code": "https://github.com/OS-Copilot/OS-Omni",
     "upvotes": 125,
-    "stars": 126,
+    "stars": 127,
     "categories": [],
     "id": "arxiv:2611.34232",
     "added_at": "2026-12-02",
@@ -31801,7 +32049,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -31811,6 +32060,54 @@
     "keywords": [],
     "institutions": [],
     "countries": []
+  },
+  {
+    "kind": "repo",
+    "title": "MINT-SJTU/Evo-RL",
+    "authors": [
+      "MINT-SJTU"
+    ],
+    "abstract": "We release Evo-RL, the opensource real-world offline RL on So-101 and AgileX PiPER for easier reproduction.",
+    "published": "2026-11-27",
+    "updated": "2026-11-27",
+    "source": "github",
+    "sources": [
+      "GitHub"
+    ],
+    "url": "https://github.com/MINT-SJTU/Evo-RL",
+    "code": "https://github.com/MINT-SJTU/Evo-RL",
+    "project": "",
+    "stars": 875,
+    "language": "Python",
+    "keywords": [],
+    "categories": [
+      "Python"
+    ],
+    "id": "repo:mint-sjtu/evo-rl",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Data, Benchmarks & Systems",
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "Data, Benchmarks & Systems > Hardware & Sensors",
+      "RL, Control & Locomotion > Offline & Safe RL"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Offline RL",
+      "Reproduction"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Robotics",
+      "Reinforcement Learning"
+    ]
   },
   {
     "kind": "paper",
@@ -32213,7 +32510,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -32409,6 +32707,73 @@
   },
   {
     "kind": "paper",
+    "title": "Reinforcement Learning for Dynamic Loop Diuretic Dosing in Heart Failure: A Model Development and Validation Study",
+    "authors": [
+      "Tianyue Zhang",
+      "何智",
+      "Yulong He"
+    ],
+    "institutions": [
+      "Sichuan University",
+      "University of Electronic Science and Technology of China"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "abstract": "Background: Loop diuretics are central to decongestion in patients with heart failure (HF), but optimal dosing remains uncertain. This study aimed to develop and validate a reinforcement learning (RL) agent for dynamically personalized loop diuretic management. Methods: The agent was developed using offline RL. Five-fold patient-level cross-validation in MIMIC-IV was used to assess the stability of model performance across data splits. The final model was trained on the entire MIMIC-IV study cohort and externally evaluated in eICU-CRD. The state space included 21 clinical variables summarized at 6-h intervals, and the action space consisted of eight loop diuretic dose categories. The reward function incorporated urine output, acute kidney injury (AKI), and in-hospital mortality. The RL agent was evaluated using Fitted Q Evaluation (FQE), and dose comparisons were performed between the RL and clinician policies. Results: MIMIC-IV and eICU-CRD included 2410 and 635 patients, respectively. Across all five test folds, the RL policy achieved higher FQE values than the clinician policy, ranging from 0.255 (95% CI, 0.241–0.270) to 0.312 (95% CI, 0.297–0.327), compared with 0.125 (95% CI, 0.109–0.141) to 0.173 (95% CI, 0.156–0.189) for the clinician policy. Higher expected returns were associated with lower rates of AKI during the ICU stay and in-hospital mortality. Compared with clinicians, the agent recommended a lower initial dose followed by more active dosing at subsequent treatment steps. External validation reproduced this temporal dosing pattern, with a higher FQE value for the RL policy (0.282; 95% CI, 0.237–0.328) than for the clinician policy (0.225; 95% CI, 0.158–0.290). Conclusions: The RL agent achieved higher FQE-estimated policy values than the clinician policy in offline evaluations. These exploratory findings suggest that the RL agent has the potential to serve as a clinical decision-support system for loop diuretic dosing. Its clinical benefit remains to be demonstrated prospectively.",
+    "published": "2026-11-27",
+    "updated": "2026-11-27",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.3390/jcm15239314",
+    "pdf": "",
+    "venue": "Journal of Clinical Medicine",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "loop diuretics",
+      "heart failure",
+      "reinforcement learning",
+      "personalized medicine",
+      "offline reinforcement learning",
+      "acute kidney injury",
+      "in-hospital mortality",
+      "urine output"
+    ],
+    "categories": [],
+    "id": "openalex:0f6f5a9d67ec",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "RL",
+      "Offline RL",
+      "Reproduction"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "China Research"
+    ]
+  },
+  {
+    "kind": "paper",
     "title": "Predictive Code Worlds: Write the World First, Then Predict It, for Robot Code Agents",
     "authors": [
       "Ge Wang",
@@ -32588,6 +32953,69 @@
     "domains": [
       "AI and ML",
       "Robotics"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "NPC: Towards Naturalistic Psychological Counseling with CoRA-MCTS Planning and Progressive-SimPO Alignment",
+    "authors": [
+      "Sheng Xu",
+      "Zhenhua Shi",
+      "Tianming Cheng",
+      "Chengyue Su"
+    ],
+    "institutions": [
+      "Guangdong University of Technology"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "abstract": "Current LLM-based psychological counseling systems face two major challenges: insufficiently natural training dialogues and templated response generation. In this paper, we propose a comprehensive \"data synthesis enhancement and model alignment optimization\" policy, named NPC (Naturalistic Psychological Counseling), to improve the quality of psychological counseling models. First, we design the NPC-DS (NPC Data Synthesis) , which not only simulates the emotional evolution of clients, but also incorporates the CoRA-MCTS strategy into the counselor agent, resulting in synthesized data with reasonable emotional transitions, natural and coherent language, and professional counseling techniques. Secondly, to address the difficulty of achieving multi-turn dialogue alignment in offline reinforcement learning, we introduce the Progressive-SimPO training method, which significantly enhances the naturalness of multi-turn responses. We construct the NPC-Corpus dataset and apply Progressive-SimPO training to Qwen2.5-7B-Instruct. Experimental results show that, on public professional test sets, our trained model, NPC-Prog-SimPO, achieves superior overall scores compared with 14 mainstream LLMs, and significantly outperforms domain models in multi-turn dialogue preference win rates.",
+    "published": "2026-11-27",
+    "updated": "2026-11-27",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.70088/g1ky9k77",
+    "pdf": "https://soapubs.com/index.php/AIDT/article/download/3397/3068",
+    "venue": "Insights in computer, signals and systems.",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "offline reinforcement learning",
+      "Qwen2.5-7B-Instruct"
+    ],
+    "categories": [],
+    "id": "openalex:447c729bd446",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Data, Benchmarks & Systems > Datasets & Scaling"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Dataset"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "China Research"
     ]
   },
   {
@@ -33967,6 +34395,75 @@
   },
   {
     "kind": "paper",
+    "title": "A differentiable model based reinforcement learning framework for complex continuous process optimization",
+    "authors": [
+      "Yufei Zhang",
+      "Zhanhe Lei",
+      "Jie Hua",
+      "MA En-jie",
+      "Zhongyuan Wang"
+    ],
+    "institutions": [
+      "Wuhan University",
+      "Shenyang Aluminum & Magnesium Engineering & Research Institute (China)"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "abstract": "Deep reinforcement learning (RL) has shown considerable potential for complex industrial process optimization. However, applying RL to production decision problems in alumina production remains challenging because high-fidelity mechanistic simulations are computationally expensive, and conventional RL algorithms require large numbers of simulator evaluations. Existing offline RL methods also suffer from extrapolation errors when policies select actions outside the support of historical data. To address these challenges, we propose an offline reinforcement learning framework based on differentiable latent dynamics. The framework learns a robust process-state encoder and a differentiable forward dynamics model from 995 fixed offline transitions, and then optimizes a policy using Backpropagation Through Time over finite-horizon latent trajectories without additional simulator queries. An incremental action-smoothing mechanism maps policy outputs to feasible production-target updates. In a common 50-step SysCAD evaluation, D-LMPO improves hourly profit by 4.39%, compared with 3.01% for MOPO, 2.12% for TD3+BC, and 0.17% for IQL. In an end-to-end query-efficiency comparison, D-LMPO with historical data available attains 105,909.95 within 50 deployment queries, while the highest-scoring online agent, TD-MPC2, reaches 105,240.41 at 1,000 queries. The proposed mapping limits each normalized target change to 5% while retaining essentially the same final profit as direct policy execution. Clinical trial registration Not applicable. This study does not involve a clinical trial.",
+    "published": "2026-11-27",
+    "updated": "2026-11-27",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.1007/s10791-026-10893-5",
+    "pdf": "https://link.springer.com/content/pdf/10.1007/s10791-026-10893-5.pdf",
+    "venue": "Discover Computing",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "offline reinforcement learning",
+      "alumina production",
+      "backpropagation through time",
+      "mechanistic simulation",
+      "query efficiency"
+    ],
+    "categories": [],
+    "id": "openalex:7ffe4d93e90c",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Simulation & World Models"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Simulation & World Models > Video & World Models"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "World Model"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Model-Based RL"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "China Research"
+    ]
+  },
+  {
+    "kind": "paper",
     "title": "Sage-Med: Scaling Medical Multimodal Intelligence",
     "authors": [
       "Med Team",
@@ -34232,6 +34729,67 @@
   },
   {
     "kind": "paper",
+    "title": "Which Comparisons Can a Clinical Offline RL Benchmark Support? Interval Reporting for Unsupported Actions",
+    "authors": [
+      "Md. Ashraful Kabir Alif",
+      "Ashfiqun Mustari",
+      "Sadia Afrin"
+    ],
+    "institutions": [
+      "BRAC University"
+    ],
+    "countries": [
+      "BD"
+    ],
+    "abstract": "Offline reinforcement learning benchmarks built from clinical records cannot estimate what happens after treatments that were rarely given, so they must invent those dynamics. ICU-Sepsis, a widely used example, averages the transitions of well-logged actions (the mean rule); its package also offers sending the patient to death (the terminate rule). The choice changes conclusions: a uniformly random policy is worth 0.78 under the mean rule and 0.01 under termination. We show that the two rules bracket the truth. Termination gives a lower bound on a policy's value under every way of completing the missing dynamics, and the mean rule gives an upper bound when rarely logged actions carry no hidden benefit. One policy is then certified to beat another when its lower bound exceeds the other's upper bound, and a one-parameter sensitivity analysis says how much hidden benefit would overturn the claim. On a sepsis simulator with exactly known dynamics and exact logged rows, none of the 152,237 certified comparisons was wrong; with estimated rows, most remaining mistakes come from estimating the logged rows. On ICU-Sepsis, only 6.6% of comparisons that involve rarely logged actions are certified without the no-hidden-benefit assumption. Benchmarks of this kind should report an interval for each policy.",
+    "published": "2026-11-26",
+    "updated": "2026-11-26",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.35627",
+    "url": "https://arxiv.org/abs/2611.35627",
+    "pdf": "https://arxiv.org/pdf/2611.35627",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "offline reinforcement learning",
+      "clinical benchmarking",
+      "termination criteria",
+      "sensitivity analysis"
+    ],
+    "categories": [],
+    "id": "arxiv:2611.35627",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Offline RL",
+      "Benchmark",
+      "RL"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ]
+  },
+  {
+    "kind": "paper",
     "title": "What Transfers in Robot Learning? Taxonomy and Evidence from Domain Randomization to VLA Models",
     "authors": [
       "Yuanzhi He",
@@ -34469,7 +35027,10 @@
       "Reinforcement Learning"
     ],
     "upvotes": 0,
-    "stars": 0
+    "stars": 0,
+    "language": "en",
+    "institutions": [],
+    "countries": []
   },
   {
     "kind": "paper",
@@ -35263,22 +35824,27 @@
     "added_at": "2026-12-02",
     "project": "https://zihanguo1024.github.io/EnRealWorld/",
     "areas": [
+      "Foundation Models & Reasoning",
       "Data, Benchmarks & Systems",
       "Policy Learning & Imitation"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
       "Policy Learning & Imitation > Action Chunking & BC"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Imitation / BC"
     ],
     "tags": [
+      "Agentic AI",
       "Benchmark"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -35618,15 +36184,20 @@
     "id": "openalex:b4a9d28ba2db",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
-      "Robot Learning & Embodied AI"
+      "Robot Learning & Embodied AI",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -35707,6 +36278,70 @@
     ],
     "upvotes": 0,
     "stars": 0
+  },
+  {
+    "kind": "paper",
+    "title": "Actor-Constrained and Critic-Constrained Offline Reinforcement Learning for Continuous Intravenous Fluid and Vasopressor Dosing in Sepsis: Algorithm Development and Validation (Preprint)",
+    "authors": [
+      "Nikhil Sharma",
+      "Sivaranjani Vijay",
+      "Aadivishnu Gajendra Varathan",
+      "Trilok Nath Pandey"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "BACKGROUND Sepsis and septic shock require repeated titration of intravenous (IV) fluids and vasopressors. Most offline reinforcement learning (RL) studies of sepsis treatment divide these doses into a small grid of discrete actions, which removes dose resolution, whereas continuous-action policies can drift toward doses that are rare in clinical data. OBJECTIVE This study aimed to compare an unconstrained continuous-action offline RL method with an actor-constrained and a critic-constrained method for joint IV fluid and vasopressor dosing, under the same state representation, reward, and evaluation. METHODS We conducted a retrospective study of intensive care unit (ICU) stays with sepsis in the Medical Information Mart for Intensive Care IV database (version 3.1). States were built from 47 clinical variables in 4-hour windows and encoded into 16 dimensions with an autoencoder. The reward combined the Sequential Organ Failure Assessment score with a mean arterial pressure term and had no terminal survival component. We trained twin delayed deep deterministic policy gradient (TD3) without a constraint, with a behavior-cloning term in the actor loss (TD3+BC), and with a conservative Q-learning penalty in the critic loss (TD3+CQL) on 25,334 stays and evaluated them on 5429 held-out stays. Evaluation included direct-method and fitted Q-evaluation (FQE) value estimates, agreement with clinician doses, and observed 90-day mortality by dose difference. RESULTS The cohort comprised 37,042 ICU stays with a 90-day mortality of 23.07%. Unconstrained TD3 recommended a mean of 864 mL of IV fluid per 4 hours, compared with 263 mL given by clinicians, and almost no vasopressor. The mean absolute error of recommended IV fluid doses was 881.76 mL per 4 hours for TD3, 79.08 mL for TD3+BC, and 22.12 mL for TD3+CQL (Pearson r=0.136, 0.958, and 0.996, respectively). Vasopressor agreement was lower for all methods (Pearson r=0.155-0.319). TD3+CQL agreed with clinicians on whether any dose was given for both drugs in 67.5% of windows, compared with 52.9% for TD3 and 30.2% for TD3+BC. FQE estimates for the learned policies were close to those for clinician actions (0.72 vs 0.69 for TD3+BC and 0.60 vs 0.60 for TD3+CQL). Patients whose treatment was concordant with TD3+CQL had a 90-day mortality of 21.0% (95% CI 19.9%-22.2%), compared with 38.1% (95% CI 34.6%-41.9%) for those who were not. However, patients concordant with unconstrained TD3 had the lowest mortality (18.0%, 95% CI 16.5%-19.6%) and were less severely ill, indicating confounding by severity. CONCLUSIONS Constraining either the actor or the critic kept continuous-action offline RL policies close to clinician IV fluid dosing, and the critic-side constraint gave the closest overall agreement. Neither the value estimates nor the mortality analyses showed that any learned policy would improve outcomes, and stronger evaluation is needed before prospective testing.",
+    "published": "2026-11-26",
+    "updated": "2026-11-26",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.2196/preprints.117873",
+    "pdf": "",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "sepsis",
+      "septic shock",
+      "offline reinforcement learning",
+      "conservative Q-learning",
+      "TD3",
+      "behavior cloning",
+      "vasopressor dosing",
+      "dose titration"
+    ],
+    "categories": [],
+    "id": "openalex:2ebd899fbb49",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Manipulation & Dexterity"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Manipulation & Dexterity > Deformable & Articulated"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Imitation"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Robotics",
+      "Reinforcement Learning"
+    ]
   },
   {
     "kind": "paper",
@@ -35933,7 +36568,8 @@
       "VLM"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML"
@@ -36412,6 +37048,81 @@
   },
   {
     "kind": "paper",
+    "title": "Split-RL: Local Conflict Resolution in Reinforcement Learning",
+    "authors": [
+      "Benjamin Fuhrer",
+      "Chen Tessler",
+      "Gal Dalal"
+    ],
+    "institutions": [
+      "Nvidia (United States)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "abstract": "Reinforcement learning (RL) policies are often trained by mixing contradictory feedback that is localized in space and time. For example, a robot may prioritize speed in open areas versus precision in tight gaps. We introduce Split-RL, a Gradient Boosting Trees (GBT) algorithm that uses guidance labels to locally isolate these conflicting signals. Standard neural networks (NNs) lack the structural mechanism to do this, as their parameters share feedback from all sources. While GBT provides the inductive bias to explicitly partition the state-space per objective, standard tree-fitting procedures aggregate contradictory gradient signals before they reach the leaves. Split-RL leverages this bias to integrate guidance labels into tree construction, routing these updates into disjoint state-space regions and preventing signal interference. Such labels can arise from heuristics, sensor-derived events, or existing rule-based systems, allowing Split-RL to incorporate rule-derived structure while retaining a learned policy. We theoretically show how early gradient aggregation loses objective-specific information and characterize when the Split-RL score isolates conflicting updates. We focus on constrained RL and offline RL with mixed datasets, each balancing two objectives that conflict locally. Across domains with spatial, rare-event, and temporal conflicts, Split-RL consistently outperforms existing methods by meeting the episodic cost budget while maintaining competitive rewards. In offline settings, Split-RL localizes the tradeoff between imitation and policy improvement, outperforming other methods and achieving near-expert performance across varying dataset sizes.",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.34799",
+    "url": "https://arxiv.org/abs/2611.34799",
+    "pdf": "https://arxiv.org/pdf/2611.34799",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "local conflict resolution",
+      "multi-objective reinforcement learning",
+      "gradient boosting decision tree",
+      "state space partitioning",
+      "offline reinforcement learning",
+      "constrained reinforcement learning",
+      "imitation learning",
+      "temporal conflict"
+    ],
+    "categories": [],
+    "id": "arxiv:2611.34799",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Policy Learning & Imitation > Action Chunking & BC"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "RL",
+      "Offline RL",
+      "Imitation",
+      "Dataset"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "USA Research"
+    ],
+    "labs": [
+      "NVIDIA"
+    ]
+  },
+  {
+    "kind": "paper",
     "title": "Riding the Wave: Sim-to-Real Humanoid Control on Elastic Terrain",
     "authors": [
       "Zhu Yinglei",
@@ -36630,6 +37341,137 @@
     "domains": [
       "AI and ML",
       "Robotics"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Provably Efficient Offline Discounted Reinforcement Learning under Recursive Entropic Risk",
+    "authors": [
+      "Amirparsa Bahrami",
+      "Oliver Mortensen",
+      "Mohammad Sadegh Talebi"
+    ],
+    "institutions": [
+      "Sharif University of Technology",
+      "University of Copenhagen"
+    ],
+    "countries": [
+      "IR",
+      "DK"
+    ],
+    "abstract": "We study risk-sensitive reinforcement learning in finite discounted infinite-horizon Markov Decision Processes with recursive entropic risk measures (ERM), parameterized by $β\\neq 0$. We consider both risk-averse ($β>0$) and risk-seeking ($β<0$) settings. We consider the offline RL setting, where the agent is provided with a fixed dataset and wishes to learn a near-optimal policy using this dataset. We introduce a model-based algorithm, called ERM Value Iteration Lower Confidence Bound (ERM-VI-LCB) and derive a PAC-type bound on its sample complexity. We also establish a corresponding lower bound, demonstrating that exponential dependence on $|β|/(1-γ)$ asserted by the upper bound is unavoidable in the worst case. The presented bounds provide the first rigorous sample complexity guarantees for offline RL under recursive ERM across both risk-averse and risk-seeking regimes.",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.34840",
+    "url": "https://arxiv.org/abs/2611.34840",
+    "pdf": "https://arxiv.org/pdf/2611.34840",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "offline reinforcement learning",
+      "risk-sensitive reinforcement learning",
+      "risk seeking",
+      "sample complexity",
+      "PAC bounds",
+      "lower bounds",
+      "model-based reinforcement learning",
+      "value iteration"
+    ],
+    "categories": [],
+    "id": "arxiv:2611.34840",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Data, Benchmarks & Systems > Datasets & Scaling"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "RL",
+      "Offline RL",
+      "Model-Based RL",
+      "Dataset"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "Europe Research"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Post-Hoc Critic Comparison and Adaptive Routing via Split-Point Analysis for Offline Reinforcement Learning",
+    "authors": [
+      "Zhizhong Zhao",
+      "Ke Chen"
+    ],
+    "institutions": [
+      "University of Manchester"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "abstract": "Critics are central to policy extraction in offline reinforcement learning, especially in IQL-style methods, whose performance is sensitive to the implicit maximization behavior induced by the critic. In this work, we investigate the post-hoc diagnosis of a bank of pretrained critics. Building on the generalized IQL perspective that policy extraction is governed by the critic-induced advantage field, we introduce split-point analysis (SPA) to characterize critic residual structures in terms of selectivity and structural credibility. Using a lightweight neural module built on top of each critic, SPA provides diagnostic signals for critic comparison, ranking, and adaptive state-dependent routing. We further develop a multi-critic aggregation strategy based on this proxy, which integrates seamlessly with existing IQL-style pipelines. Experiments across diverse offline RL tasks show that the proposed proxy provides an effective critic-comparison signal and the aggregation improves downstream policy performance for IQL-style instantiations under a unified protocol.",
+    "published": "2026-11-25",
+    "updated": "2026-11-25",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.35248",
+    "url": "https://arxiv.org/abs/2611.35248",
+    "pdf": "https://arxiv.org/pdf/2611.35248",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "offline reinforcement learning",
+      "adaptive routing",
+      "policy extraction"
+    ],
+    "categories": [],
+    "id": "arxiv:2611.35248",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "Europe Research"
     ]
   },
   {
@@ -37395,22 +38237,26 @@
     "id": "arxiv:2611.31201",
     "added_at": "2026-12-02",
     "areas": [
-      "Data, Benchmarks & Systems",
-      "Foundation Models & Reasoning"
+      "Foundation Models & Reasoning",
+      "Data, Benchmarks & Systems"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
-      "Data, Benchmarks & Systems > Real-Time & Edge Deploy",
-      "Foundation Models & Reasoning > Multimodal Agents & Tools"
+      "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Manipulation",
       "Reasoning"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -37450,16 +38296,20 @@
     "added_at": "2026-12-02",
     "areas": [
       "Data, Benchmarks & Systems",
+      "Foundation Models & Reasoning",
       "Policy Learning & Imitation"
     ],
     "topics": [
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Policy Learning & Imitation > VLA & Action Models"
     ],
     "methods": [
-      "VLA / VLM"
+      "VLA / VLM",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
+      "Agentic AI",
       "Benchmark",
       "Manipulation",
       "Memory",
@@ -37467,7 +38317,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -37971,6 +38822,84 @@
     "domains": [
       "AI and ML",
       "Robotics"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "ABI: Actor-Free Behavior-Induced Representations for Zero-Shot Test-Time Guidance",
+    "authors": [
+      "Yifei Yao",
+      "Yude Zou",
+      "Guanbo Jiao",
+      "Jianming Ma",
+      "Xing Gao",
+      "Chunhua Shen"
+    ],
+    "institutions": [
+      "Shanghai Artificial Intelligence Laboratory",
+      "Shanghai Jiao Tong University",
+      "Fudan University",
+      "Zhejiang University"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "abstract": "Behavior-cloning policies show strong ability in sequential control by generating coherent multi-step action chunks, yet their purely imitative objective limits zero-shot generalization to unseen tasks. While offline reinforcement learning offers principled policy improvement, existing methods either require task-specific reward supervision or remain tied to a specific actor during critic training or policy deployment, inflating training cost and restricting cross-policy generalization. We observe that evaluating actions under the data-collecting behavior largely preserves their relative value ordering across target policies, offering a way around actor coupling. Combining this property with reward-free successor prediction, we propose Actor-Free Behavior-Induced Representations (ABI) to learn multi-horizon action-chunk representations from unlabeled trajectories without reward supervision or actor training. At test time, pairing the frozen representation with lightweight task readouts forms a chunk critic that guides target policies without parameter updates and transfers directly across distinct unseen policies. Our analysis establishes when the value ordering is preserved across policies and when selecting among proposed chunks improves closed-loop return. Across 65 locomotion, navigation, and manipulation tasks, ABI's chunk critic guides weak imitation policies to match or surpass zero-shot RL baselines with high sample efficiency, outperforms existing zero-shot critics on identical proposals, and improves externally trained RL actors without retraining. From raw pixels, ABI delivers substantial guidance gains and surpasses prior zero-shot RL baselines on visual manipulation, highlighting its potential for visuomotor control.",
+    "published": "2026-11-23",
+    "updated": "2026-11-23",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.30636",
+    "url": "https://arxiv.org/abs/2611.30636",
+    "pdf": "https://arxiv.org/pdf/2611.30636",
+    "venue": "",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "behavior cloning",
+      "offline reinforcement learning",
+      "imitation learning",
+      "visuomotor control",
+      "sample efficiency"
+    ],
+    "categories": [],
+    "id": "arxiv:2611.30636",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Policy Learning & Imitation",
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "Policy Learning & Imitation > Action Chunking & BC",
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Imitation / BC",
+      "Reinforcement Learning",
+      "Transformer / ACT"
+    ],
+    "tags": [
+      "Imitation",
+      "Reasoning",
+      "Offline RL",
+      "RL",
+      "Manipulation"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Physical AI",
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "China Research"
     ]
   },
   {
@@ -38502,19 +39431,23 @@
       "Foundation Models & Reasoning"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Foundation Models & Reasoning > Post-Training & Alignment"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Transformer / ACT"
     ],
     "tags": [
+      "Agentic AI",
       "Memory",
       "Post-Training",
       "Reasoning"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -39213,10 +40146,15 @@
     "topics": [
       "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
-    "tags": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML"
@@ -39346,16 +40284,18 @@
     "id": "arxiv:2611.21003",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Diffusion / Flow",
       "Transformer / ACT"
     ],
     "tags": [
+      "Agentic AI",
       "Checkpoints",
       "Diffusion",
       "Reasoning",
@@ -39363,7 +40303,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -39824,18 +40765,23 @@
     "id": "arxiv:2611.18359",
     "added_at": "2026-12-02",
     "areas": [
-      "Other"
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Other > General"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
+      "Embodied Agent",
       "Reasoning"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -39894,23 +40840,26 @@
     "id": "arxiv:2611.15789",
     "added_at": "2026-12-02",
     "areas": [
-      "Data, Benchmarks & Systems",
-      "Foundation Models & Reasoning"
+      "Foundation Models & Reasoning",
+      "Data, Benchmarks & Systems"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
-      "Data, Benchmarks & Systems > Hardware & Sensors",
-      "Foundation Models & Reasoning > VLMs & Spatial Reasoning"
+      "Data, Benchmarks & Systems > Hardware & Sensors"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "VLA / VLM"
     ],
     "tags": [
+      "Agentic AI",
       "Benchmark",
       "VLM"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML"
@@ -40679,7 +41628,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -40734,6 +41684,61 @@
     ],
     "domains": [
       "Robotics"
+    ]
+  },
+  {
+    "kind": "repo",
+    "title": "microsoft/autogen",
+    "authors": [
+      "microsoft"
+    ],
+    "abstract": "A programming framework for agentic AI",
+    "published": "2026-11-12",
+    "updated": "2026-11-12",
+    "source": "github",
+    "sources": [
+      "GitHub"
+    ],
+    "url": "https://github.com/microsoft/autogen",
+    "code": "https://github.com/microsoft/autogen",
+    "project": "https://microsoft.github.io/autogen/",
+    "stars": 61962,
+    "language": "Python",
+    "keywords": [
+      "agentic",
+      "agentic-agi",
+      "agents",
+      "ai",
+      "autogen",
+      "autogen-ecosystem",
+      "chatgpt",
+      "framework",
+      "llm-agent",
+      "llm-framework"
+    ],
+    "categories": [
+      "Python"
+    ],
+    "id": "repo:microsoft/autogen",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Foundation Models & Reasoning"
+    ],
+    "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
+    ],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Agentic AI"
+    ],
+    "tracks": [
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
+    ],
+    "domains": [
+      "AI and ML"
     ]
   },
   {
@@ -40995,18 +42000,24 @@
     "id": "arxiv:2611.14320",
     "added_at": "2026-12-02",
     "areas": [
-      "Data, Benchmarks & Systems"
+      "Data, Benchmarks & Systems",
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Data, Benchmarks & Systems > Real-Time & Edge Deploy"
+      "Data, Benchmarks & Systems > Real-Time & Edge Deploy",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
-      "Memory"
+      "Memory",
+      "Agentic AI"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -41833,7 +42844,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -42231,7 +43243,8 @@
       "RL",
       "Diffusion",
       "Manipulation",
-      "Bimanual"
+      "Bimanual",
+      "Offline RL"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
@@ -43017,19 +44030,25 @@
     "id": "arxiv:2611.06910",
     "added_at": "2026-12-02",
     "areas": [
-      "Data, Benchmarks & Systems"
+      "Data, Benchmarks & Systems",
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "Data, Benchmarks & Systems > Benchmarks & Evaluation"
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Benchmark",
       "Reasoning",
       "Reproduction"
     ],
     "tracks": [
-      "Robot Learning & Embodied AI"
+      "Robot Learning & Embodied AI",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -43204,21 +44223,26 @@
     "added_at": "2026-12-02",
     "areas": [
       "Simulation & World Models",
+      "Foundation Models & Reasoning",
       "RL, Control & Locomotion"
     ],
     "topics": [
       "Simulation & World Models > Video & World Models",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "Reinforcement Learning"
     ],
     "tags": [
+      "Agentic AI",
       "RL"
     ],
     "tracks": [
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",
@@ -43465,14 +44489,19 @@
       "Foundation Models & Reasoning"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Foundation Models & Reasoning > Memory & Long-Horizon"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Long-Horizon"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML"
@@ -43674,21 +44703,25 @@
     "id": "arxiv:2610.40191",
     "added_at": "2026-12-02",
     "areas": [
-      "Simulation & World Models",
-      "Foundation Models & Reasoning"
+      "Foundation Models & Reasoning",
+      "Simulation & World Models"
     ],
     "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
       "Simulation & World Models > Video & World Models",
-      "Foundation Models & Reasoning > Memory & Long-Horizon",
-      "Foundation Models & Reasoning > Multimodal Agents & Tools"
+      "Foundation Models & Reasoning > Memory & Long-Horizon"
     ],
-    "methods": [],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
     "tags": [
+      "Agentic AI",
       "Long-Horizon",
       "Memory"
     ],
     "tracks": [
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -44579,19 +45612,22 @@
     "methods": [
       "3D / Point Cloud / 3DGS",
       "Sim-to-Real",
+      "Agentic / Multi-Agent",
       "Imitation / BC"
     ],
     "tags": [
       "Manipulation",
       "Humanoid",
       "3DGS",
+      "Agentic AI",
       "OpenVLA / pi0",
       "Sim2Real"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
       "Foundation Models & VLMs",
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -45869,6 +46905,67 @@
     ]
   },
   {
+    "kind": "paper",
+    "title": "AutoFlow: An LLM-Agent Framework for Self-Correcting, Multi-Step Data Pipeline Synthesis",
+    "authors": [
+      "Rajitha Gentyala"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "The automation of complex data engineering workflows represents a critical frontier for enterprise efficiency. While Large Language Models (LLMs) have demonstrated proficiency in generating code for isolated data tasks, their application to real-world enterprise scenarios characterized by large-scale, multi-step pipelines requiring robust verification remains fundamentally limited. Existing approaches typically treat tasks atomically, lacking mechanisms for strategic decomposition, state persistence across steps, and autonomous error correction. This gap leads to a sharp decline in LLM accuracy and reliability when faced with intricate workflows such as preparing a dataset for regulatory reporting, which may involve schema alignment, temporal joins, business rule application, and quality validation in a specific, dependent sequence. To bridge this gap, we introduce AutoFlow, a novel LLM-Agent framework for the self-correcting synthesis of end-to-end data pipelines. AutoFlow conceptualizes pipeline creation as a reinforced planning-and-verification problem. The system employs a meta-reasoning LLM agent to dynamically decompose a high-level natural language specification into a directed acyclic graph (DAG) of subtasks. Each node’s execution is handled by a specialized tool-calling agent, and crucially, the output state of each step is programmatically verified against a set of constraints. Failed verifications trigger a feedback loop where a corrective agent analyzes the error context including code, output data samples, and constraint violations and proposes a revised action, enabling iterative self-repair without human intervention. The design of AutoFlow is grounded in and extends principles from recent advancements in LLM-based agents and program synthesis. The framework’s dynamic decomposition and planning module is inspired by the \"Chain of Thought\" prompting paradigm and its extensions for tool use, notably as explored in \"ReAct: Synergizing Reasoning and Acting in Language Models\" (Yao et al., 2022). While ReAct interleaves reasoning traces with actions for question answering, AutoFlow adapts this synergy for complex task planning, where the \"reasoning\" involves generating a validated execution plan and the \"acting\" involves invoking a curated set of data operations (e.g., pandas transformations, SQL executions, quality checks). Furthermore, AutoFlow’s core innovation in state-aware, self-correcting execution directly addresses limitations observed in earlier program synthesis systems. It builds upon the conceptual foundation of \"Self-Debugging: Teaching Large Language Models to Debug Their Own Code\" (Chen et al., 2023), which demonstrates that an LLM can improve code generation by leveraging execution feedback and error messages. AutoFlow generalizes this self-debugging capability from single-function code to a multi-agent workflow context. It formalizes verification not just by runtime errors, but through rich, domain-specific constraints (e.g., \"column customer_id must be non-nullable and unique,\" \"output row count must match the source after left join\"), creating a more robust feedback signal for the corrective loop. We implement a prototype of AutoFlow with a configurable toolkit for tabular data operations and evaluate it against a novel benchmark, EntEval-Complex, comprising 50 high-fidelity, multi-step data engineering tasks derived from real business intelligence and data warehousing scenarios. Tasks require an average of 4.7 interdependent steps. We benchmark AutoFlow against three strong baselines: (1) direct LLM prompting with the full task description, (2) a fixed Chain-of-Thought (CoT) prompting strategy with step-by-step instructions, and (3) a naive LLM-agent with tool access but no integrated verification or correction loop. Our evaluation employs a dual metric suite: syntactic correctness (executability of the final end-to-end script) and semantic accuracy (the fidelity of the output data to a ground-truth result). Results demonstrate that AutoFlow significantly outperforms all baselines in semantic accuracy, achieving a score of 78.4% compared to 41.2% for direct prompting, 55.7% for CoT, and 62.1% for the naive agent. The self-correction module proves critical, resolving 67% of intermediate verification failures autonomously. Analysis reveals that failures in the strongest baseline (naive agent) are predominantly due to error propagation across steps and an inability to recover from semantic mismatches flaws that AutoFlow’s architecture is explicitly designed to mitigate. Furthermore, we present detailed case studies illustrating AutoFlow’s ability to recover from complex errors such as misinterpreted join logic or misapplied aggregation windows, showcasing its iterative refinement process. This work makes three primary contributions. First, we identify and formalize the core challenge of autonomous, reliable multi-step pipeline synthesis as a distinct problem in AI-for-data engineering. Second, we introduce the AutoFlow framework, featuring a novel closed-loop architecture with integrated planning, execution, state verification, and self-correction. Third, we release the EntEval-Complex benchmark to spur further research in this domain. Our findings indicate that LLM-based automation for enterprise data engineering must move beyond single-step code generation toward systems that manage complexity through iterative, feedback-driven refinement. AutoFlow provides a foundational step in this direction, highlighting the necessity of verification as a first-class citizen in the pipeline synthesis process. Future work will explore integrating external knowledge graphs for constraint generation, optimizing the planning algorithm for computational efficiency, and extending the framework to support streaming data pipelines.",
+    "published": "2026-01-31",
+    "updated": "2026-01-31",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.5281/zenodo.18605947",
+    "pdf": "",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "LLM agents",
+      "self-correction",
+      "program synthesis",
+      "verification and validation",
+      "meta-reasoning",
+      "React",
+      "chain-of-thought prompting",
+      "schema alignment"
+    ],
+    "categories": [],
+    "id": "openalex:2d50399e91cd",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Foundation Models & Reasoning",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Data, Benchmarks & Systems > Datasets & Scaling"
+    ],
+    "methods": [
+      "Agentic / Multi-Agent"
+    ],
+    "tags": [
+      "Reasoning",
+      "Agentic AI",
+      "Benchmark",
+      "Dataset"
+    ],
+    "tracks": [
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ]
+  },
+  {
     "kind": "repo",
     "title": "thu-ml/RoboticsDiffusionTransformer",
     "authors": [
@@ -46441,7 +47538,7 @@
     "url": "https://github.com/unitreerobotics/unitree_rl_gym",
     "code": "https://github.com/unitreerobotics/unitree_rl_gym",
     "project": "",
-    "stars": 3691,
+    "stars": 3692,
     "language": "Python",
     "keywords": [],
     "categories": [
@@ -46552,12 +47649,14 @@
     "topics": [
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
       "Foundation Models & Reasoning > Memory & Long-Horizon",
-      "Foundation Models & Reasoning > VLMs & Spatial Reasoning"
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
     "methods": [
+      "Agentic / Multi-Agent",
       "VLA / VLM"
     ],
     "tags": [
+      "Agentic AI",
       "Benchmark",
       "Checkpoints",
       "Long-Horizon",
@@ -46565,7 +47664,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -47889,7 +48989,8 @@
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
@@ -48436,6 +49537,7 @@
       "RL",
       "Imitation",
       "Long-Horizon",
+      "Offline RL",
       "Dataset",
       "Manipulation"
     ],
@@ -48641,6 +49743,213 @@
     ],
     "upvotes": 0,
     "citations": 0
+  },
+  {
+    "kind": "paper",
+    "title": "Policy Agnostic RL: Offline RL and Online RL Fine-Tuning of Any Class and Backbone",
+    "authors": [
+      "Max Sobol Mark",
+      "Tian Yi Gao",
+      "Georgia Gabriela Sampaio",
+      "Mohan Kumar Srirama",
+      "Archit Sharma",
+      "Chelsea Finn",
+      "Aviral Kumar"
+    ],
+    "institutions": [
+      "Carnegie Mellon University",
+      "Stanford University"
+    ],
+    "countries": [
+      "US"
+    ],
+    "abstract": "Recent advances in learning decision-making policies can largely be attributed to training expressive policy models, largely via imitation learning. While imitation learning discards non-expert data, reinforcement learning (RL) can still learn from suboptimal data. However, instantiating RL training of a new policy class often presents a different challenge: most deep RL machinery is co-developed with assumptions on the policy class and backbone, resulting in poor performance when the policy class changes. For instance, SAC utilizes a low-variance reparameterization policy gradient for Gaussian policies, but this is unstable for diffusion policies and intractable for autoregressive categorical policies. To address this issue, we develop an offline RL and online fine-tuning approach called policy-agnostic RL (PA-RL) that can effectively train multiple policy classes, with varying architectures and sizes. We build off the basic idea that a universal supervised learning loss can replace the policy improvement step in RL, as long as it is applied on \"optimized\" actions. To obtain these optimized actions, we first sample multiple actions from a base policy, and run global optimization (i.e., re-ranking multiple action samples using the Q-function) and local optimization (i.e., running gradient steps on an action sample) to maximize the critic on these candidates. PA-RL enables fine-tuning diffusion and transformer policies with either autoregressive tokens or continuous action outputs, at different sizes, entirely via actor-critic RL. Moreover, PA-RL improves the performance and sample-efficiency by up to 2 times compared to existing offline RL and online fine-tuning methods. We show the first result that successfully fine-tunes OpenVLA, a 7B generalist robot policy, autonomously with Cal-QL, an online RL fine-tuning algorithm, improving from 40% to 70% in the real world in 40 minutes.",
+    "published": "2024-12-09",
+    "updated": "2024-12-09",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2412.06685",
+    "url": "https://arxiv.org/abs/2412.06685",
+    "pdf": "https://arxiv.org/pdf/2412.06685",
+    "venue": "",
+    "language": "en",
+    "citations": 106,
+    "keywords": [
+      "offline reinforcement learning",
+      "online fine-tuning",
+      "diffusion policy",
+      "actor-critic",
+      "OpenVLA",
+      "robot policy learning",
+      "sample efficiency"
+    ],
+    "categories": [],
+    "id": "arxiv:2412.06685",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Policy Learning & Imitation > VLA & Action Models"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Diffusion / Flow",
+      "Transformer / ACT",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Diffusion",
+      "OpenVLA / pi0",
+      "Imitation"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "USA Research"
+    ],
+    "labs": [
+      "Stanford"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Decoupled Prioritized Resampling for Offline RL",
+    "authors": [
+      "Yang Yue",
+      "Bingyi Kang",
+      "Xiao Ma",
+      "Qisen Yang",
+      "Gao Ming Huang",
+      "Shiji Song",
+      "Shuicheng Yan"
+    ],
+    "institutions": [
+      "Tsinghua University"
+    ],
+    "countries": [
+      "CN"
+    ],
+    "abstract": "Offline reinforcement learning (RL) is challenged by the distributional shift problem. To tackle this issue, existing works mainly focus on designing sophisticated policy constraints between the learned policy and the behavior policy. However, these constraints are applied equally to well-performing and inferior actions through uniform sampling, which might negatively affect the learned policy. In this article, we propose offline decoupled prioritized resampling (ODPR), which designs specialized priority functions for the suboptimal policy constraint issue in offline RL and employs unique decoupled resampling for training stability. Through theoretical analysis, we show that the distinctive priority functions induce a provable improved behavior policy by modifying the distribution of the original behavior policy, and when constrained to this improved policy, a policy-constrained offline RL algorithm is likely to yield a better solution. We provide two practical implementations to balance computation and performance: one estimates priorities based on a fit value network [advantage-based ODPR (ODPR-A)] and the other utilizes trajectory returns [return-based ODPR (ODPR-R)] for quick computation. As a highly compatible plug-and-play component, ODPR is evaluated with five prevalent offline RL algorithms: behavior cloning (BC), twin delayed deep deterministic policy gradient + BC (TD3 + BC), OnestepRL, conservative Q-learning (CQL), and implicit Q-learning (IQL). Our experiments confirm that both ODPR-A and ODPR-R significantly improve performance across all baseline methods. Moreover, ODPR-A can be effective in some challenging settings, i.e., without trajectory information. Code and pretrained weights are available at https://github.com/yueyang130/ODPR.",
+    "published": "2024-11-21",
+    "updated": "2024-11-21",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2024.34883",
+    "url": "https://arxiv.org/abs/2024.34883",
+    "pdf": "https://arxiv.org/pdf/2306.05412",
+    "venue": "IEEE Transactions on Neural Networks and Learning Systems",
+    "language": "en",
+    "citations": 27,
+    "keywords": [
+      "offline reinforcement learning",
+      "distribution shift",
+      "policy constraints",
+      "priority function",
+      "training stability"
+    ],
+    "categories": [],
+    "id": "arxiv:2024.34883",
+    "added_at": "2026-12-03",
+    "code": "https://github.com/yueyang130/ODPR",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Policy Learning & Imitation > Action Chunking & BC"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Checkpoints",
+      "Imitation"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "China Research"
+    ],
+    "labs": [
+      "Tsinghua"
+    ]
+  },
+  {
+    "kind": "repo",
+    "title": "Farama-Foundation/D4RL",
+    "authors": [
+      "Farama-Foundation"
+    ],
+    "abstract": "A collection of reference environments for offline reinforcement learning",
+    "published": "2024-11-18",
+    "updated": "2024-11-18",
+    "source": "github",
+    "sources": [
+      "GitHub"
+    ],
+    "url": "https://github.com/Farama-Foundation/D4RL",
+    "code": "https://github.com/Farama-Foundation/D4RL",
+    "project": "",
+    "stars": 1712,
+    "language": "Python",
+    "keywords": [],
+    "categories": [
+      "Python"
+    ],
+    "id": "repo:farama-foundation/d4rl",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL"
+    ],
+    "tracks": [
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Reinforcement Learning"
+    ]
   },
   {
     "kind": "paper",
@@ -49510,12 +50819,22 @@
     "kind": "paper",
     "title": "NoMaD: Goal Masked Diffusion Policies for Navigation and Exploration",
     "authors": [
-      "Homanga Bharadhwaj",
-      "Jay Vakil",
-      "Mohit Kumar Sharma",
-      "Abhinav Kumar Gupta",
-      "Shubham Tulsiani",
-      "Vikas Kumar"
+      "Montserrat Gonzalez Arenas",
+      "Ted G. Xiao",
+      "Sumeet Singh",
+      "Vidhi Jain",
+      "Allen Z. Ren",
+      "Quan Vuong",
+      "Jake Varley",
+      "Alexander Herzog",
+      "Isabel Maria Pereira Leal",
+      "Sean Kirmani",
+      "Mario Prats",
+      "Dorsa Sadigh",
+      "Vikas Sindhwani",
+      "Kanishka Rao",
+      "Jacky Liang",
+      "Andy Zeng"
     ],
     "abstract": "Robotic learning for navigation in unfamiliar environments needs to provide policies for both task-oriented navigation (i.e., reaching a goal that the robot has located), and task-agnostic exploration (i.e., searching for a goal in a novel setting). Typically, these roles are handled by separate models, for example by using subgoal proposals, planning, or separate navigation strategies. In this paper, we describe how we can train a single unified diffusion policy to handle both goal-directed navigation and goal-agnostic exploration, with the latter providing the ability to search novel environments, and the former providing the ability to reach a user-specified goal once it has been located. We show that this unified policy results in better overall performance when navigating to visually indicated goals in novel environments, as compared to approaches that use subgoal proposals from generative models, or prior methods based on latent variable models. We instantiate our method by using a large-scale Transformer-based policy trained on data from multiple ground robots, with a diffusion model decoder to flexibly handle both goal-conditioned and goal-agnostic navigation. Our experiments, conducted on a real-world mobile robot platform, show effective navigation in unseen environments in comparison with five alternative methods, and demonstrate significant improvements in performance and lower collision rates, despite utilizing smaller models than state-of-the-art approaches.",
     "published": "2024-05-13",
@@ -49544,19 +50863,36 @@
       "sample efficiency",
       "multimodal dataset",
       "kitchen scene",
-      "generalization"
+      "generalization",
+      "large language models",
+      "robot planning",
+      "embodied agents",
+      "fault recovery",
+      "natural language commands",
+      "Boston Dynamics Spot",
+      "embodied reasoning",
+      "state tracking",
+      "long-horizon planning",
+      "intelligent robots",
+      "code generation",
+      "prompting",
+      "zero-shot learning",
+      "human feedback",
+      "chain-of-thought prompting",
+      "mobile manipulators"
     ],
     "categories": [],
     "id": "arxiv:7147.2024",
     "added_at": "2026-12-02",
     "areas": [
       "Policy Learning & Imitation",
-      "Data, Benchmarks & Systems"
+      "Data, Benchmarks & Systems",
+      "Foundation Models & Reasoning"
     ],
     "topics": [
       "Policy Learning & Imitation > Diffusion & Flow Policies",
       "Data, Benchmarks & Systems > Datasets & Scaling",
-      "Policy Learning & Imitation > Action Chunking & BC"
+      "Foundation Models & Reasoning > Memory & Long-Horizon"
     ],
     "methods": [
       "Diffusion / Flow",
@@ -49565,13 +50901,18 @@
     "tags": [
       "Diffusion",
       "Dataset",
-      "Manipulation"
+      "Long-Horizon",
+      "Manipulation",
+      "Mobile",
+      "Reasoning"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
+      "Physical AI",
       "AI and ML",
       "Robotics"
     ],
@@ -50074,12 +51415,13 @@
     "added_at": "2026-12-02",
     "areas": [
       "Data, Benchmarks & Systems",
-      "Foundation Models & Reasoning"
+      "Foundation Models & Reasoning",
+      "RL, Control & Locomotion"
     ],
     "topics": [
       "Data, Benchmarks & Systems > Benchmarks & Evaluation",
-      "Foundation Models & Reasoning > Multimodal Agents & Tools",
-      "Foundation Models & Reasoning > Post-Training & Alignment"
+      "Foundation Models & Reasoning > Post-Training & Alignment",
+      "RL, Control & Locomotion > Reinforcement Learning"
     ],
     "methods": [
       "Reinforcement Learning"
@@ -50816,7 +52158,7 @@
       "Balakumar Sundaralingam",
       "Yashraj Narang"
     ],
-    "abstract": "Recent work has demonstrated the ability of deep reinforcement learning (RL) algorithms to learn complex robotic behaviours in simulation, including in the domain of multi-fingered manipulation. However, such models can be challenging to transfer to the real world due to the gap between simulation and reality. In this paper, we present our techniques to train a) a policy that can perform robust dexterous manipulation on an anthropomorphic robot hand and b) a robust pose estimator suitable for providing reliable real-time information on the state of the object being manipulated. Our policies are trained to adapt to a wide range of conditions in simulation. Consequently, our vision-based policies significantly outperform the best vision policies in the literature on the same reorientation task and are competitive with policies that are given privileged state information via motion capture systems. Our work reaffirms the possibilities of sim-to-real transfer for dexterous manipulation in diverse kinds of hardware and simulator setups, and in our case, with the Allegro Hand and Isaac Gym GPU-based simulation. Furthermore, it opens up possibilities for researchers to achieve such results with commonly-available, affordable robot hands and cameras. Videos of the resulting policy and supplementary information, including experiments and demos, can be found on the website.",
+    "abstract": "Large language models (LLMs) trained on code-completion have been shown to be capable of synthesizing simple Python programs from docstrings [1]. We find that these code-writing LLMs can be re-purposed to write robot policy code, given natural language commands. Specifically, policy code can express functions or feedback loops that process perception outputs (e.g., from object detectors [2], [3]) and parameterize control primitive APIs. When provided as input several example language commands (formatted as comments) followed by corresponding policy code (via few-shot prompting), LLMs can take in new commands and autonomously re-compose API calls to generate new policy code respectively. By chaining classic logic structures and referencing third-party libraries (e.g., NumPy, Shapely) to perform arithmetic, LLMs used in this way can write robot policies that (i) exhibit spatial-geometric reasoning, (ii) generalize to new instructions, and (iii) prescribe precise values (e.g., velocities) to ambiguous descriptions (‘faster’) depending on context (i.e., behavioral commonsense). This paper presents Code as Policies: a robot-centric formulation of language model generated programs (LMPs) that can represent reactive policies (e.g., impedance controllers), as well as waypoint-based policies (vision-based pick and place, trajectory-based control), demonstrated across multiple real robot platforms. Central to our approach is prompting hierarchical code-gen (recursively defining undefined functions), which can write more complex code and also improves state-of-the-art to solve 39.8% of problems on the HumanEval [1] benchmark. Code and videos are available at https://code-as-policies.github.io",
     "published": "2023-05-29",
     "updated": "2023-05-29",
     "source": "openalex",
@@ -50837,7 +52179,15 @@
       "deep reinforcement learning",
       "object pose estimation",
       "object reorientation",
-      "Allegro hand"
+      "Allegro hand",
+      "large language models",
+      "code generation",
+      "robot policy",
+      "embodied control",
+      "natural language commands",
+      "few-shot prompting",
+      "trajectory-based control",
+      "impedance control"
     ],
     "categories": [],
     "id": "arxiv:8891.2023",
@@ -50853,6 +52203,7 @@
       "Simulation & World Models > Sim-to-Real Transfer"
     ],
     "methods": [
+      "Tactile / Force",
       "Reinforcement Learning",
       "Sim-to-Real"
     ],
@@ -50861,14 +52212,18 @@
       "Dexterous",
       "RL",
       "Sim2Real",
-      "Isaac Lab"
+      "Benchmark",
+      "Embodied Agent"
     ],
     "tracks": [
       "Robot Learning & Embodied AI",
-      "RL, Control & Simulation"
+      "Foundation Models & VLMs",
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "Physical AI",
+      "AI and ML",
       "Robotics",
       "Reinforcement Learning"
     ],
@@ -50944,6 +52299,497 @@
     ],
     "regions": [
       "USA Research"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Improving TD3-BC: Relaxed Policy Constraint for Offline Learning and Stable Online Fine-Tuning",
+    "authors": [
+      "Alex Beeson",
+      "Giovanni Montana"
+    ],
+    "institutions": [
+      "University of Warwick",
+      "The Alan Turing Institute"
+    ],
+    "countries": [
+      "GB"
+    ],
+    "abstract": "The ability to discover optimal behaviour from fixed data sets has the potential to transfer the successes of reinforcement learning (RL) to domains where data collection is acutely problematic. In this offline setting, a key challenge is overcoming overestimation bias for actions not present in data which, without the ability to correct for via interaction with the environment, can propagate and compound during training, leading to highly sub-optimal policies. One simple method to reduce this bias is to introduce a policy constraint via behavioural cloning (BC), which encourages agents to pick actions closer to the source data. By finding the right balance between RL and BC such approaches have been shown to be surprisingly effective while requiring minimal changes to the underlying algorithms they are based on. To date this balance has been held constant, but in this work we explore the idea of tipping this balance towards RL following initial training. Using TD3-BC, we demonstrate that by continuing to train a policy offline while reducing the influence of the BC component we can produce refined policies that outperform the original baseline, as well as match or exceed the performance of more complex alternatives. Furthermore, we demonstrate such an approach can be used for stable online fine-tuning, allowing policies to be safely improved during deployment.",
+    "published": "2022-11-21",
+    "updated": "2022-11-21",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2211.11802",
+    "url": "https://arxiv.org/abs/2211.11802",
+    "pdf": "https://arxiv.org/pdf/2211.11802",
+    "venue": "",
+    "language": "en",
+    "citations": 42,
+    "keywords": [
+      "offline reinforcement learning",
+      "behavior cloning",
+      "overestimation bias",
+      "online fine-tuning",
+      "TD3"
+    ],
+    "categories": [],
+    "id": "arxiv:2211.11802",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Policy Learning & Imitation > Action Chunking & BC",
+      "RL, Control & Locomotion > Offline & Safe RL"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "RL",
+      "Imitation",
+      "Offline RL"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "Europe Research"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Pre-Training for Robots: Offline RL Enables Learning New Tasks from a Handful of Trials",
+    "authors": [
+      "Aviral Kumar",
+      "Anikait Singh",
+      "Frederik Ebert",
+      "Mitsuhiko Nakamoto",
+      "Yanlai Yang",
+      "Chelsea Finn",
+      "Sergey Levine"
+    ],
+    "institutions": [
+      "University of California, Berkeley",
+      "New York University",
+      "Stanford University"
+    ],
+    "countries": [
+      "US"
+    ],
+    "abstract": "Progress in deep learning highlights the tremendous potential of utilizing diverse robotic datasets for attaining effective generalization and makes it enticing to consider leveraging broad datasets for attaining robust generalization in robotic learning as well. However, in practice, we often want to learn a new skill in a new environment that is unlikely to be contained in the prior data. Therefore we ask: how can we leverage existing diverse offline datasets in combination with small amounts of task-specific data to solve new tasks, while still enjoying the generalization benefits of training on large amounts of data? In this paper, we demonstrate that end-to-end offline RL can be an effective approach for doing this, without the need for any representation learning or vision-based pre-training. We present pre-training for robots (PTR), a framework based on offline RL that attempts to effectively learn new tasks by combining pre-training on existing robotic datasets with rapid fine-tuning on a new task, with as few as 10 demonstrations. PTR utilizes an existing offline RL method, conservative Q-learning (CQL), but extends it to include several crucial design decisions that enable PTR to actually work and outperform a variety of prior methods. To our knowledge, PTR is the first RL method that succeeds at learning new tasks in a new domain on a real WidowX robot with as few as 10 task demonstrations, by effectively leveraging an existing dataset of diverse multi-task robot data collected in a variety of toy kitchens. We also demonstrate that PTR can enable effective autonomous fine-tuning and improvement in a handful of trials, without needing any demonstrations. An accompanying overview video can be found in the supplementary material and at thi URL: https://sites.google.com/view/ptr-final/",
+    "published": "2022-10-11",
+    "updated": "2022-10-11",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2210.05178",
+    "url": "https://arxiv.org/abs/2210.05178",
+    "pdf": "https://arxiv.org/pdf/2210.05178",
+    "venue": "",
+    "language": "en",
+    "citations": 72,
+    "keywords": [
+      "offline reinforcement learning",
+      "fine-tuning",
+      "conservative Q-learning",
+      "domain generalization"
+    ],
+    "categories": [],
+    "id": "arxiv:2210.05178",
+    "added_at": "2026-12-03",
+    "project": "https://sites.google.com/view/ptr-final/",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Data, Benchmarks & Systems > Datasets & Scaling"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "Dataset"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Robotics",
+      "Reinforcement Learning"
+    ],
+    "regions": [
+      "USA Research"
+    ],
+    "labs": [
+      "Stanford"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+    "authors": [
+      "Shunyu Yao",
+      "Jeffrey Zhao",
+      "Dian Yu",
+      "Nan Du",
+      "Izhak Shafran",
+      "Karthik Narasimhan",
+      "Yuan Cao"
+    ],
+    "abstract": "While large language models (LLMs) have demonstrated impressive capabilities across tasks in language understanding and interactive decision making, their abilities for reasoning (e.g. chain-of-thought prompting) and acting (e.g. action plan generation) have primarily been studied as separate topics. In this paper, we explore the use of LLMs to generate both reasoning traces and task-specific actions in an interleaved manner, allowing for greater synergy between the two: reasoning traces help the model induce, track, and update action plans as well as handle exceptions, while actions allow it to interface with external sources, such as knowledge bases or environments, to gather additional information. We apply our approach, named ReAct, to a diverse set of language and decision making tasks and demonstrate its effectiveness over state-of-the-art baselines, as well as improved human interpretability and trustworthiness over methods without reasoning or acting components. Concretely, on question answering (HotpotQA) and fact verification (Fever), ReAct overcomes issues of hallucination and error propagation prevalent in chain-of-thought reasoning by interacting with a simple Wikipedia API, and generates human-like task-solving trajectories that are more interpretable than baselines without reasoning traces. On two interactive decision making benchmarks (ALFWorld and WebShop), ReAct outperforms imitation and reinforcement learning methods by an absolute success rate of 34% and 10% respectively, while being prompted with only one or two in-context examples. Project site with code: https://react-lm.github.io",
+    "published": "2022-10-06",
+    "updated": "2023-05-01",
+    "source": "manual",
+    "sources": [
+      "HF Daily",
+      "arXiv",
+      "Conference / Index",
+      "Manual"
+    ],
+    "arxiv_id": "2210.03629",
+    "url": "https://arxiv.org/abs/2210.03629",
+    "pdf": "https://arxiv.org/pdf/2210.03629",
+    "hf_url": "https://huggingface.co/papers/2210.03629",
+    "project": "https://react-lm.github.io",
+    "code": "",
+    "upvotes": 38,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2210.03629",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Data, Benchmarks & Systems",
+      "RL, Control & Locomotion"
+    ],
+    "topics": [
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Reinforcement Learning"
+    ],
+    "tags": [
+      "Reasoning",
+      "RL"
+    ],
+    "tracks": [
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
+    ],
+    "venue": "International Conference on Learning Representations",
+    "language": "en",
+    "citations": 15000,
+    "keywords": [
+      "React",
+      "large language models",
+      "chain-of-thought prompting",
+      "reasoning traces",
+      "interactive decision making",
+      "question answering",
+      "fact-checking",
+      "hallucinations"
+    ],
+    "institutions": [
+      "Princeton University",
+      "Google (United States)"
+    ],
+    "countries": [
+      "US"
+    ],
+    "regions": [
+      "USA Research"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Code as Policies: Language Model Programs for Embodied Control",
+    "authors": [
+      "Jacky Liang",
+      "Wenlong Huang",
+      "Fei Xia",
+      "Peng Xu",
+      "Karol Hausman",
+      "Brian Ichter",
+      "Pete Florence",
+      "Andy Zeng"
+    ],
+    "abstract": "Large language models (LLMs) trained on code completion have been shown to be capable of synthesizing simple Python programs from docstrings [1]. We find that these code-writing LLMs can be re-purposed to write robot policy code, given natural language commands. Specifically, policy code can express functions or feedback loops that process perception outputs (e.g.,from object detectors [2], [3]) and parameterize control primitive APIs. When provided as input several example language commands (formatted as comments) followed by corresponding policy code (via few-shot prompting), LLMs can take in new commands and autonomously re-compose API calls to generate new policy code respectively. By chaining classic logic structures and referencing third-party libraries (e.g., NumPy, Shapely) to perform arithmetic, LLMs used in this way can write robot policies that (i) exhibit spatial-geometric reasoning, (ii) generalize to new instructions, and (iii) prescribe precise values (e.g., velocities) to ambiguous descriptions (\"faster\") depending on context (i.e., behavioral commonsense). This paper presents code as policies: a robot-centric formulation of language model generated programs (LMPs) that can represent reactive policies (e.g., impedance controllers), as well as waypoint-based policies (vision-based pick and place, trajectory-based control), demonstrated across multiple real robot platforms. Central to our approach is prompting hierarchical code-gen (recursively defining undefined functions), which can write more complex code and also improves state-of-the-art to solve 39.8% of problems on the HumanEval [1] benchmark. Code and videos are available at https://code-as-policies.github.io",
+    "published": "2022-09-16",
+    "updated": "2022-09-16",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2209.07753",
+    "url": "https://arxiv.org/abs/2209.07753",
+    "pdf": "https://arxiv.org/pdf/2209.07753",
+    "hf_url": "https://huggingface.co/papers/2209.07753",
+    "project": "https://code-as-policies.github.io",
+    "code": "",
+    "upvotes": 1,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2209.07753",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Foundation Models & Reasoning",
+      "Data, Benchmarks & Systems",
+      "Manipulation & Dexterity"
+    ],
+    "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Manipulation & Dexterity > Grasping & Pick-and-Place"
+    ],
+    "methods": [
+      "Tactile / Force"
+    ],
+    "tags": [
+      "Embodied Agent",
+      "Benchmark",
+      "Long-Horizon",
+      "Reasoning"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+    "authors": [
+      "Wenlong Huang",
+      "Fei Xia",
+      "Ted Xiao",
+      "Harris Chan",
+      "Jacky Liang",
+      "Pete Florence",
+      "Andy Zeng",
+      "Jonathan Tompson",
+      "Igor Mordatch",
+      "Yevgen Chebotar",
+      "Pierre Sermanet",
+      "Noah Brown",
+      "Tomas Jackson",
+      "Linda Luu",
+      "Sergey Levine",
+      "Karol Hausman",
+      "Brian Ichter"
+    ],
+    "abstract": "Recent works have shown how the reasoning capabilities of Large Language Models (LLMs) can be applied to domains beyond natural language processing, such as planning and interaction for robots. These embodied problems require an agent to understand many semantic aspects of the world: the repertoire of skills available, how these skills influence the world, and how changes to the world map back to the language. LLMs planning in embodied environments need to consider not just what skills to do, but also how and when to do them - answers that change over time in response to the agent's own choices. In this work, we investigate to what extent LLMs used in such embodied contexts can reason over sources of feedback provided through natural language, without any additional training. We propose that by leveraging environment feedback, LLMs are able to form an inner monologue that allows them to more richly process and plan in robotic control scenarios. We investigate a variety of sources of feedback, such as success detection, scene description, and human interaction. We find that closed-loop language feedback significantly improves high-level instruction completion on three domains, including simulated and real table top rearrangement tasks and long-horizon mobile manipulation tasks in a kitchen environment in the real world.",
+    "published": "2022-07-12",
+    "updated": "2022-07-12",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2207.05608",
+    "url": "https://arxiv.org/abs/2207.05608",
+    "pdf": "https://arxiv.org/pdf/2207.05608",
+    "hf_url": "https://huggingface.co/papers/2207.05608",
+    "project": "",
+    "code": "",
+    "upvotes": 0,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2207.05608",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Foundation Models & Reasoning",
+      "Manipulation & Dexterity"
+    ],
+    "topics": [
+      "Foundation Models & Reasoning > Multimodal Agents & Tools",
+      "Foundation Models & Reasoning > Memory & Long-Horizon",
+      "Manipulation & Dexterity > Mobile Manipulation"
+    ],
+    "methods": [],
+    "tags": [
+      "Embodied Agent",
+      "Reasoning",
+      "Long-Horizon",
+      "Manipulation",
+      "Mobile"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs",
+      "Agentic AI & Robotic Agents"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Prompting Decision Transformer for Few-Shot Policy Generalization",
+    "authors": [
+      "Mengdi Xu",
+      "Yikang Shen",
+      "Shun Zhang",
+      "Yuchen Lu",
+      "Ding Xuan Zhao",
+      "Joshua B. Tenenbaum",
+      "Chuang Gan"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "Humans can leverage prior experience and learn novel tasks from a handful of demonstrations. In contrast to offline meta-reinforcement learning, which aims to achieve quick adaptation through better algorithm design, we investigate the effect of architecture inductive bias on the few-shot learning capability. We propose a Prompt-based Decision Transformer (Prompt-DT), which leverages the sequential modeling ability of the Transformer architecture and the prompt framework to achieve few-shot adaptation in offline RL. We design the trajectory prompt, which contains segments of the few-shot demonstrations, and encodes task-specific information to guide policy generation. Our experiments in five MuJoCo control benchmarks show that Prompt-DT is a strong few-shot learner without any extra finetuning on unseen target tasks. Prompt-DT outperforms its variants and strong meta offline RL baselines by a large margin with a trajectory prompt containing only a few timesteps. Prompt-DT is also robust to prompt length changes and can generalize to out-of-distribution (OOD) environments.",
+    "published": "2022-06-28",
+    "updated": "2022-06-28",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2206.13499",
+    "url": "https://arxiv.org/abs/2206.13499",
+    "pdf": "https://proceedings.mlr.press/v162/xu22g/xu22g.pdf",
+    "venue": "International Conference on Machine Learning",
+    "language": "en",
+    "citations": 225,
+    "keywords": [
+      "decision transformer",
+      "few-shot learning",
+      "policy generalization",
+      "prompt learning",
+      "offline reinforcement learning",
+      "meta-reinforcement learning",
+      "inductive bias",
+      "transformer models"
+    ],
+    "categories": [],
+    "id": "arxiv:2206.13499",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Policy Learning & Imitation > Action Chunking & BC"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Transformer / ACT",
+      "Imitation / BC"
+    ],
+    "tags": [
+      "Offline RL",
+      "RL",
+      "MuJoCo"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics",
+      "Reinforcement Learning"
+    ]
+  },
+  {
+    "kind": "paper",
+    "title": "Online Decision Transformer",
+    "authors": [
+      "Qinqing Zheng",
+      "Amy Zhang",
+      "Aditya Grover"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "Recent work has shown that offline reinforcement learning (RL) can be formulated as a sequence modeling problem (Chen et al., 2021; Janner et al., 2021) and solved via approaches similar to large-scale language modeling. However, any practical instantiation of RL also involves an online component, where policies pretrained on passive offline datasets are finetuned via taskspecific interactions with the environment. We propose Online Decision Transformers (ODT), an RL algorithm based on sequence modeling that blends offline pretraining with online finetuning in a unified framework. Our framework uses sequence-level entropy regularizers in conjunction with autoregressive modeling objectives for sample-efficient exploration and finetuning. Empirically, we show that ODT is competitive with the state-of-the-art in absolute performance on the D4RL benchmark but shows much more significant gains during the finetuning procedure.",
+    "published": "2022-06-28",
+    "updated": "2022-06-28",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index",
+      "arXiv"
+    ],
+    "arxiv_id": "2202.05607",
+    "url": "https://arxiv.org/abs/2202.05607",
+    "pdf": "https://proceedings.mlr.press/v162/zheng22c/zheng22c.pdf",
+    "venue": "International Conference on Machine Learning",
+    "language": "en",
+    "citations": 135,
+    "keywords": [
+      "offline reinforcement learning",
+      "sequence modeling",
+      "entropy regularization",
+      "autoregressive models",
+      "D4RL benchmark"
+    ],
+    "categories": [],
+    "id": "arxiv:2202.05607",
+    "added_at": "2026-12-03",
+    "areas": [
+      "RL, Control & Locomotion",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "RL, Control & Locomotion > Offline & Safe RL",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "RL, Control & Locomotion > Reinforcement Learning"
+    ],
+    "methods": [
+      "Reinforcement Learning",
+      "Transformer / ACT"
+    ],
+    "tags": [
+      "Offline RL",
+      "Benchmark",
+      "RL"
+    ],
+    "tracks": [
+      "Foundation Models & VLMs",
+      "RL, Control & Simulation"
+    ],
+    "domains": [
+      "AI and ML",
+      "Reinforcement Learning"
     ]
   },
   {
@@ -51297,19 +53143,24 @@
     "added_at": "2026-12-02",
     "code": "https://github.com/marlbenchmark/on-policy}",
     "areas": [
-      "RL, Control & Locomotion"
+      "RL, Control & Locomotion",
+      "Foundation Models & Reasoning"
     ],
     "topics": [
-      "RL, Control & Locomotion > Reinforcement Learning"
+      "RL, Control & Locomotion > Reinforcement Learning",
+      "Foundation Models & Reasoning > Multimodal Agents & Tools"
     ],
     "methods": [
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic / Multi-Agent"
     ],
     "tags": [
-      "RL"
+      "RL",
+      "Agentic AI"
     ],
     "tracks": [
-      "RL, Control & Simulation"
+      "RL, Control & Simulation",
+      "Agentic AI & Robotic Agents"
     ],
     "domains": [
       "AI and ML",

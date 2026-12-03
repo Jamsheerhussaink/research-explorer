@@ -66,13 +66,19 @@ export const RESEARCH_STREAMS: ResearchStream[] = [
     id: "rl",
     group: "focus",
     title: "Reinforcement Learning",
-    subtitle: "PPO · SAC · Offline RL · Model-based RL",
+    subtitle: "PPO · SAC · Offline RL (CQL, IQL, Decision Transformer) · Model-based RL",
   },
   {
     id: "vla",
     group: "focus",
     title: "VLA & Foundation Models",
     subtitle: "RDT · X-VLA · OpenVLA · π0 · newer models",
+  },
+  {
+    id: "agentic",
+    group: "focus",
+    title: "Agentic AI & Robotics",
+    subtitle: "Multi-agent workflows · Tool use · ReAct · SayCan · Voyager · Embodied agents",
   },
   {
     id: "sim",
@@ -136,7 +142,13 @@ export function matchesStream(item: ResearchItem, streamId: string): boolean {
       return (
         domains.includes("Reinforcement Learning") ||
         methods.includes("Reinforcement Learning") ||
-        /\b(ppo|sac|td3|grpo|offline rl|model[- ]based rl|reinforcement learning|actor[- ]critic)\b/i.test(blob)
+        /\b(ppo|sac|td3|grpo|offline rl|offline reinforcement|model[- ]based rl|reinforcement learning|actor[- ]critic|conservative q[- ]learning|cql|implicit q[- ]learning|iql|decision transformer|cal[- ]ql|d4rl|d3rlpy)\b/i.test(blob)
+      );
+    case "agentic":
+      return (
+        methods.includes("Agentic / Multi-Agent") ||
+        tags.some((t) => t === "Agentic AI" || t === "Embodied Agent") ||
+        /\b(agentic|ai agents?|autonomous agents?|multi[- ]?agent|embodied agents?|robot(?:ic)? agents?|tool[- ]use|function calling|code as policies|saycan|voxposer|tidybot|voyager|inner monologue|reflexion|autogen|langgraph)\b/i.test(blob)
       );
     case "vla":
       return (

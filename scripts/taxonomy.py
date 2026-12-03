@@ -71,8 +71,11 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
             r"\blqr\b", r"\btrajectory optimization\b", r"\bdifferential dynamic\b",
         ],
         "Offline & Safe RL": [
-            r"\boffline rl\b", r"\boffline reinforcement\b", r"\bcontrol barrier\b",
-            r"\bsafe rl\b", r"\bconstrained rl\b", r"\bresidual polic",
+            r"\boffline rl\b", r"\boffline reinforcement\b", r"\boffline[- ]to[- ]online\b",
+            r"\bconservative q[- ]learning\b", r"\bcql\b", r"\bimplicit q[- ]learning\b", r"\biql\b",
+            r"\bdecision transformer\b", r"\btd3\+bc\b", r"\bcal[- ]ql\b", r"\bawac\b",
+            r"\bd4rl\b", r"\bd3rlpy\b", r"\bcontrol barrier\b", r"\bsafe rl\b",
+            r"\bconstrained rl\b", r"\bresidual polic",
         ],
     },
     "Simulation & World Models": {
@@ -104,8 +107,11 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
             r"\bmultimodal llm\b", r"\b3d[- ]?llm\b", r"\baffordance\b",
         ],
         "Multimodal Agents & Tools": [
-            r"\bmultimodal agent\b", r"\bembodied agent\b", r"\btool use\b",
-            r"\bcomputer use\b", r"\bgui agent\b", r"\bcode generation\b",
+            r"\bagentic\b", r"\bai agents?\b", r"\bautonomous agents?\b", r"\bmulti[- ]?agent\b",
+            r"\bmultimodal agent\b", r"\bembodied agent\b", r"\brobot(?:ic)? agent\b",
+            r"\btool[- ]use\b", r"\bfunction calling\b", r"\bcomputer use\b", r"\bgui agent\b",
+            r"\bcode as polic", r"\bsaycan\b", r"\bvoxposer\b", r"\btidybot\b",
+            r"\binner monologue\b", r"\bvoyager\b", r"\breflexion\b", r"\bautogen\b", r"\blanggraph\b",
         ],
         "Post-Training & Alignment": [
             r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b", r"\bpost[- ]training\b",
@@ -149,7 +155,12 @@ METHODS: dict[str, list[str]] = {
         r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bvlm\b", r"\bvision[- ]language\b", r"\bmultimodal llm\b",
     ],
     "Reinforcement Learning": [
-        r"\breinforcement learning\b", r"\bppo\b", r"\bgrpo\b", r"\bsac\b", r"\btd3\b", r"\brlhf\b", r"\boffline rl\b",
+        r"\breinforcement learning\b", r"\bppo\b", r"\bgrpo\b", r"\bsac\b", r"\btd3\b", r"\brlhf\b",
+        r"\boffline rl\b", r"\bcql\b", r"\biql\b", r"\bdecision transformer\b", r"\bcal[- ]ql\b",
+    ],
+    "Agentic / Multi-Agent": [
+        r"\bagentic\b", r"\bai agents?\b", r"\bautonomous agent\b", r"\bembodied agent\b",
+        r"\bmulti[- ]?agent\b", r"\btool[- ]use\b", r"\bfunction calling\b", r"\bsaycan\b", r"\bvoxposer\b",
     ],
     "Imitation / BC": [
         r"\bimitation learning\b", r"\bbehavior cloning\b", r"\bbehaviour cloning\b", r"\bdemonstrations?\b", r"\bteleoperat",
@@ -203,7 +214,19 @@ TAG_RULES: dict[str, list[str]] = {
     "Reproduction": [r"\breproduc", r"\bofficial implementation\b", r"\breference implementation\b"],
     "Benchmark": [r"\bbenchmark\b", r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b"],
     "Vision Robotics": [r"\brgb[- ]?d\b", r"\bvisual servoing\b", r"\b3d perception\b"],
-    "Offline RL": [r"\boffline rl\b", r"\boffline reinforcement\b"],
+    "Offline RL": [
+        r"\boffline rl\b", r"\boffline reinforcement\b", r"\bcql\b", r"\bconservative q[- ]learning\b",
+        r"\biql\b", r"\bimplicit q[- ]learning\b", r"\bdecision transformer\b", r"\btd3\+bc\b",
+        r"\bcal[- ]ql\b", r"\bawac\b", r"\bd4rl\b", r"\bd3rlpy\b", r"\boffline[- ]to[- ]online\b",
+    ],
+    "Agentic AI": [
+        r"\bagentic\b", r"\bai agents?\b", r"\bautonomous agents?\b", r"\bmulti[- ]?agent\b",
+        r"\btool[- ]use\b", r"\bfunction calling\b", r"\breflexion\b", r"\bautogen\b", r"\blanggraph\b",
+    ],
+    "Embodied Agent": [
+        r"\bembodied agent\b", r"\brobot(?:ic)? agent\b", r"\bagentic robotics\b",
+        r"\bcode as polic", r"\bsaycan\b", r"\bvoxposer\b", r"\btidybot\b", r"\binner monologue\b", r"\bvoyager\b",
+    ],
     "Model-Based RL": [r"\bmodel[- ]based rl\b", r"\bmodel[- ]based reinforcement\b"],
     "Long-Horizon": [r"\blong[- ]horizon\b", r"\bhierarchical\b"],
     "Memory": [r"\bmemory\b"],
@@ -274,6 +297,8 @@ PHYSICAL_AI_PATTERNS: list[str] = [
     r"\bvisuomotor\b", r"\baction[- ]conditioned\b", r"\bopenvla\b", r"\brt-2\b",
     r"\brdt[- ]?1b\b", r"\bx-?vla\b", r"\bopenpi\b", r"\bpi0\b", r"\bπ_?0\b", r"\bgr00t\b",
     r"\bwhole[- ]body\b", r"\bteleoperat", r"\brobobrain\b", r"\bemu3\b",
+    r"\bembodied agent\b", r"\brobot(?:ic)? agent\b", r"\bagentic robotics\b",
+    r"\bcode as polic", r"\bsaycan\b", r"\bvoxposer\b", r"\btidybot\b", r"\binner monologue\b",
 ]
 
 REGIONAL_LAB_RULES: list[tuple[str, str, list[str]]] = [
