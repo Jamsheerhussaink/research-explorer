@@ -170,7 +170,7 @@ export function DashboardHub({
               domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
             )}
           >
-            <span>All Domains</span>
+            <span>All categories</span>
             <span className="hb-mono text-[11px] opacity-75">{allItems.length}</span>
           </button>
           {DOMAIN_OPTIONS.map((d) => {

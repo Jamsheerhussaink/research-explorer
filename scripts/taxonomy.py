@@ -488,15 +488,25 @@ ROBOTICS_DOMAIN_PATTERNS: list[str] = [
 RL_DOMAIN_PATTERNS: list[str] = [
     r"\breinforcement learning\b", r"\bppo\b", r"\bproximal policy optimization\b",
     r"\bsac\b", r"\bsoft actor[- ]critic\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b",
-    r"\boffline rl\b", r"\bsafe rl\b", r"\bactor[- ]critic\b", r"\bpolicy gradient\b",
-    r"\bq[- ]learning\b", r"\bdqn\b", r"\bdreamer\b", r"\breward\b", r"\bpolicy optimization\b",
-    r"\bmarl\b", r"\bmulti[- ]agent\b",
+    r"\boffline rl\b", r"\boffline reinforcement\b", r"\bsafe rl\b", r"\bactor[- ]critic\b",
+    r"\bpolicy gradient\b", r"\bq[- ]learning\b", r"\bq[- ]chunking\b", r"\bdqn\b",
+    r"\bdreamer\b", r"\breward\b", r"\bpolicy optimization\b", r"\bmarl\b", r"\bmulti[- ]agent\b",
+    r"\bconrft\b", r"\bhil[- ]serl\b", r"\brlpd\b", r"\bcal[- ]ql\b", r"\biql\b", r"\bcql\b",
+]
+
+AGENTIC_DOMAIN_PATTERNS: list[str] = [
+    r"\bagentic\b", r"\bai agents?\b", r"\bautonomous agents?\b",
+    r"\bembodied agents?\b", r"\brobot(?:ic)? agents?\b", r"\bmulti[- ]?agent\b",
+    r"\bsaycan\b", r"\bvoxposer\b", r"\btidybot\b", r"\bvoyager\b", r"\breact\b",
+    r"\binner monologue\b", r"\breflexion\b", r"\blanggraph\b", r"\bautogen\b",
+    r"\bcode as polic", r"\btool[- ]use\b", r"\bfunction calling\b",
 ]
 
 
 def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str]) -> list[str]:
-    """Assign top-level categories: Physical AI, AI and ML, Robotics, Reinforcement Learning."""
+    """Assign top-level categories: Physical AI, AI and ML, Robotics, Reinforcement Learning, Agentic AI, Books."""
     cats = set(item.get("categories") or [])
+    is_book = (item.get("kind") or "").lower() == "book"
     is_physical_ai = any(re.search(pat, combined, re.I) for pat in PHYSICAL_AI_PATTERNS)
     is_ai_ml = (
         bool(cats & {"cs.AI", "cs.LG", "cs.CL", "cs.CV"})
@@ -509,6 +519,10 @@ def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str
         or any(re.search(pat, combined, re.I) for pat in ROBOTICS_DOMAIN_PATTERNS)
     )
     is_rl = any(re.search(pat, combined, re.I) for pat in RL_DOMAIN_PATTERNS)
+    is_agentic = (
+        "Agentic AI & Robotic Agents" in matched_tracks
+        or any(re.search(pat, combined, re.I) for pat in AGENTIC_DOMAIN_PATTERNS)
+    )
 
     domains: list[str] = []
     if is_physical_ai:
@@ -519,6 +533,10 @@ def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str
         domains.append("Robotics")
     if is_rl:
         domains.append("Reinforcement Learning")
+    if is_agentic:
+        domains.append("Agentic AI")
+    if is_book:
+        domains.append("Books")
     if not domains:
         domains.append("AI and ML")
     return domains

@@ -28,6 +28,8 @@ export const DOMAIN_OPTIONS = [
   "AI and ML",
   "Robotics",
   "Reinforcement Learning",
+  "Agentic AI",
+  "Books",
 ] as const;
 
 export const ENTITY_OPTIONS = [
@@ -262,13 +264,57 @@ export function expandSearchWords(query: string, vocab: Map<string, Set<string>>
 
 export function getHighlightTerms(queries: string[], vocab: Map<string, Set<string>>): string[] {
   const out: string[] = [];
-  for (const q of queries) {
-    if (!q.trim()) continue;
-    for (const variants of expandSearchWords(q, vocab)) {
+  for (const rawQ of queries) {
+    const cleaned = rawQ
+      .replace(/-\"[^\"]+\"|-\S+/g, " ")
+      .replace(/\bOR\b|\|/g, " ")
+      .replace(/\"/g, " ")
+      .trim();
+    if (!cleaned) continue;
+    for (const variants of expandSearchWords(cleaned, vocab)) {
       for (const v of variants.slice(0, 4)) out.push(v);
     }
   }
   return [...new Set(out)];
+}
+
+export function matchesSmartQuery(query: string, haystack: string, vocab: Map<string, Set<string>>): boolean {
+  const trimmed = query.trim();
+  if (!trimmed) return true;
+  const branches = trimmed.split(/\s+(?:OR|\|)\s+|\s*\|\s*/i).map((b) => b.trim()).filter(Boolean);
+  if (!branches.length) return true;
+
+  return branches.some((branch) => {
+    const negPhrases: string[] = [];
+    const posPhrases: string[] = [];
+    const rest = branch.replace(/(-?)"([^"]+)"/g, (_m, neg, phrase) => {
+      const p = phrase.trim().toLowerCase();
+      if (p) (neg ? negPhrases : posPhrases).push(p);
+      return " ";
+    });
+
+    const negWords: string[] = [];
+    const posWords: string[] = [];
+    for (const tok of rest.split(/\s+/).filter(Boolean)) {
+      if (tok.startsWith("-") && tok.length > 1) negWords.push(tok.slice(1).toLowerCase());
+      else posWords.push(tok.toLowerCase());
+    }
+
+    for (const np of negPhrases) {
+      if (haystack.includes(np)) return false;
+    }
+    for (const nw of negWords) {
+      if (haystack.includes(nw)) return false;
+    }
+    for (const pp of posPhrases) {
+      if (!haystack.includes(pp)) return false;
+    }
+    if (posWords.length) {
+      const expanded = expandSearchWords(posWords.join(" "), vocab);
+      if (!expanded.every((variants) => variants.some((v) => haystack.includes(v)))) return false;
+    }
+    return true;
+  });
 }
 
 export function classifyClientItem(raw: ResearchItem, meta: MetaData): ResearchItem {
@@ -334,6 +380,12 @@ export function classifyClientItem(raw: ResearchItem, meta: MetaData): ResearchI
   if (/reinforcement|ppo|sac|grpo|rlhf|dpo|offline rl|actor-critic|dreamer|policy gradient|q-learning/.test(text)) {
     domains.push("Reinforcement Learning");
   }
+  if (/agentic|ai agent|autonomous agent|embodied agent|multi-agent|saycan|voxposer|react|langgraph|autogen|tool-use/.test(text)) {
+    domains.push("Agentic AI");
+  }
+  if ((raw.kind || "").toLowerCase() === "book") {
+    domains.push("Books");
+  }
   if (!domains.length) domains.push("AI and ML");
 
   return {
@@ -345,7 +397,11 @@ export function classifyClientItem(raw: ResearchItem, meta: MetaData): ResearchI
     frameworks: raw.frameworks?.length ? raw.frameworks : [],
     entity_type:
       raw.entity_type ||
-      (raw.kind === "repo" ? "Framework / Tool" : /benchmark|survey|study|analysis/i.test(raw.title || "") ? "Research Finding" : "Policy / Model"),
+      (raw.kind === "repo"
+        ? "Framework / Tool"
+        : raw.kind === "book" || /benchmark|survey|study|analysis/i.test(raw.title || "")
+          ? "Research Finding"
+          : "Policy / Model"),
     tracks: raw.tracks?.length ? raw.tracks : tracks,
     domains: raw.domains?.length ? raw.domains : domains,
     sources: raw.sources?.length ? raw.sources : ["Manual"],
@@ -437,7 +493,6 @@ export function filterAndSortItems(
 ): ResearchItem[] {
   const defaultYear = (meta.generated_date || "2026").slice(0, 4);
   const queries = [state.q, state.q2, state.q3].map((s) => s.trim()).filter(Boolean);
-  const expandedQueries = queries.map((q) => expandSearchWords(q, vocab));
 
   const out: ResearchItem[] = [];
   for (const item of allItems) {
@@ -490,9 +545,9 @@ export function filterAndSortItems(
       if (!state.tags.every((t) => itemTags.has(t))) continue;
     }
 
-    if (expandedQueries.length) {
+    if (queries.length) {
       const haystack = u.notes ? `${item._blob} ${u.notes.toLowerCase()}` : item._blob || "";
-      const hits = expandedQueries.map((wv) => wv.every((variants) => variants.some((v) => haystack.includes(v))));
+      const hits = queries.map((q) => matchesSmartQuery(q, haystack, vocab));
       const ok = state.mode === "or" ? hits.some(Boolean) : hits.every(Boolean);
       if (!ok) continue;
     }

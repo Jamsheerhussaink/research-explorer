@@ -1267,7 +1267,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -1465,7 +1466,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -2721,7 +2723,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [
@@ -2783,7 +2786,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -2848,7 +2852,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -2919,7 +2924,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -3030,7 +3036,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -3160,7 +3167,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -3216,7 +3224,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -3280,7 +3289,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -3476,7 +3486,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -3820,7 +3831,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -3878,7 +3890,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -3948,7 +3961,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -4083,7 +4097,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -4132,7 +4147,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -4267,7 +4283,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -4501,496 +4518,14 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
     ],
     "frameworks": [],
     "entity_type": "Policy / Model"
-  },
-  {
-    "kind": "paper",
-    "title": "Transforming Thoracic Surgery with Artificial Intelligence and Extended Reality",
-    "authors": [
-      "Quinten Jonathan Mank"
-    ],
-    "institutions": [],
-    "countries": [],
-    "abstract": "Anatomical lung resections, especially segmentectomies performed through VATS or RATS, require the surgeon to know the patient’s bronchovascular anatomy precisely. Conventional 2D CT leaves the surgeon to reconstruct this 3D anatomy mentally. Static preoperative imaging also fails to capture how the lung deforms during surgery. This thesis investigates how artificial intelligence (AI), 3D reconstruction, physics-based modelling and extended reality (XR) can support thoracic surgery across three phases: preoperative planning, intraoperative guidance and postoperative evaluation. Part I replaces a manual, open-source reconstruction workflow, which takes 1.5–2 hours per patient, with deep learning models (nnU-Net). These models segment pulmonary arteries and veins automatically in under 5 minutes, with Dice scores of 0.91–0.92. They also detect and measure thoracic lymph nodes automatically (Dice 0.74). In congenital lung abnormalities, viewing AI-generated models in virtual reality improved anatomical understanding and made lung-sparing segmentectomies possible. Part II introduces simulated reality: deformable 4D lung models built with AI and the finite element method (Pulmo-SR), which showed high anatomical accuracy and a latency of 0.23 seconds. This part also describes the first clinical use of AI-driven augmented reality in robotic lung surgery, with real-time instrument recognition. It then covers automated recognition of anatomical orientations in surgical video. Part III shows that postoperative AI-based 3D reconstruction found clinically relevant differences between the intended and the achieved resection in nearly one-third of segmentectomies planned on 2D imaging. This makes the method useful as an objective audit tool.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "openalex",
-    "sources": [
-      "Conference / Index"
-    ],
-    "arxiv_id": "",
-    "url": "https://pure.eur.nl/en/publications/e44c118b-490b-42d4-9eb1-7780645cd8fb",
-    "pdf": "",
-    "venue": "EUR Research Repository (Erasmus University Rotterdam)",
-    "language": "en",
-    "citations": 0,
-    "keywords": [
-      "thoracic surgery",
-      "lung segmentectomy",
-      "artificial intelligence",
-      "extended reality",
-      "virtual reality",
-      "augmented reality",
-      "finite element analysis",
-      "instrument identification"
-    ],
-    "categories": [],
-    "id": "openalex:8b162ec65f6b",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Data, Benchmarks & Systems",
-      "Manipulation & Dexterity"
-    ],
-    "topics": [
-      "Data, Benchmarks & Systems > Real-Time & Edge Deploy",
-      "Manipulation & Dexterity > Deformable & Articulated"
-    ],
-    "methods": [],
-    "tags": [],
-    "tracks": [
-      "Robot Learning & Embodied AI"
-    ],
-    "domains": [
-      "Physical AI",
-      "AI and ML",
-      "Robotics"
-    ],
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
-  },
-  {
-    "kind": "paper",
-    "title": "SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models",
-    "authors": [
-      "Lufang Chiang",
-      "Yu-Cheng Lin",
-      "Kang-Shuo Li",
-      "Chi-Pin Huang",
-      "Fu-En Yang",
-      "Yu-Chiang Frank Wang"
-    ],
-    "abstract": "Long-horizon memory-dependent manipulation requires Vision-Language-Action (VLA) models to remember past observations and executed actions. While existing methods attach a memory module to maintain visual history, adding more frames to their memory state increases computation and storage overhead without necessarily improving performance, and visual history alone does not record what the robot has done. In this paper, we propose SnapAct, an efficient VLA memory framework that achieves a lightweight and informative memory via visual-action tokens. SnapAct takes a snapshot as a visual anchor at each policy call, and trains a self-supervised action module to summarize the actions executed between these anchors into a token through reconstruction. These visual-action tokens enable memory-enhanced policy learning, turning the VLA into a history-aware policy conditioned on what it saw and did before. Extensive experiments on two long-horizon memory benchmarks demonstrate that SnapAct achieves strong performance with up to $12.8\\times$ less computation and $49\\times$ less storage than state-of-the-art memories. Its memory further helps the policy imitate demonstrated motions in an action-native manner, while each action token can be decoded back into robot actions, keeping every past moment retrievable.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "arxiv",
-    "sources": [
-      "arXiv",
-      "HF Daily"
-    ],
-    "arxiv_id": "2612.03522",
-    "url": "https://arxiv.org/abs/2612.03522",
-    "pdf": "https://arxiv.org/pdf/2612.03522",
-    "categories": [
-      "cs.CV",
-      "cs.AI",
-      "cs.LG",
-      "cs.RO"
-    ],
-    "announce_type": "cross",
-    "id": "arxiv:2612.03522",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Policy Learning & Imitation",
-      "Foundation Models & Reasoning"
-    ],
-    "topics": [
-      "Policy Learning & Imitation > VLA & Action Models",
-      "Foundation Models & Reasoning > Memory & Long-Horizon"
-    ],
-    "methods": [
-      "VLA / VLM"
-    ],
-    "tags": [
-      "VLA",
-      "Long-Horizon",
-      "Memory",
-      "Manipulation"
-    ],
-    "tracks": [
-      "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
-    ],
-    "domains": [
-      "Physical AI",
-      "AI and ML",
-      "Robotics"
-    ],
-    "upvotes": 0,
-    "stars": 0,
-    "citations": 0,
-    "keywords": [],
-    "institutions": [],
-    "countries": [],
-    "project": "https://lexvvcy.github.io/SnapAct/",
-    "hf_url": "https://huggingface.co/papers/2612.03522",
-    "policies": [
-      "VLA Policy"
-    ],
-    "frameworks": [],
-    "entity_type": "Policy / Model"
-  },
-  {
-    "kind": "paper",
-    "title": "STEM E-MODULE DEVELOPMENT WITH DEMONSTRATION MEDIA FOR LINEAR MOTION",
-    "authors": [
-      "Risva Maharani",
-      "Afrizal Mayub",
-      "Silvia Syeptiani"
-    ],
-    "institutions": [],
-    "countries": [],
-    "abstract": "This study aims to develop a STEM-based E-Practicum Module assisted by a line-follower robot demonstration to support junior high school students’ understanding of the concept of object motion. The study used the Research and Development (R&D) method with the 4D model, limited to the Development stage. A limited pilot test involving 30 seventh-grade students used a one-group pretest-posttest design. The results showed that the E-Practicum Module achieved a validity percentage of 91%, categorized as “highly valid,” and a readability score of 93%, categorized as “highly acceptable.” Students’ conceptual understanding improved after the implementation of the e-module, as indicated by an N-Gain score of 0.8696, categorized as “high.” Based on the measured indicators, the “identifying” indicator achieved the highest N-Gain value, while the “analyzing” indicator achieved the lowest N-Gain value. The novelty of this study lies in the integration of STEM-based laboratory activities with a line-follower robot demonstration within a single e-module to connect the concept of motion with physical phenomena that can be directly observed and measured. This integration provides a contextual learning experience that supports students in observing, measuring, and interpreting the concept of motion. The results of the study indicate that the developed E-Module for laboratory activities can be used as teaching material in the study of object motion in junior high school.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "openalex",
-    "sources": [
-      "Conference / Index"
-    ],
-    "arxiv_id": "",
-    "url": "https://repository.unib.ac.id/id/eprint/35300/8/Jurnal%20Risva%20dan%20LoA%20Risva.Pdf",
-    "pdf": "https://repository.unib.ac.id/id/eprint/35300/8/Jurnal%20Risva%20dan%20LoA%20Risva.Pdf",
-    "venue": "University of Bengkulu Scholar Repository (University of Bengkulu)",
-    "language": "en",
-    "citations": 0,
-    "keywords": [
-      "translational motion",
-      "object motion",
-      "line-following robot",
-      "junior high school physics",
-      "conceptual understanding",
-      "4D model",
-      "instructional materials development",
-      "contextual learning"
-    ],
-    "categories": [],
-    "id": "openalex:303383a9ba96",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Policy Learning & Imitation"
-    ],
-    "topics": [
-      "Policy Learning & Imitation > Action Chunking & BC"
-    ],
-    "methods": [
-      "Imitation / BC"
-    ],
-    "tags": [],
-    "tracks": [
-      "Robot Learning & Embodied AI"
-    ],
-    "domains": [
-      "Robotics"
-    ],
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
-  },
-  {
-    "kind": "paper",
-    "title": "QGround: Condition-Wise Evidence Aggregation for 3D Grounding with 2D VLMs",
-    "authors": [
-      "Fengyun Wang",
-      "Jian Wang",
-      "Dingwei Zhang",
-      "Jinhui Tang",
-      "Qianru Sun"
-    ],
-    "abstract": "Using 2D vision-language models (VLMs) for 3D grounding raises a decision-formulation problem: how should image-level evidence be turned into a 3D object decision? This problem matters as pretrained 2D VLMs provide strong visual-semantic evidence, while 3D grounding requires disambiguating objects in cluttered scenes. Current VLM-based formulations make this conversion holistically: the model either selects one object from a rendered candidate set or assigns one overall match judgment to each candidate. Such decisions obscure the evidence needed for disambiguation, since different candidates may satisfy different subsets of the category, attribute, and relational cues. In this work, we reformulate 3D grounding with 2D VLMs as condition-wise evidence aggregation. The reformulation follows three principles: use natural object-centric images rather than rendered candidate images; read the referring expression condition by condition rather than as one holistic query; and use model preference rather than a hard match output as grounding evidence. We instantiate these principles in QGround, a training-free implementation of this decision formulation. Experiments on ScanRefer and Nr3D show improved grounding performance, with analyses demonstrating stronger candidate disambiguation and more interpretable decisions. Code is available at https://github.com/fereenwong/QGround.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "arxiv",
-    "sources": [
-      "arXiv",
-      "Conference / Index"
-    ],
-    "arxiv_id": "2612.03339",
-    "url": "https://arxiv.org/abs/2612.03339",
-    "pdf": "https://arxiv.org/pdf/2612.03339",
-    "categories": [
-      "cs.CV"
-    ],
-    "announce_type": "new",
-    "id": "arxiv:2612.03339",
-    "added_at": "2026-12-03",
-    "code": "https://github.com/fereenwong/QGround",
-    "areas": [
-      "Foundation Models & Reasoning"
-    ],
-    "topics": [
-      "Foundation Models & Reasoning > VLMs & Spatial Reasoning"
-    ],
-    "methods": [
-      "VLA / VLM"
-    ],
-    "tags": [
-      "VLM"
-    ],
-    "tracks": [
-      "Foundation Models & VLMs"
-    ],
-    "domains": [
-      "AI and ML"
-    ],
-    "upvotes": 0,
-    "stars": 0,
-    "citations": 0,
-    "keywords": [
-      "vision-language models",
-      "referring expressions",
-      "ScanRefer",
-      "3D model retrieval",
-      "interpretability"
-    ],
-    "institutions": [
-      "Singapore Management University"
-    ],
-    "countries": [
-      "SG"
-    ],
-    "venue": "Singapore Management University Institutional Knowledge (InK) (Singapore Management University)",
-    "language": "en",
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
-  },
-  {
-    "kind": "paper",
-    "title": "Pattern Recognition of Battery Material Dynamics in Global Trade Data",
-    "authors": [
-      "Muhammad Sukri Bin Ramli"
-    ],
-    "abstract": "Rapid industrial electrification has reorganized global trade in lithium, cobalt, nickel, graphite, manganese, and finished lithium-ion accumulators into a tightly coupled, multi-tier network. Integrating 157,608 annual bilateral trade flows (2017-2025) across 17 six-digit Harmonized System (HS) codes with 452,298 monthly customs records (2021-2025), import-dependency flags, statutory tariff schedules, and mineral price indices, this study demonstrates how capability proximity governs both supply-chain concentration and 2025 trade-policy rerouting. Across 1,153 active economy-years, three quantitative findings establish this structural mechanism. First, non-negative matrix factorization paired with spherical clustering identifies four durable functional roles (silhouette score = 0.6008, bootstrap Adjusted Rand Index = 0.9954) exhibiting 88.73% out-of-sample persistence into 2025. Second, downstream cell concentration nearly doubles (HHI: 0.2021 to 0.3873), while capability-based product-space proximity consistently outperforms gravity, latent-factor, and neural link-prediction baselines in forecasting newly formed 2024 and 2025 trade corridors (AUROC = 0.9096 and 0.9238, Precision@50 = 1.00). Third, when 2025 statutory tariffs reach 173.4% in North American Market NA-1, cell imports from East Asian Manufacturing Hub E-1 fall by $4.55B (-27.7%) and reroute directly through predictable Asian capability hubs; concurrently, continuous-time stock-adjustment modeling diagnoses irreversible post-2023 lithium supply hysteresis alongside monotonic logistic dominance capture in nickel intermediates (60.0% global share, out-of-sample MAE = 0.0313).",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "hf_daily",
-    "sources": [
-      "HF Daily",
-      "arXiv"
-    ],
-    "arxiv_id": "2612.02530",
-    "url": "https://arxiv.org/abs/2612.02530",
-    "pdf": "https://arxiv.org/pdf/2612.02530",
-    "hf_url": "https://huggingface.co/papers/2612.02530",
-    "project": "",
-    "code": "",
-    "upvotes": 0,
-    "stars": 0,
-    "categories": [],
-    "id": "arxiv:2612.02530",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Other"
-    ],
-    "topics": [
-      "Other > General"
-    ],
-    "methods": [],
-    "tags": [],
-    "tracks": [
-      "General AI & ML"
-    ],
-    "domains": [
-      "AI and ML"
-    ],
-    "citations": 0,
-    "keywords": [],
-    "institutions": [],
-    "countries": [],
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
-  },
-  {
-    "kind": "paper",
-    "title": "Institutional Work-Driven Transformation among Chinese University Students: A Conceptual Model of Loose Coupling and Academic Resilience",
-    "authors": [
-      "Jiali Yan",
-      "Hanxia Wang",
-      "Zhoushi Yan",
-      "Yahui Tian",
-      "Jiaheng Niu"
-    ],
-    "institutions": [],
-    "countries": [],
-    "abstract": "This article develops an integrative framework connecting Institutional work, Loose coupling, and Academic resilience in Chinese university students. Drawing on self-determination, self-regulation, embodied, and adaptive-learning perspectives, the framework distinguishes enabling conditions, interpretive mechanisms, interactive practices, and adaptive consequences. A synthetic evidence map of 64 sources is used only to demonstrate how conceptual claims can be audited. The analysis identifies four recurring dilemmas: technological substitution for human judgment, unequal access, weak alignment between tools and institutional routines, and evaluation based on adoption rather than meaningful outcomes. The proposed model advances a staged pathway from diagnostic alignment to supported enactment, feedback, and iterative governance. It contributes testable propositions and an implementation scorecard while avoiding the presentation of simulated evidence as a completed review.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "openalex",
-    "sources": [
-      "Conference / Index"
-    ],
-    "arxiv_id": "",
-    "url": "https://doi.org/10.64744/tjiss.2026.312",
-    "pdf": "",
-    "venue": "THE JOURNAL OF INTERACTIVE SOCIAL SCIENCES",
-    "language": "en",
-    "citations": 0,
-    "keywords": [
-      "institutional work",
-      "loose coupling",
-      "academic resilience",
-      "university students",
-      "higher education governance",
-      "self-determination theory",
-      "self-regulation",
-      "embodied learning"
-    ],
-    "categories": [],
-    "id": "openalex:0092ee5c3fb2",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Other"
-    ],
-    "topics": [
-      "Other > General"
-    ],
-    "methods": [],
-    "tags": [],
-    "tracks": [
-      "Robot Learning & Embodied AI"
-    ],
-    "domains": [
-      "Physical AI",
-      "Robotics"
-    ],
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
-  },
-  {
-    "kind": "paper",
-    "title": "GRAF-VLA: Gradient-Weighted Relevance Attribution for Flow-Matching Vision-Language-Action Models",
-    "authors": [
-      "Vidhi Agrawal",
-      "Kostas Stefanidis",
-      "Alexandros Iosifidis"
-    ],
-    "abstract": "Vision-language-action (VLA) models increasingly combine pretrained vision-language backbones with diffusion- or flow-matching-based action decoders, whose cross-attention is rectangular and repeatedly evaluated across denoising steps. However, existing post-hoc explainability methods do not explicitly account for this structure. We introduce GRAF-VLA, which aggregates rectangular cross-attention relevance across steps, heads, and layers, combining it with self-attention relevance and Grad x Input state attribution to produce relevance maps over visual, language, and state inputs in a single backward pass. We evaluate the resulting explanations through causal interventions, using per-step action-distance measurements and adaptive closed-loop rollouts on Meta-World MT50 and LIBERO, with Evo-1 as the evaluation model. Comparisons with attention-based baselines (AGVP) and random-region controls demonstrate that GRAF-VLA identifies task-relevant input regions, consistently outperforming random controls and achieving competitive performance against AGVP across both environments. Its results further highlight the benefits of explicitly accounting for different structures of diffusion-based VLA policies. Overall, we contribute an attribution method tailored to diffusion-based VLA policies and a causal evaluation methodology for assessing their explanations.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "arxiv",
-    "sources": [
-      "arXiv",
-      "Conference / Index"
-    ],
-    "arxiv_id": "2611.40869",
-    "url": "https://arxiv.org/abs/2611.40869",
-    "pdf": "https://arxiv.org/pdf/2611.40869",
-    "categories": [
-      "cs.CV",
-      "cs.LG",
-      "cs.RO"
-    ],
-    "announce_type": "replace-cross",
-    "id": "arxiv:2611.40869",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Policy Learning & Imitation",
-      "Data, Benchmarks & Systems"
-    ],
-    "topics": [
-      "Policy Learning & Imitation > VLA & Action Models",
-      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
-      "Policy Learning & Imitation > Diffusion & Flow Policies"
-    ],
-    "methods": [
-      "VLA / VLM",
-      "Diffusion / Flow",
-      "Transformer / ACT"
-    ],
-    "tags": [
-      "VLA",
-      "Benchmark",
-      "Diffusion"
-    ],
-    "tracks": [
-      "Robot Learning & Embodied AI",
-      "Foundation Models & VLMs"
-    ],
-    "domains": [
-      "Physical AI",
-      "AI and ML",
-      "Robotics"
-    ],
-    "upvotes": 0,
-    "stars": 0,
-    "citations": 0,
-    "keywords": [],
-    "institutions": [
-      "Tampere University",
-      "University of Tampere"
-    ],
-    "countries": [
-      "FI"
-    ],
-    "language": "en",
-    "regions": [
-      "Europe Research"
-    ],
-    "policies": [
-      "VLA Policy"
-    ],
-    "frameworks": [],
-    "entity_type": "Policy / Model"
-  },
-  {
-    "kind": "paper",
-    "title": "EAGLE: Evidence-Aware Generative LatEnts for Any-Modal Earth Observation",
-    "authors": [
-      "Buddhi Wijenayake",
-      "Rohita Mocharla",
-      "Dhananjaya Jayasundara",
-      "Vishal M. Patel"
-    ],
-    "abstract": "Earth observation sensors measure different properties of a scene, but their availability varies across locations and dates. Reconstructing missing observations requires combining the available evidence while accounting for information that remains uncertain. We introduce Evidence-Aware Generative LatEnts (EAGLE) for generation and scene understanding from incomplete observations. EAGLE models encoded optical, SAR and elevation features as noisy linear views of a common latent, so any subset of sensors can be fused in closed form through a linear-Gaussian posterior. From this posterior, a deterministic predictor estimates the latent that the full sensor set would yield, and a conditional flow samples the remaining residual. Modality decoders reconstruct missing observations, while task-specific heads support scene understanding. The fusion model achieves lower reconstruction error than the tested transformer fusion with approximately 56 times fewer fusion parameters. Across four translation tasks, our deterministic predictor followed by the flow network reduces continuous ranked probability score (CRPS) by 6-37% compared with a flow network without a preceding deterministic predictor. Trained on TerraMesh, EAGLE achieves lower mean absolute error (MAE) than COP-GEN and TerraMind on every optical, radar and elevation target in our main comparison across 3,037 MajorTOM scenes, with scores averaged over 20 generated samples. The representation also supports missing-band reconstruction, hyperspectral adaptation, cross-sensor change detection and scene question answering, demonstrating its broader utility across generation and scene understanding.",
-    "published": "2026-12-03",
-    "updated": "2026-12-03",
-    "source": "hf_daily",
-    "sources": [
-      "HF Daily",
-      "arXiv"
-    ],
-    "arxiv_id": "2611.39279",
-    "url": "https://arxiv.org/abs/2611.39279",
-    "pdf": "https://arxiv.org/pdf/2611.39279",
-    "hf_url": "https://huggingface.co/papers/2611.39279",
-    "project": "https://buddhi19.github.io/EAGLE/",
-    "code": "",
-    "upvotes": 0,
-    "stars": 0,
-    "categories": [],
-    "id": "arxiv:2611.39279",
-    "added_at": "2026-12-03",
-    "areas": [
-      "Other"
-    ],
-    "topics": [
-      "Other > General"
-    ],
-    "methods": [
-      "Transformer / ACT"
-    ],
-    "tags": [],
-    "tracks": [
-      "Foundation Models & VLMs"
-    ],
-    "domains": [
-      "AI and ML"
-    ],
-    "citations": 0,
-    "keywords": [],
-    "institutions": [],
-    "countries": [],
-    "policies": [],
-    "frameworks": [],
-    "entity_type": "Research Finding"
   },
   {
     "kind": "paper",
@@ -5221,7 +4756,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -5840,7 +5376,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -6574,7 +6111,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -7151,7 +6689,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -7508,6 +7047,62 @@
   },
   {
     "kind": "paper",
+    "title": "Transforming Thoracic Surgery with Artificial Intelligence and Extended Reality",
+    "authors": [
+      "Quinten Jonathan Mank"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "Anatomical lung resections, especially segmentectomies performed through VATS or RATS, require the surgeon to know the patient’s bronchovascular anatomy precisely. Conventional 2D CT leaves the surgeon to reconstruct this 3D anatomy mentally. Static preoperative imaging also fails to capture how the lung deforms during surgery. This thesis investigates how artificial intelligence (AI), 3D reconstruction, physics-based modelling and extended reality (XR) can support thoracic surgery across three phases: preoperative planning, intraoperative guidance and postoperative evaluation. Part I replaces a manual, open-source reconstruction workflow, which takes 1.5–2 hours per patient, with deep learning models (nnU-Net). These models segment pulmonary arteries and veins automatically in under 5 minutes, with Dice scores of 0.91–0.92. They also detect and measure thoracic lymph nodes automatically (Dice 0.74). In congenital lung abnormalities, viewing AI-generated models in virtual reality improved anatomical understanding and made lung-sparing segmentectomies possible. Part II introduces simulated reality: deformable 4D lung models built with AI and the finite element method (Pulmo-SR), which showed high anatomical accuracy and a latency of 0.23 seconds. This part also describes the first clinical use of AI-driven augmented reality in robotic lung surgery, with real-time instrument recognition. It then covers automated recognition of anatomical orientations in surgical video. Part III shows that postoperative AI-based 3D reconstruction found clinically relevant differences between the intended and the achieved resection in nearly one-third of segmentectomies planned on 2D imaging. This makes the method useful as an objective audit tool.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://pure.eur.nl/en/publications/e44c118b-490b-42d4-9eb1-7780645cd8fb",
+    "pdf": "",
+    "venue": "EUR Research Repository (Erasmus University Rotterdam)",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "thoracic surgery",
+      "lung segmentectomy",
+      "artificial intelligence",
+      "extended reality",
+      "virtual reality",
+      "augmented reality",
+      "finite element analysis",
+      "instrument identification"
+    ],
+    "categories": [],
+    "id": "openalex:8b162ec65f6b",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Data, Benchmarks & Systems",
+      "Manipulation & Dexterity"
+    ],
+    "topics": [
+      "Data, Benchmarks & Systems > Real-Time & Edge Deploy",
+      "Manipulation & Dexterity > Deformable & Articulated"
+    ],
+    "methods": [],
+    "tags": [],
+    "tracks": [
+      "Robot Learning & Embodied AI"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ],
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
     "title": "Trajectory Drift Guides Dynamic Inference for Image Restoration",
     "authors": [
       "Qi Yu",
@@ -7839,7 +7434,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -8013,7 +7609,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -8410,7 +8007,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Diffusion / Flow Policy"
@@ -8840,7 +8438,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -9437,7 +9036,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -9543,7 +9143,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -9683,7 +9284,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -9989,7 +9591,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -10058,6 +9661,77 @@
     "policies": [],
     "frameworks": [],
     "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models",
+    "authors": [
+      "Lufang Chiang",
+      "Yu-Cheng Lin",
+      "Kang-Shuo Li",
+      "Chi-Pin Huang",
+      "Fu-En Yang",
+      "Yu-Chiang Frank Wang"
+    ],
+    "abstract": "Long-horizon memory-dependent manipulation requires Vision-Language-Action (VLA) models to remember past observations and executed actions. While existing methods attach a memory module to maintain visual history, adding more frames to their memory state increases computation and storage overhead without necessarily improving performance, and visual history alone does not record what the robot has done. In this paper, we propose SnapAct, an efficient VLA memory framework that achieves a lightweight and informative memory via visual-action tokens. SnapAct takes a snapshot as a visual anchor at each policy call, and trains a self-supervised action module to summarize the actions executed between these anchors into a token through reconstruction. These visual-action tokens enable memory-enhanced policy learning, turning the VLA into a history-aware policy conditioned on what it saw and did before. Extensive experiments on two long-horizon memory benchmarks demonstrate that SnapAct achieves strong performance with up to $12.8\\times$ less computation and $49\\times$ less storage than state-of-the-art memories. Its memory further helps the policy imitate demonstrated motions in an action-native manner, while each action token can be decoded back into robot actions, keeping every past moment retrievable.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "HF Daily"
+    ],
+    "arxiv_id": "2612.03522",
+    "url": "https://arxiv.org/abs/2612.03522",
+    "pdf": "https://arxiv.org/pdf/2612.03522",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "announce_type": "cross",
+    "id": "arxiv:2612.03522",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Policy Learning & Imitation",
+      "Foundation Models & Reasoning"
+    ],
+    "topics": [
+      "Policy Learning & Imitation > VLA & Action Models",
+      "Foundation Models & Reasoning > Memory & Long-Horizon"
+    ],
+    "methods": [
+      "VLA / VLM"
+    ],
+    "tags": [
+      "VLA",
+      "Long-Horizon",
+      "Memory",
+      "Manipulation"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ],
+    "upvotes": 0,
+    "stars": 0,
+    "citations": 0,
+    "keywords": [],
+    "institutions": [],
+    "countries": [],
+    "project": "https://lexvvcy.github.io/SnapAct/",
+    "hf_url": "https://huggingface.co/papers/2612.03522",
+    "policies": [
+      "VLA Policy"
+    ],
+    "frameworks": [],
+    "entity_type": "Policy / Model"
   },
   {
     "kind": "paper",
@@ -10804,7 +10478,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -10854,7 +10529,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -10974,7 +10650,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -11155,6 +10832,362 @@
     ],
     "upvotes": 0,
     "stars": 0,
+    "citations": 0,
+    "keywords": [],
+    "institutions": [],
+    "countries": [],
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "STEM E-MODULE DEVELOPMENT WITH DEMONSTRATION MEDIA FOR LINEAR MOTION",
+    "authors": [
+      "Risva Maharani",
+      "Afrizal Mayub",
+      "Silvia Syeptiani"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "This study aims to develop a STEM-based E-Practicum Module assisted by a line-follower robot demonstration to support junior high school students’ understanding of the concept of object motion. The study used the Research and Development (R&D) method with the 4D model, limited to the Development stage. A limited pilot test involving 30 seventh-grade students used a one-group pretest-posttest design. The results showed that the E-Practicum Module achieved a validity percentage of 91%, categorized as “highly valid,” and a readability score of 93%, categorized as “highly acceptable.” Students’ conceptual understanding improved after the implementation of the e-module, as indicated by an N-Gain score of 0.8696, categorized as “high.” Based on the measured indicators, the “identifying” indicator achieved the highest N-Gain value, while the “analyzing” indicator achieved the lowest N-Gain value. The novelty of this study lies in the integration of STEM-based laboratory activities with a line-follower robot demonstration within a single e-module to connect the concept of motion with physical phenomena that can be directly observed and measured. This integration provides a contextual learning experience that supports students in observing, measuring, and interpreting the concept of motion. The results of the study indicate that the developed E-Module for laboratory activities can be used as teaching material in the study of object motion in junior high school.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://repository.unib.ac.id/id/eprint/35300/8/Jurnal%20Risva%20dan%20LoA%20Risva.Pdf",
+    "pdf": "https://repository.unib.ac.id/id/eprint/35300/8/Jurnal%20Risva%20dan%20LoA%20Risva.Pdf",
+    "venue": "University of Bengkulu Scholar Repository (University of Bengkulu)",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "translational motion",
+      "object motion",
+      "line-following robot",
+      "junior high school physics",
+      "conceptual understanding",
+      "4D model",
+      "instructional materials development",
+      "contextual learning"
+    ],
+    "categories": [],
+    "id": "openalex:303383a9ba96",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Policy Learning & Imitation"
+    ],
+    "topics": [
+      "Policy Learning & Imitation > Action Chunking & BC"
+    ],
+    "methods": [
+      "Imitation / BC"
+    ],
+    "tags": [],
+    "tracks": [
+      "Robot Learning & Embodied AI"
+    ],
+    "domains": [
+      "Robotics"
+    ],
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "QGround: Condition-Wise Evidence Aggregation for 3D Grounding with 2D VLMs",
+    "authors": [
+      "Fengyun Wang",
+      "Jian Wang",
+      "Dingwei Zhang",
+      "Jinhui Tang",
+      "Qianru Sun"
+    ],
+    "abstract": "Using 2D vision-language models (VLMs) for 3D grounding raises a decision-formulation problem: how should image-level evidence be turned into a 3D object decision? This problem matters as pretrained 2D VLMs provide strong visual-semantic evidence, while 3D grounding requires disambiguating objects in cluttered scenes. Current VLM-based formulations make this conversion holistically: the model either selects one object from a rendered candidate set or assigns one overall match judgment to each candidate. Such decisions obscure the evidence needed for disambiguation, since different candidates may satisfy different subsets of the category, attribute, and relational cues. In this work, we reformulate 3D grounding with 2D VLMs as condition-wise evidence aggregation. The reformulation follows three principles: use natural object-centric images rather than rendered candidate images; read the referring expression condition by condition rather than as one holistic query; and use model preference rather than a hard match output as grounding evidence. We instantiate these principles in QGround, a training-free implementation of this decision formulation. Experiments on ScanRefer and Nr3D show improved grounding performance, with analyses demonstrating stronger candidate disambiguation and more interpretable decisions. Code is available at https://github.com/fereenwong/QGround.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "Conference / Index"
+    ],
+    "arxiv_id": "2612.03339",
+    "url": "https://arxiv.org/abs/2612.03339",
+    "pdf": "https://arxiv.org/pdf/2612.03339",
+    "categories": [
+      "cs.CV"
+    ],
+    "announce_type": "new",
+    "id": "arxiv:2612.03339",
+    "added_at": "2026-12-03",
+    "code": "https://github.com/fereenwong/QGround",
+    "areas": [
+      "Foundation Models & Reasoning"
+    ],
+    "topics": [
+      "Foundation Models & Reasoning > VLMs & Spatial Reasoning"
+    ],
+    "methods": [
+      "VLA / VLM"
+    ],
+    "tags": [
+      "VLM"
+    ],
+    "tracks": [
+      "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "AI and ML"
+    ],
+    "upvotes": 0,
+    "stars": 0,
+    "citations": 0,
+    "keywords": [
+      "vision-language models",
+      "referring expressions",
+      "ScanRefer",
+      "3D model retrieval",
+      "interpretability"
+    ],
+    "institutions": [
+      "Singapore Management University"
+    ],
+    "countries": [
+      "SG"
+    ],
+    "venue": "Singapore Management University Institutional Knowledge (InK) (Singapore Management University)",
+    "language": "en",
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "Pattern Recognition of Battery Material Dynamics in Global Trade Data",
+    "authors": [
+      "Muhammad Sukri Bin Ramli"
+    ],
+    "abstract": "Rapid industrial electrification has reorganized global trade in lithium, cobalt, nickel, graphite, manganese, and finished lithium-ion accumulators into a tightly coupled, multi-tier network. Integrating 157,608 annual bilateral trade flows (2017-2025) across 17 six-digit Harmonized System (HS) codes with 452,298 monthly customs records (2021-2025), import-dependency flags, statutory tariff schedules, and mineral price indices, this study demonstrates how capability proximity governs both supply-chain concentration and 2025 trade-policy rerouting. Across 1,153 active economy-years, three quantitative findings establish this structural mechanism. First, non-negative matrix factorization paired with spherical clustering identifies four durable functional roles (silhouette score = 0.6008, bootstrap Adjusted Rand Index = 0.9954) exhibiting 88.73% out-of-sample persistence into 2025. Second, downstream cell concentration nearly doubles (HHI: 0.2021 to 0.3873), while capability-based product-space proximity consistently outperforms gravity, latent-factor, and neural link-prediction baselines in forecasting newly formed 2024 and 2025 trade corridors (AUROC = 0.9096 and 0.9238, Precision@50 = 1.00). Third, when 2025 statutory tariffs reach 173.4% in North American Market NA-1, cell imports from East Asian Manufacturing Hub E-1 fall by $4.55B (-27.7%) and reroute directly through predictable Asian capability hubs; concurrently, continuous-time stock-adjustment modeling diagnoses irreversible post-2023 lithium supply hysteresis alongside monotonic logistic dominance capture in nickel intermediates (60.0% global share, out-of-sample MAE = 0.0313).",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2612.02530",
+    "url": "https://arxiv.org/abs/2612.02530",
+    "pdf": "https://arxiv.org/pdf/2612.02530",
+    "hf_url": "https://huggingface.co/papers/2612.02530",
+    "project": "",
+    "code": "",
+    "upvotes": 0,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2612.02530",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Other"
+    ],
+    "topics": [
+      "Other > General"
+    ],
+    "methods": [],
+    "tags": [],
+    "tracks": [
+      "General AI & ML"
+    ],
+    "domains": [
+      "AI and ML"
+    ],
+    "citations": 0,
+    "keywords": [],
+    "institutions": [],
+    "countries": [],
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "Institutional Work-Driven Transformation among Chinese University Students: A Conceptual Model of Loose Coupling and Academic Resilience",
+    "authors": [
+      "Jiali Yan",
+      "Hanxia Wang",
+      "Zhoushi Yan",
+      "Yahui Tian",
+      "Jiaheng Niu"
+    ],
+    "institutions": [],
+    "countries": [],
+    "abstract": "This article develops an integrative framework connecting Institutional work, Loose coupling, and Academic resilience in Chinese university students. Drawing on self-determination, self-regulation, embodied, and adaptive-learning perspectives, the framework distinguishes enabling conditions, interpretive mechanisms, interactive practices, and adaptive consequences. A synthetic evidence map of 64 sources is used only to demonstrate how conceptual claims can be audited. The analysis identifies four recurring dilemmas: technological substitution for human judgment, unequal access, weak alignment between tools and institutional routines, and evaluation based on adoption rather than meaningful outcomes. The proposed model advances a staged pathway from diagnostic alignment to supported enactment, feedback, and iterative governance. It contributes testable propositions and an implementation scorecard while avoiding the presentation of simulated evidence as a completed review.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "openalex",
+    "sources": [
+      "Conference / Index"
+    ],
+    "arxiv_id": "",
+    "url": "https://doi.org/10.64744/tjiss.2026.312",
+    "pdf": "",
+    "venue": "THE JOURNAL OF INTERACTIVE SOCIAL SCIENCES",
+    "language": "en",
+    "citations": 0,
+    "keywords": [
+      "institutional work",
+      "loose coupling",
+      "academic resilience",
+      "university students",
+      "higher education governance",
+      "self-determination theory",
+      "self-regulation",
+      "embodied learning"
+    ],
+    "categories": [],
+    "id": "openalex:0092ee5c3fb2",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Other"
+    ],
+    "topics": [
+      "Other > General"
+    ],
+    "methods": [],
+    "tags": [],
+    "tracks": [
+      "Robot Learning & Embodied AI"
+    ],
+    "domains": [
+      "Physical AI",
+      "Robotics"
+    ],
+    "policies": [],
+    "frameworks": [],
+    "entity_type": "Research Finding"
+  },
+  {
+    "kind": "paper",
+    "title": "GRAF-VLA: Gradient-Weighted Relevance Attribution for Flow-Matching Vision-Language-Action Models",
+    "authors": [
+      "Vidhi Agrawal",
+      "Kostas Stefanidis",
+      "Alexandros Iosifidis"
+    ],
+    "abstract": "Vision-language-action (VLA) models increasingly combine pretrained vision-language backbones with diffusion- or flow-matching-based action decoders, whose cross-attention is rectangular and repeatedly evaluated across denoising steps. However, existing post-hoc explainability methods do not explicitly account for this structure. We introduce GRAF-VLA, which aggregates rectangular cross-attention relevance across steps, heads, and layers, combining it with self-attention relevance and Grad x Input state attribution to produce relevance maps over visual, language, and state inputs in a single backward pass. We evaluate the resulting explanations through causal interventions, using per-step action-distance measurements and adaptive closed-loop rollouts on Meta-World MT50 and LIBERO, with Evo-1 as the evaluation model. Comparisons with attention-based baselines (AGVP) and random-region controls demonstrate that GRAF-VLA identifies task-relevant input regions, consistently outperforming random controls and achieving competitive performance against AGVP across both environments. Its results further highlight the benefits of explicitly accounting for different structures of diffusion-based VLA policies. Overall, we contribute an attribution method tailored to diffusion-based VLA policies and a causal evaluation methodology for assessing their explanations.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "arxiv",
+    "sources": [
+      "arXiv",
+      "Conference / Index"
+    ],
+    "arxiv_id": "2611.40869",
+    "url": "https://arxiv.org/abs/2611.40869",
+    "pdf": "https://arxiv.org/pdf/2611.40869",
+    "categories": [
+      "cs.CV",
+      "cs.LG",
+      "cs.RO"
+    ],
+    "announce_type": "replace-cross",
+    "id": "arxiv:2611.40869",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Policy Learning & Imitation",
+      "Data, Benchmarks & Systems"
+    ],
+    "topics": [
+      "Policy Learning & Imitation > VLA & Action Models",
+      "Data, Benchmarks & Systems > Benchmarks & Evaluation",
+      "Policy Learning & Imitation > Diffusion & Flow Policies"
+    ],
+    "methods": [
+      "VLA / VLM",
+      "Diffusion / Flow",
+      "Transformer / ACT"
+    ],
+    "tags": [
+      "VLA",
+      "Benchmark",
+      "Diffusion"
+    ],
+    "tracks": [
+      "Robot Learning & Embodied AI",
+      "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "Physical AI",
+      "AI and ML",
+      "Robotics"
+    ],
+    "upvotes": 0,
+    "stars": 0,
+    "citations": 0,
+    "keywords": [],
+    "institutions": [
+      "Tampere University",
+      "University of Tampere"
+    ],
+    "countries": [
+      "FI"
+    ],
+    "language": "en",
+    "regions": [
+      "Europe Research"
+    ],
+    "policies": [
+      "VLA Policy"
+    ],
+    "frameworks": [],
+    "entity_type": "Policy / Model"
+  },
+  {
+    "kind": "paper",
+    "title": "EAGLE: Evidence-Aware Generative LatEnts for Any-Modal Earth Observation",
+    "authors": [
+      "Buddhi Wijenayake",
+      "Rohita Mocharla",
+      "Dhananjaya Jayasundara",
+      "Vishal M. Patel"
+    ],
+    "abstract": "Earth observation sensors measure different properties of a scene, but their availability varies across locations and dates. Reconstructing missing observations requires combining the available evidence while accounting for information that remains uncertain. We introduce Evidence-Aware Generative LatEnts (EAGLE) for generation and scene understanding from incomplete observations. EAGLE models encoded optical, SAR and elevation features as noisy linear views of a common latent, so any subset of sensors can be fused in closed form through a linear-Gaussian posterior. From this posterior, a deterministic predictor estimates the latent that the full sensor set would yield, and a conditional flow samples the remaining residual. Modality decoders reconstruct missing observations, while task-specific heads support scene understanding. The fusion model achieves lower reconstruction error than the tested transformer fusion with approximately 56 times fewer fusion parameters. Across four translation tasks, our deterministic predictor followed by the flow network reduces continuous ranked probability score (CRPS) by 6-37% compared with a flow network without a preceding deterministic predictor. Trained on TerraMesh, EAGLE achieves lower mean absolute error (MAE) than COP-GEN and TerraMind on every optical, radar and elevation target in our main comparison across 3,037 MajorTOM scenes, with scores averaged over 20 generated samples. The representation also supports missing-band reconstruction, hyperspectral adaptation, cross-sensor change detection and scene question answering, demonstrating its broader utility across generation and scene understanding.",
+    "published": "2026-12-03",
+    "updated": "2026-12-03",
+    "source": "hf_daily",
+    "sources": [
+      "HF Daily",
+      "arXiv"
+    ],
+    "arxiv_id": "2611.39279",
+    "url": "https://arxiv.org/abs/2611.39279",
+    "pdf": "https://arxiv.org/pdf/2611.39279",
+    "hf_url": "https://huggingface.co/papers/2611.39279",
+    "project": "https://buddhi19.github.io/EAGLE/",
+    "code": "",
+    "upvotes": 0,
+    "stars": 0,
+    "categories": [],
+    "id": "arxiv:2611.39279",
+    "added_at": "2026-12-03",
+    "areas": [
+      "Other"
+    ],
+    "topics": [
+      "Other > General"
+    ],
+    "methods": [
+      "Transformer / ACT"
+    ],
+    "tags": [],
+    "tracks": [
+      "Foundation Models & VLMs"
+    ],
+    "domains": [
+      "AI and ML"
+    ],
     "citations": 0,
     "keywords": [],
     "institutions": [],
@@ -11501,7 +11534,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -12120,7 +12154,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -12514,7 +12549,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -12575,7 +12611,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -13317,7 +13354,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -14210,7 +14248,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -14275,7 +14314,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 2,
     "stars": 3,
@@ -14402,7 +14442,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -14679,7 +14720,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "hf_url": "https://huggingface.co/papers/2611.39870",
     "upvotes": 2,
@@ -15442,7 +15484,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 1,
     "stars": 0,
@@ -16480,7 +16523,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -16550,7 +16594,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -16799,7 +16844,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -16929,7 +16975,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -17235,7 +17282,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -17294,7 +17342,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -17368,7 +17417,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -17480,7 +17530,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Online RL (PPO / SAC / GRPO)",
@@ -17601,7 +17652,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -17802,7 +17854,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -18969,7 +19022,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -19281,7 +19335,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -19926,7 +19981,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -19993,7 +20049,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -20366,7 +20423,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -20510,7 +20568,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -20612,7 +20671,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -20681,7 +20741,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -20731,7 +20792,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -20999,7 +21061,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -21193,7 +21256,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -21982,7 +22046,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -22054,7 +22119,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -22282,7 +22348,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -22595,7 +22662,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -22787,7 +22855,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -22937,7 +23006,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "announce_type": "new",
     "citations": 0,
@@ -23198,7 +23268,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -23377,7 +23448,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -23438,7 +23510,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -24562,7 +24635,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -24761,7 +24835,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -24825,7 +24900,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -25197,7 +25273,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -25260,7 +25337,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy",
@@ -26066,7 +26144,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -26265,7 +26344,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -26318,7 +26398,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -26499,7 +26580,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -26559,7 +26641,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -26618,7 +26701,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -26738,7 +26822,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -26995,7 +27080,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -27051,7 +27137,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -27247,7 +27334,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "China Research"
@@ -28205,7 +28293,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -28564,7 +28653,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research",
@@ -28623,7 +28713,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -28747,7 +28838,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -28863,7 +28955,8 @@
     ],
     "domains": [
       "Physical AI",
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -28929,7 +29022,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -29004,7 +29098,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -29088,7 +29183,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -29146,7 +29242,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -29199,7 +29296,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -29952,7 +30050,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "China Research",
@@ -30485,7 +30584,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -31061,7 +31161,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -31399,7 +31500,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "China Research",
@@ -31690,7 +31792,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research",
@@ -32635,7 +32738,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "China Research"
@@ -34356,7 +34460,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "China Research",
@@ -35444,7 +35549,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -36006,7 +36112,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -36996,7 +37103,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -37191,7 +37299,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -37753,7 +37862,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -41352,7 +41462,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -41733,7 +41844,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -42129,7 +42241,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -42209,7 +42322,8 @@
     ],
     "domains": [
       "Physical AI",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [
@@ -44026,7 +44140,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -44094,7 +44209,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -44670,7 +44786,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Offline RL (CQL / IQL / FQL / QC)",
@@ -45824,7 +45941,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -46565,7 +46683,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -46719,7 +46838,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -47233,7 +47353,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -47314,7 +47435,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -47833,7 +47955,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Online RL (PPO / SAC / GRPO)",
@@ -48285,7 +48408,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -48396,7 +48520,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "citations": 0,
@@ -48705,7 +48830,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -49593,7 +49719,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -50876,7 +51003,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -51078,7 +51206,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -51352,7 +51481,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -51585,7 +51715,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -52675,7 +52806,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -53232,7 +53364,9 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -53690,7 +53824,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -53763,7 +53898,9 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -54107,7 +54244,9 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -54597,7 +54736,12 @@
     "domains": [
       "Physical AI",
       "Robotics"
-    ]
+    ],
+    "upvotes": 0,
+    "citations": 0,
+    "categories": [],
+    "institutions": [],
+    "countries": []
   },
   {
     "kind": "paper",
@@ -54740,7 +54884,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -54996,7 +55141,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -55078,7 +55224,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Reinforcement Learning"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -55403,7 +55550,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -55631,7 +55779,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -56261,7 +56410,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "China Research"
@@ -57131,7 +57281,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -57304,7 +57455,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "China Research"
@@ -57898,7 +58050,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "China Research"
@@ -58066,7 +58219,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -58636,7 +58790,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -60159,7 +60314,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics"
+      "Robotics",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -60221,7 +60377,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -60289,7 +60446,9 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -60348,7 +60507,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -60777,7 +60937,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -60865,7 +61026,8 @@
       "RL, Control & Simulation"
     ],
     "domains": [
-      "Robotics"
+      "Robotics",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -61037,7 +61199,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -61835,7 +61998,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -61916,7 +62080,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -62389,7 +62554,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -62516,7 +62682,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "language": "en",
     "citations": 4583,
@@ -62737,7 +62904,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -62857,7 +63025,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "USA Research"
@@ -63356,7 +63525,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -63423,7 +63593,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "venue": "Transactions on machine learning research",
     "language": "en",
@@ -63496,7 +63667,8 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -63629,7 +63801,8 @@
     ],
     "domains": [
       "Physical AI",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [],
@@ -64032,7 +64205,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "regions": [
       "China Research",
@@ -64101,7 +64275,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Agentic & Planner Policy"
@@ -64320,7 +64495,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "policies": [
       "Action Chunking / ACT",
@@ -64450,7 +64626,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Offline RL (CQL / IQL / FQL / QC)"
@@ -64675,7 +64852,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "venue": "International Conference on Learning Representations",
     "language": "en",
@@ -64765,7 +64943,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -64909,7 +65088,8 @@
       "Foundation Models & VLMs"
     ],
     "domains": [
-      "AI and ML"
+      "AI and ML",
+      "Books"
     ],
     "regions": [
       "USA Research"
@@ -64990,7 +65170,8 @@
     "domains": [
       "Physical AI",
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "citations": 0,
     "keywords": [],
@@ -65722,7 +65903,9 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -65832,7 +66015,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -65965,7 +66149,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -66126,7 +66311,8 @@
       "Physical AI",
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Agentic AI"
     ],
     "policies": [
       "Offline RL (CQL / IQL / FQL / QC)"
@@ -67822,7 +68008,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "regions": [
       "USA Research"
@@ -68673,7 +68860,8 @@
     "domains": [
       "AI and ML",
       "Robotics",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -68732,7 +68920,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -69237,7 +69426,8 @@
       "Robot Learning & Embodied AI"
     ],
     "domains": [
-      "Robotics"
+      "Robotics",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -69552,7 +69742,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Robotics"
+      "Robotics",
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -69626,7 +69817,7 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "Agentic AI"
     ],
     "regions": [
       "Europe Research"
@@ -69689,7 +69880,8 @@
     ],
     "domains": [
       "AI and ML",
-      "Reinforcement Learning"
+      "Reinforcement Learning",
+      "Books"
     ],
     "upvotes": 0,
     "stars": 0,
@@ -69751,7 +69943,7 @@
       "Agentic AI & Robotic Agents"
     ],
     "domains": [
-      "AI and ML"
+      "Agentic AI"
     ],
     "policies": [],
     "frameworks": [
