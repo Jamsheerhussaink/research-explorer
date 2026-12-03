@@ -13,7 +13,7 @@ export type SortMode =
 
 export interface ResearchItem {
   id: string;
-  kind: "paper" | "repo" | "blog" | "video" | "resource" | string;
+  kind: "paper" | "book" | "repo" | "blog" | "video" | "resource" | string;
   title: string;
   authors?: string[];
   abstract?: string;

@@ -868,6 +868,7 @@ export default function App() {
                         <SelectContent>
                           <SelectItem value="all">All kinds</SelectItem>
                           <SelectItem value="paper">Papers</SelectItem>
+                          <SelectItem value="book">Books &amp; Textbooks</SelectItem>
                           <SelectItem value="repo">GitHub Repos</SelectItem>
                           <SelectItem value="blog">Blogs &amp; Articles</SelectItem>
                           <SelectItem value="video">Talks &amp; Videos</SelectItem>

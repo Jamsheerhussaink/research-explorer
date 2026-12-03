@@ -23,7 +23,7 @@ def main() -> None:
     parser.add_argument(
         "--kind",
         default="resource",
-        choices=["paper", "repo", "blog", "video", "resource"],
+        choices=["paper", "book", "repo", "blog", "video", "resource"],
         help="Content type.",
     )
     parser.add_argument("--summary", default="", help="Short summary or abstract.")

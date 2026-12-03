@@ -81,6 +81,7 @@ export function AddItemDialog({ open, onOpenChange, onSaveItem }: AddModalProps)
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="paper">Paper</SelectItem>
+                  <SelectItem value="book">Book / Textbook</SelectItem>
                   <SelectItem value="blog">Blog / Article</SelectItem>
                   <SelectItem value="repo">GitHub Repo</SelectItem>
                   <SelectItem value="video">Talk / Video</SelectItem>

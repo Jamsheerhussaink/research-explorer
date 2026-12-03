@@ -74,6 +74,9 @@ TAXONOMY: dict[str, dict[str, list[str]]] = {
             r"\boffline rl\b", r"\boffline reinforcement\b", r"\boffline[- ]to[- ]online\b",
             r"\bconservative q[- ]learning\b", r"\bcql\b", r"\bimplicit q[- ]learning\b", r"\biql\b",
             r"\bdecision transformer\b", r"\btd3\+bc\b", r"\bcal[- ]ql\b", r"\bawac\b",
+            r"\bflow q[- ]learning\b", r"\bfql\b", r"\bq[- ]chunking\b", r"\bdecoupled q[- ]chunking\b",
+            r"\bconrft\b", r"\bhil[- ]serl\b", r"\brlpd\b", r"\brecap\b", r"\bpistar\b",
+            r"\bidql\b", r"\bdiffusion[- ]ql\b",
             r"\bd4rl\b", r"\bd3rlpy\b", r"\bcontrol barrier\b", r"\bsafe rl\b",
             r"\bconstrained rl\b", r"\bresidual polic",
         ],
@@ -194,21 +197,26 @@ POLICY_RULES: dict[str, list[str]] = {
     ],
     "Diffusion / Flow Policy": [
         r"\bdiffusion polic", r"\bflow matching\b", r"\brectified flow\b",
+        r"\bflow q[- ]learning\b", r"\bfql\b", r"\bconrft\b", r"\bdiffusion[- ]ql\b",
         r"\bscore[- ]based polic", r"\bconsistency polic", r"\bgenerative polic",
     ],
     "IMLE Policy": [
         r"\bimle\b", r"\bimplicit maximum likelihood\b",
     ],
     "Action Chunking / ACT": [
-        r"\baction chunk", r"\baloha\b", r"\bvisuomotor polic", r"\bbehavior cloning\b", r"\bimitation learning\b",
+        r"\baction chunk", r"\bq[- ]chunking\b", r"\bdecoupled q[- ]chunking\b",
+        r"\baloha\b", r"\bvisuomotor polic", r"\bbehavior cloning\b", r"\bimitation learning\b",
     ],
     "Online RL (PPO / SAC / GRPO)": [
         r"\bppo\b", r"\bproximal policy optimization\b", r"\bsac\b", r"\bsoft actor[- ]critic\b",
         r"\btd3\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b", r"\bpolicy gradient\b", r"\bactor[- ]critic\b",
     ],
-    "Offline RL (CQL / IQL / Cal-QL)": [
+    "Offline RL (CQL / IQL / FQL / QC)": [
         r"\boffline rl\b", r"\boffline reinforcement\b", r"\boffline[- ]to[- ]online\b",
         r"\bconservative q[- ]learning\b", r"\bcql\b", r"\bimplicit q[- ]learning\b", r"\biql\b",
+        r"\bidql\b", r"\bdiffusion[- ]ql\b", r"\bflow q[- ]learning\b", r"\bfql\b",
+        r"\bq[- ]chunking\b", r"\bdecoupled q[- ]chunking\b", r"\bconrft\b",
+        r"\bhil[- ]serl\b", r"\brlpd\b", r"\brecap\b",
         r"\bdecision transformer\b", r"\btd3\+bc\b", r"\bcal[- ]ql\b", r"\bawac\b",
     ],
     "World Model Policy": [
@@ -226,7 +234,11 @@ POLICY_RULES: dict[str, list[str]] = {
 
 FRAMEWORK_RULES: dict[str, list[str]] = {
     "LeRobot": [
-        r"\blerobot\b", r"huggingface/lerobot",
+        r"\blerobot\b", r"huggingface/lerobot", r"lerobot_robot_piper", r"lerobot_piper3",
+    ],
+    "Piper & Real-Robot Stack": [
+        r"\blerobot_robot_piper\b", r"\blerobot_piper3\b", r"\bpiper_sdk\b", r"\bagilex piper\b",
+        r"\bpistar\b", r"ybpy/pistar", r"rail-berkeley/hil-serl",
     ],
     "Isaac Lab / Sim": [
         r"\bisaac\s?(?:lab|sim|gym)\b", r"isaac-sim/isaaclab",
@@ -234,8 +246,9 @@ FRAMEWORK_RULES: dict[str, list[str]] = {
     "MuJoCo / dm_control": [
         r"\bmujoco\b", r"\bdm_control\b", r"\bmjx\b", r"google-deepmind/mujoco",
     ],
-    "d3rlpy / OfflineRL-Kit": [
+    "d3rlpy / OfflineRL-Kit / QC": [
         r"\bd3rlpy\b", r"\bofflinerl-kit\b", r"offlinerl",
+        r"colinqiyangli/qc", r"colinqiyangli/dqc", r"seohongpark/fql", r"cccedric/conrft",
     ],
     "D4RL / Minari": [
         r"\bd4rl\b", r"\bminari\b", r"farama-foundation",
@@ -282,8 +295,22 @@ TAG_RULES: dict[str, list[str]] = {
     "Vision Robotics": [r"\brgb[- ]?d\b", r"\bvisual servoing\b", r"\b3d perception\b"],
     "Offline RL": [
         r"\boffline rl\b", r"\boffline reinforcement\b", r"\bcql\b", r"\bconservative q[- ]learning\b",
-        r"\biql\b", r"\bimplicit q[- ]learning\b", r"\bdecision transformer\b", r"\btd3\+bc\b",
-        r"\bcal[- ]ql\b", r"\bawac\b", r"\bd4rl\b", r"\bd3rlpy\b", r"\boffline[- ]to[- ]online\b",
+        r"\biql\b", r"\bimplicit q[- ]learning\b", r"\bidql\b", r"\bdiffusion[- ]ql\b",
+        r"\bflow q[- ]learning\b", r"\bfql\b", r"\bq[- ]chunking\b", r"\bdecoupled q[- ]chunking\b",
+        r"\bconrft\b", r"\bhil[- ]serl\b", r"\brlpd\b", r"\brecap\b",
+        r"\bdecision transformer\b", r"\btd3\+bc\b", r"\bcal[- ]ql\b", r"\bawac\b",
+        r"\bd4rl\b", r"\bd3rlpy\b", r"\boffline[- ]to[- ]online\b",
+    ],
+    "Book / Textbook": [
+        r"\btextbook\b", r"\bthis book\b", r"\bfirst principles\b",
+        r"\bprinciples of diffusion models\b", r"\bmodern robotics\b", r"\brobotic manipulation\b",
+        r"\bunderactuated robotics\b", r"\breinforcement learning:\s*an introduction\b",
+        r"\breinforcement learning:\s*theory and algorithms\b", r"\bunderstanding deep learning\b",
+        r"\balgorithms for reinforcement learning\b", r"\brobot learning:\s*a tutorial\b",
+        r"\bagentic large language models\b", r"\bformal algorithms for transformers\b",
+    ],
+    "Piper": [
+        r"\bpiper\b", r"\blerobot_robot_piper\b", r"\blerobot_piper3\b", r"\bpistar\b",
     ],
     "Agentic AI": [
         r"\bagentic\b", r"\bai agents?\b", r"\bautonomous agents?\b", r"\bmulti[- ]?agent\b",
@@ -507,6 +534,8 @@ def detect_entity_type(
     """Separate WHAT the artifact is (Framework/Tool vs Policy/Model vs Research Finding)."""
     kind = (item.get("kind") or "paper").lower()
     low_title = title.lower()
+    if kind == "book":
+        return "Research Finding"
     is_fw_title = any(
         re.search(pat, low_title, re.I)
         for pat in (
@@ -514,6 +543,7 @@ def detect_entity_type(
             r"\bsdk\b", r"\bengine\b", r"\blerobot\b", r"\bisaac ?lab\b", r"\bmujoco\b",
             r"\bd3rlpy\b", r"\bd4rl\b", r"\bminari\b", r"\bautogen\b", r"\blanggraph\b",
             r"\bofflinerl-kit\b", r"\brsl_rl\b", r"\blegged_gym\b", r"\bopenpi\b",
+            r"\bpistar\b", r"\bhil-serl\b", r"\bpiper",
         )
     )
     is_benchmark_or_finding = any(
@@ -522,16 +552,18 @@ def detect_entity_type(
             r"\bbenchmark\b", r"\bevaluat", r"\bsurvey\b", r"\bstudy\b", r"\banalysis\b",
             r"\bscaling law\b", r"\bunderstanding\b", r"\bfinding", r"\btowards\b",
             r"\bten years\b", r"\bempirical\b", r"\breworldbench\b", r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b",
+            r"\btutorial\b", r"\bfirst principles\b", r"\bprinciples of\b", r"\bintroduction to\b",
+            r"\btextbook\b", r"\bfoundations and modern\b", r"\bformal algorithms\b",
         )
     )
     is_policy_title = any(
         re.search(pat, low_title, re.I)
         for pat in (
-            r"\bpolic(?:y|ies)\b", r"\bvla\b", r"\btransformer\b", r"\bq-learning\b", r"\bppo\b",
-            r"\bsac\b", r"\btd3\b", r"\bcal-ql\b", r"\bdiffusion\b", r"\bflow\b", r"\bimle\b",
-            r"\bworld model\b", r"\breact\b", r"\bsaycan\b", r"\bvoxposer\b", r"\bopenpi\b",
-            r"\bopenvla\b", r"\bpi0\b", r"\bπ0\b", r"\bgr00t\b", r"\brdt\b", r"\bx-vla\b",
-            r"\bcontrol\b", r"\bplanner\b", r"\bagent(?:ic)?\b",
+            r"\bpolic(?:y|ies)\b", r"\bvla\b", r"\btransformer\b", r"\bq-learning\b", r"\bq-chunking\b",
+            r"\bppo\b", r"\bsac\b", r"\btd3\b", r"\bcal-ql\b", r"\bconrft\b", r"\bdiffusion\b",
+            r"\bflow\b", r"\bimle\b", r"\bworld model\b", r"\breact\b", r"\bsaycan\b", r"\bvoxposer\b",
+            r"\bopenpi\b", r"\bopenvla\b", r"\bpi0\b", r"\bπ0\b", r"\bgr00t\b", r"\brdt\b", r"\bx-vla\b",
+            r"\bcontrol\b", r"\bplanner\b", r"\bagent(?:ic)?\b", r"\brlpd\b", r"\brecap\b",
         )
     )
 
@@ -646,8 +678,12 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
         tr_name = tr["name"]
         kw_hits = sum(1 for kw in tr.get("keywords", []) if kw_matches(kw, combined))
         cat_hit = bool(item_cats & set(tr.get("categories", [])))
-        if kw_hits >= 1 or (cat_hit and item.get("source") == "manual"):
+        if kw_hits >= 1:
             matched_tracks.append(tr_name)
+    if not matched_tracks:
+        for tr in tracks_cfg:
+            if bool(item_cats & set(tr.get("categories", []))):
+                matched_tracks.append(tr["name"])
     if not matched_tracks and item.get("track"):
         matched_tracks = [item["track"]]
     if not matched_tracks:

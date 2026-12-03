@@ -46,7 +46,21 @@
         "2110.06169",
         "2106.01345",
         "2106.06860",
-        "2004.07219"
+        "2004.07219",
+        "2608.00133",
+        "2610.13455",
+        "2510.21890",
+        "2510.12403",
+        "2502.02538",
+        "2502.05450",
+        "2511.14759",
+        "2410.21845",
+        "2512.10926",
+        "2302.02948",
+        "2208.06193",
+        "2005.01643",
+        "1811.12560",
+        "2408.07712"
       ]
     },
     "openalex": {
@@ -134,7 +148,16 @@
         "microsoft/autogen",
         "langchain-ai/langgraph",
         "MineDojo/Voyager",
-        "huangwl18/VoxPoser"
+        "huangwl18/VoxPoser",
+        "seohongpark/fql",
+        "cccedric/conrft",
+        "ColinQiyangLi/qc",
+        "ColinQiyangLi/dqc",
+        "rail-berkeley/hil-serl",
+        "ybpy/pistar",
+        "WeGo-Robotics/lerobot_robot_piper",
+        "WilbertYuan/lerobot_piper3",
+        "yihaosun1124/OfflineRL-Kit"
       ]
     }
   },
@@ -186,6 +209,7 @@
       "keywords": [
         "reinforcement learning", "offline rl", "offline reinforcement learning", "model-based rl", "ppo", "sac", "td3", "grpo", "rlhf",
         "cql", "conservative q-learning", "iql", "implicit q-learning", "decision transformer", "td3+bc", "cal-ql", "awac", "d4rl", "d3rlpy",
+        "flow q-learning", "q-chunking", "conrft", "hil-serl", "rlpd", "pistar", "piper",
         "model predictive control", "mpc", "optimal control", "mujoco", "isaac", "isaac lab",
         "physics simulation", "digital twin", "domain randomization", "domain randomisation",
         "residual policy", "implicit maximum likelihood", "imle", "legged", "quadruped", "policy gradient",
