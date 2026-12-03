@@ -64,62 +64,17 @@ const INITIAL_FILTER: FilterState = {
   page: 1,
 };
 
-function readInitialView(): AppView {
-  const p = new URLSearchParams(window.location.search);
-  const v = (p.get("view") || "").toLowerCase();
-  if (v === "dashboard" || v === "browse" || v === "global" || v === "queue" || v === "map") {
-    return v;
-  }
-  // If user arrives with active search/filter query params, open Browse directly
-  if (p.get("q") || p.get("domain") || p.get("stream") || p.get("region") || p.get("entity") || p.get("policy") || p.get("framework") || p.get("link")) {
-    return "browse";
-  }
-  return "map";
-}
-
-function readInitialQuery(): FilterState {
-  const p = new URLSearchParams(window.location.search);
-  return {
-    q: p.get("q") || "",
-    q2: p.get("q2") || "",
-    q3: p.get("q3") || "",
-    mode: p.get("mode") === "or" ? "or" : "and",
-    domain: p.get("domain") || "",
-    region: p.get("region") || "",
-    stream: p.get("stream") || "",
-    scope: p.get("scope") || "",
-    kind: p.get("kind") || "",
-    source: p.get("source") || "",
-    year: p.get("year") || "",
-    month: p.get("month") || "",
-    area: p.get("area") || "",
-    topic: p.get("topic") || "",
-    method: p.get("method") || "",
-    entity: p.get("entity") || "",
-    policy: p.get("policy") || "",
-    framework: p.get("framework") || "",
-    status: p.get("status") || "",
-    collection: p.get("collection") || "",
-    link: p.get("link") || "",
-    author: p.get("author") || "",
-    tags: p.get("tags") ? p.get("tags")!.split("|").filter(Boolean) : [],
-    sort: (p.get("sort") as SortMode) || "newest",
-    pageSize: Number(p.get("size")) || 25,
-    page: Math.max(1, Number(p.get("page")) || 1),
-  };
-}
-
 export default function App() {
   const [baseItems, setBaseItems] = useState<ResearchItem[]>([]);
   const [meta, setMeta] = useState<MetaData>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
 
-  const [view, setView] = useState<AppView>(() => readInitialView());
+  const [view, setView] = useState<AppView>("map");
   const [mapLens, setMapLens] = useState<MapLens>("topics");
   const [selectedClusterId, setSelectedClusterId] = useState<string | null>(null);
 
-  const [filter, setFilter] = useState<FilterState>(() => readInitialQuery());
+  const [filter, setFilter] = useState<FilterState>(() => INITIAL_FILTER);
   const deferredFilter = useDeferredValue(filter);
 
   const [commandOpen, setCommandOpen] = useState(false);
@@ -201,39 +156,12 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [commandOpen, addOpen, backupOpen, view, selectedClusterId]);
 
-  // Sync URL query params
+  // Keep the browser URL at the root path so launching or refreshing always opens the Home page
   useEffect(() => {
-    const p = new URLSearchParams();
-    if (view !== "map") p.set("view", view);
-    if (filter.q) p.set("q", filter.q);
-    if (filter.q2) p.set("q2", filter.q2);
-    if (filter.q3) p.set("q3", filter.q3);
-    if (filter.mode !== "and") p.set("mode", filter.mode);
-    if (filter.domain) p.set("domain", filter.domain);
-    if (filter.region) p.set("region", filter.region);
-    if (filter.stream) p.set("stream", filter.stream);
-    if (filter.scope) p.set("scope", filter.scope);
-    if (filter.kind) p.set("kind", filter.kind);
-    if (filter.source) p.set("source", filter.source);
-    if (filter.year) p.set("year", filter.year);
-    if (filter.month) p.set("month", filter.month);
-    if (filter.area) p.set("area", filter.area);
-    if (filter.topic) p.set("topic", filter.topic);
-    if (filter.method) p.set("method", filter.method);
-    if (filter.entity) p.set("entity", filter.entity);
-    if (filter.policy) p.set("policy", filter.policy);
-    if (filter.framework) p.set("framework", filter.framework);
-    if (filter.status) p.set("status", filter.status);
-    if (filter.collection) p.set("collection", filter.collection);
-    if (filter.link) p.set("link", filter.link);
-    if (filter.author) p.set("author", filter.author);
-    if (filter.tags.length) p.set("tags", filter.tags.join("|"));
-    if (filter.sort !== "newest") p.set("sort", filter.sort);
-    if (filter.pageSize !== 25) p.set("size", String(filter.pageSize));
-    if (filter.page > 1) p.set("page", String(filter.page));
-    const qs = p.toString();
-    window.history.replaceState(null, "", `${window.location.pathname}${qs ? `?${qs}` : ""}`);
-  }, [filter, view]);
+    if (window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
 
   const allItems = useMemo(() => prepareCorpus(baseItems, userState, meta), [baseItems, userState, meta]);
   const vocab = useMemo(() => buildVocabulary(allItems), [allItems]);
