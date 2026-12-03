@@ -50,7 +50,8 @@ export function GlobalStreams({ allItems, activeStream, onSelectStream, onFilter
   }, [allItems]);
 
   const regionalStreams = RESEARCH_STREAMS.filter((s) => s.group === "region");
-  const focusStreams = RESEARCH_STREAMS.filter((s) => s.group === "focus");
+  const policyStreams = RESEARCH_STREAMS.filter((s) => s.group === "policy");
+  const frameworkStreams = RESEARCH_STREAMS.filter((s) => s.group === "framework");
 
   const renderOpenCard = (stream: (typeof RESEARCH_STREAMS)[number]) => {
     const active = activeStream === stream.id;
@@ -120,10 +121,16 @@ export function GlobalStreams({ allItems, activeStream, onSelectStream, onFilter
         {regionalStreams.map(renderOpenCard)}
       </div>
 
-      {/* TECHNICAL & IMPLEMENTATION STREAMS — OPEN TOP-BORDER GRID */}
-      <div className="hb-kicker mb-2">Core technical &amp; code streams</div>
+      {/* POLICIES & MODELS — SEPARATE SECTION */}
+      <div className="hb-kicker mb-2">Policies &amp; foundation models</div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-x-9 mb-8">
+        {policyStreams.map(renderOpenCard)}
+      </div>
+
+      {/* FRAMEWORKS, SIMULATORS & TOOLKITS — SEPARATE SECTION */}
+      <div className="hb-kicker mb-2">Frameworks, simulators &amp; infrastructure</div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 mb-10">
-        {focusStreams.map(renderOpenCard)}
+        {frameworkStreams.map(renderOpenCard)}
       </div>
 
       {/* 3-COLUMN DOTTED-LEADER LAB DIRECTORY */}

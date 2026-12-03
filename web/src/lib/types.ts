@@ -44,6 +44,9 @@ export interface ResearchItem {
   areas?: string[];
   topics?: string[];
   methods?: string[];
+  policies?: string[];
+  frameworks?: string[];
+  entity_type?: "Policy / Model" | "Framework / Tool" | "Research Finding" | string;
   tags?: string[];
   manual_tags?: string[];
   isCustom?: boolean;
@@ -105,6 +108,9 @@ export interface FilterState {
   area: string;
   topic: string;
   method: string;
+  entity: string;
+  policy: string;
+  framework: string;
   status: string;
   collection: string;
   link: string;

@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   DOMAIN_OPTIONS,
+  ENTITY_OPTIONS,
   MONTH_NAMES,
   RANK_VIEW_KEYS,
   REGION_OPTIONS,
@@ -50,6 +51,9 @@ const INITIAL_FILTER: FilterState = {
   area: "",
   topic: "",
   method: "",
+  entity: "",
+  policy: "",
+  framework: "",
   status: "",
   collection: "",
   link: "",
@@ -67,7 +71,7 @@ function readInitialView(): AppView {
     return v;
   }
   // If user arrives with active search/filter query params, open Browse directly
-  if (p.get("q") || p.get("domain") || p.get("stream") || p.get("region") || p.get("link")) {
+  if (p.get("q") || p.get("domain") || p.get("stream") || p.get("region") || p.get("entity") || p.get("policy") || p.get("framework") || p.get("link")) {
     return "browse";
   }
   return "map";
@@ -91,6 +95,9 @@ function readInitialQuery(): FilterState {
     area: p.get("area") || "",
     topic: p.get("topic") || "",
     method: p.get("method") || "",
+    entity: p.get("entity") || "",
+    policy: p.get("policy") || "",
+    framework: p.get("framework") || "",
     status: p.get("status") || "",
     collection: p.get("collection") || "",
     link: p.get("link") || "",
@@ -213,6 +220,9 @@ export default function App() {
     if (filter.area) p.set("area", filter.area);
     if (filter.topic) p.set("topic", filter.topic);
     if (filter.method) p.set("method", filter.method);
+    if (filter.entity) p.set("entity", filter.entity);
+    if (filter.policy) p.set("policy", filter.policy);
+    if (filter.framework) p.set("framework", filter.framework);
     if (filter.status) p.set("status", filter.status);
     if (filter.collection) p.set("collection", filter.collection);
     if (filter.link) p.set("link", filter.link);
@@ -248,6 +258,8 @@ export default function App() {
     const sources = [...new Set(allItems.flatMap((i) => i.sources || []))];
     const areas = [...new Set(allItems.flatMap((i) => i.areas || []))].sort();
     const methods = [...new Set(allItems.flatMap((i) => i.methods || []))].sort();
+    const policies = [...new Set(allItems.flatMap((i) => i.policies || []))].sort();
+    const frameworks = [...new Set(allItems.flatMap((i) => i.frameworks || []))].sort();
     const topicMap = new Map<string, Set<string>>();
     const yearCounts = new Map<string, number>();
     const monthCounts = new Map<string, number>();
@@ -270,7 +282,7 @@ export default function App() {
     }
     const yearOptions = [...yearCounts.entries()].sort((a, b) => b[0].localeCompare(a[0]));
     const topicGroups = [...topicMap.entries()].sort((a, b) => a[0].localeCompare(b[0]));
-    return { tracks, sources, areas, methods, yearOptions, monthCounts, topicGroups };
+    return { tracks, sources, areas, methods, policies, frameworks, yearOptions, monthCounts, topicGroups };
   }, [allItems]);
 
   const baseForTags = useMemo(
@@ -430,6 +442,9 @@ export default function App() {
   if (filter.area) activeChips.push({ key: "area", label: `Area: ${filter.area}` });
   if (filter.topic) activeChips.push({ key: "topic", label: `Subtopic: ${filter.topic.split(" > ").pop()}` });
   if (filter.method) activeChips.push({ key: "method", label: `Method: ${filter.method}` });
+  if (filter.entity) activeChips.push({ key: "entity", label: `What it is: ${filter.entity}` });
+  if (filter.policy) activeChips.push({ key: "policy", label: `Policy: ${filter.policy}` });
+  if (filter.framework) activeChips.push({ key: "framework", label: `Framework: ${filter.framework}` });
   if (filter.status) activeChips.push({ key: "status", label: `Status: ${filter.status === "new" ? "New" : STATUS_LABELS[filter.status] || filter.status}` });
   if (filter.collection) activeChips.push({ key: "collection", label: `Collection: ${filter.collection}` });
   if (filter.link) activeChips.push({ key: "link", label: `View: ${filter.link}` });
@@ -462,6 +477,9 @@ export default function App() {
     filter.source,
     filter.topic,
     filter.method,
+    filter.entity,
+    filter.policy,
+    filter.framework,
     filter.collection,
     filter.link && !rankLinks.has(filter.link) ? filter.link : "",
   ].filter(Boolean).length;
@@ -533,6 +551,7 @@ export default function App() {
               allItems={allItems}
               meta={meta}
               domain={filter.domain}
+              entity={filter.entity}
               view={filter.link}
               year={filter.year}
               month={filter.month}
@@ -541,6 +560,7 @@ export default function App() {
               stats={globalStats}
               getItemMeta={getItemMeta}
               onDomainChange={(d) => patchFilter({ domain: d })}
+              onEntityChange={(e) => patchFilter({ entity: e })}
               onViewChange={handleViewChange}
               onYearChange={(y) => patchFilter({ year: y })}
               onMonthChange={(m) => patchFilter({ month: m })}
@@ -589,31 +609,60 @@ export default function App() {
 
           {view === "browse" && (
             <section id="search" className="pb-10">
-              {/* DOMAIN SWITCHER + EDITORIAL HEADER */}
-              <div className="flex flex-wrap items-center gap-1.5 mb-6">
-                <button
-                  type="button"
-                  onClick={() => patchFilter({ domain: "" })}
-                  className={cn(
-                    "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
-                    filter.domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
-                  )}
-                >
-                  All categories
-                </button>
-                {DOMAIN_OPTIONS.map((d) => (
+              {/* DOMAIN + IDENTITY ("WHAT IT IS") SWITCHERS */}
+              <div className="space-y-2 mb-6">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
-                    key={d}
                     type="button"
-                    onClick={() => patchFilter({ domain: filter.domain === d ? "" : d })}
+                    onClick={() => patchFilter({ domain: "" })}
                     className={cn(
                       "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
-                      filter.domain === d ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                      filter.domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
                     )}
                   >
-                    {d}
+                    All categories
                   </button>
-                ))}
+                  {DOMAIN_OPTIONS.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      onClick={() => patchFilter({ domain: filter.domain === d ? "" : d })}
+                      className={cn(
+                        "h-7 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                        filter.domain === d ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                      )}
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] text-hb-dim hb-mono-half mr-1">What it is:</span>
+                  <button
+                    type="button"
+                    onClick={() => patchFilter({ entity: "" })}
+                    className={cn(
+                      "h-6 rounded-[5px] border px-2 text-[11.5px] transition-colors",
+                      filter.entity === "" ? "border-hb-hot bg-hb-hot text-hb-bg" : "border-hb-line text-hb-dim hover:text-hb-ink"
+                    )}
+                  >
+                    All types
+                  </button>
+                  {ENTITY_OPTIONS.map((et) => (
+                    <button
+                      key={et}
+                      type="button"
+                      onClick={() => patchFilter({ entity: filter.entity === et ? "" : et })}
+                      className={cn(
+                        "h-6 rounded-[5px] border px-2 text-[11.5px] transition-colors",
+                        filter.entity === et ? "border-hb-hot bg-hb-hot text-hb-bg" : "border-hb-line text-hb-dim hover:text-hb-ink"
+                      )}
+                    >
+                      {et}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               <div className="max-w-[700px] mb-6">
@@ -857,6 +906,22 @@ export default function App() {
                         </SelectContent>
                       </Select>
 
+                      <Select value={filter.policy || "all"} onValueChange={(v) => patchFilter({ policy: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All policies" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All policies</SelectItem>
+                          {facets.policies.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
+                      <Select value={filter.framework || "all"} onValueChange={(v) => patchFilter({ framework: v === "all" ? "" : v })}>
+                        <SelectTrigger><SelectValue placeholder="All frameworks" /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="all">All frameworks</SelectItem>
+                          {facets.frameworks.map((fw) => <SelectItem key={fw} value={fw}>{fw}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+
                       <Select value={filter.collection || "all"} onValueChange={(v) => patchFilter({ collection: v === "all" ? "" : v })}>
                         <SelectTrigger><SelectValue placeholder="All collections" /></SelectTrigger>
                         <SelectContent>
@@ -1069,6 +1134,9 @@ export default function App() {
                       onToggleCollection={(c) => toggleCollectionOnItem(item.id, c)}
                       onFilterAuthor={(author) => patchFilter({ author })}
                       onFilterTopic={(topic) => patchFilter({ topic })}
+                      onFilterPolicy={(policy) => patchFilter({ policy })}
+                      onFilterFramework={(framework) => patchFilter({ framework })}
+                      onFilterEntity={(entity) => patchFilter({ entity })}
                       onToggleTag={(tag) =>
                         patchFilter({
                           tags: filter.tags.includes(tag) ? filter.tags : [...filter.tags, tag],
@@ -1170,6 +1238,18 @@ export default function App() {
               }}
               onFilterMethod={(method) => {
                 patchFilter({ method });
+                navigateView("browse");
+              }}
+              onFilterEntity={(entity) => {
+                patchFilter({ entity });
+                navigateView("browse");
+              }}
+              onFilterPolicy={(policy) => {
+                patchFilter({ policy });
+                navigateView("browse");
+              }}
+              onFilterFramework={(framework) => {
+                patchFilter({ framework });
                 navigateView("browse");
               }}
               onFilterTag={(tag) => {

@@ -18,6 +18,9 @@ interface PaperCardProps {
   onToggleCollection: (name: string) => void;
   onFilterAuthor: (author: string) => void;
   onFilterTopic: (topic: string) => void;
+  onFilterPolicy?: (policy: string) => void;
+  onFilterFramework?: (fw: string) => void;
+  onFilterEntity?: (entity: string) => void;
   onToggleTag: (tag: string) => void;
   onDeleteCustom?: () => void;
 }
@@ -61,6 +64,9 @@ export function PaperCard({
   onToggleCollection,
   onFilterAuthor,
   onFilterTopic,
+  onFilterPolicy,
+  onFilterFramework,
+  onFilterEntity,
   onToggleTag,
   onDeleteCustom,
 }: PaperCardProps) {
@@ -90,7 +96,10 @@ export function PaperCard({
     .join(" · ");
 
   const visibleTopics = (item.topics || []).filter((t) => !t.endsWith("General")).slice(0, 2);
+  const visiblePolicies = (item.policies || []).slice(0, 2);
+  const visibleFrameworks = (item.frameworks || []).slice(0, 2);
   const visibleTags = (item.tags || []).slice(0, 3);
+  const entityType = item.entity_type || (item.kind === "repo" ? "Framework / Tool" : "Research Finding");
 
   const mainUrl = safeUrl(item.url);
   const pdfUrl = safeUrl(item.pdf);
@@ -161,6 +170,21 @@ export function PaperCard({
             {item._isNew && (
               <span className="rounded-[4px] border border-hb-hot px-1 py-0 text-[10px] text-hb-hot">NEW</span>
             )}
+            <button
+              type="button"
+              onClick={() => onFilterEntity?.(entityType)}
+              title="What this artifact is"
+              className={cn(
+                "rounded-[4px] border px-1.5 py-0 text-[10.5px] hb-mono transition-colors",
+                entityType === "Policy / Model"
+                  ? "border-hb-hot/60 text-hb-hot"
+                  : entityType === "Framework / Tool"
+                    ? "border-hb-ink/40 text-hb-ink"
+                    : "border-hb-line text-hb-dim hover:text-hb-ink"
+              )}
+            >
+              {entityType}
+            </button>
             <span>{subMeta}</span>
           </div>
 
@@ -192,8 +216,30 @@ export function PaperCard({
               </span>
             )}
 
-            {(visibleTopics.length > 0 || visibleTags.length > 0) && (
+            {(visiblePolicies.length > 0 || visibleFrameworks.length > 0 || visibleTopics.length > 0 || visibleTags.length > 0) && (
               <span className="inline-flex flex-wrap items-center gap-1.5">
+                {visiblePolicies.map((p) => (
+                  <button
+                    key={`pol-${p}`}
+                    type="button"
+                    title="Policy architecture"
+                    onClick={() => onFilterPolicy?.(p)}
+                    className="rounded-[4px] border border-hb-hot/40 bg-hb-inset px-1.5 py-0.5 text-[10.5px] text-hb-hot hover:border-hb-hot hb-mono-half"
+                  >
+                    Policy: {p}
+                  </button>
+                ))}
+                {visibleFrameworks.map((fw) => (
+                  <button
+                    key={`fw-${fw}`}
+                    type="button"
+                    title="Framework / Simulator"
+                    onClick={() => onFilterFramework?.(fw)}
+                    className="rounded-[4px] border border-hb-line bg-hb-raise px-1.5 py-0.5 text-[10.5px] text-hb-ink hover:border-hb-ink/60 hb-mono-half"
+                  >
+                    FW: {fw}
+                  </button>
+                ))}
                 {visibleTopics.map((t) => (
                   <button
                     key={t}
@@ -316,12 +362,76 @@ export function PaperCard({
         </div>
       </div>
 
-      {/* EXPANDED +/− ACCORDION DRAWER (ABSTRACT, NOTES, COLLECTIONS & BIBTEX CODE BLOCK) */}
+      {/* EXPANDED +/− ACCORDION DRAWER: SEPARATED IDENTIFICATION vs FINDINGS & NOTES */}
       {isExpanded && (
         <div className="hb-accordion-open mt-4 ml-0 sm:ml-[58px] space-y-4 rounded-[8px] border border-hb-line bg-hb-inset p-4 sm:p-5">
-          <p className="text-[14.5px] leading-[1.6] text-hb-ink/95">
-            <Highlighted text={item.abstract || "No abstract provided."} terms={highlightTerms} />
-          </p>
+          {/* PART 1: WHAT IT IS · POLICIES VS FRAMEWORKS */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-b border-hb-line pb-3 text-[12px]">
+            <div>
+              <div className="text-[10.5px] uppercase tracking-[0.06em] text-hb-dim hb-mono-half mb-1">
+                What it is
+              </div>
+              <button
+                type="button"
+                onClick={() => onFilterEntity?.(entityType)}
+                className="text-hb-ink hover:text-hb-hot hb-mono-half"
+              >
+                {entityType} ({item.kind || "paper"})
+              </button>
+            </div>
+            <div>
+              <div className="text-[10.5px] uppercase tracking-[0.06em] text-hb-dim hb-mono-half mb-1">
+                Policies &amp; Models
+              </div>
+              {item.policies?.length ? (
+                <div className="flex flex-wrap gap-1">
+                  {item.policies.map((p) => (
+                    <button
+                      key={p}
+                      type="button"
+                      onClick={() => onFilterPolicy?.(p)}
+                      className="rounded-[4px] border border-hb-hot/40 px-1.5 py-0.5 text-[11px] text-hb-hot hover:border-hb-hot"
+                    >
+                      {p}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-hb-dim/70">—</span>
+              )}
+            </div>
+            <div>
+              <div className="text-[10.5px] uppercase tracking-[0.06em] text-hb-dim hb-mono-half mb-1">
+                Frameworks &amp; Sims
+              </div>
+              {item.frameworks?.length ? (
+                <div className="flex flex-wrap gap-1">
+                  {item.frameworks.map((fw) => (
+                    <button
+                      key={fw}
+                      type="button"
+                      onClick={() => onFilterFramework?.(fw)}
+                      className="rounded-[4px] border border-hb-line bg-hb-raise px-1.5 py-0.5 text-[11px] text-hb-ink hover:border-hb-dim"
+                    >
+                      {fw}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-hb-dim/70">—</span>
+              )}
+            </div>
+          </div>
+
+          {/* PART 2: RESEARCH FINDINGS & ABSTRACT */}
+          <div>
+            <div className="text-[10.5px] uppercase tracking-[0.06em] text-hb-hot hb-mono-half mb-1.5">
+              Research findings &amp; summary
+            </div>
+            <p className="text-[14.5px] leading-[1.6] text-hb-ink/95">
+              <Highlighted text={item.abstract || "No abstract provided."} terms={highlightTerms} />
+            </p>
+          </div>
 
           {(item.tracks?.length || item.methods?.length || item.added_at) && (
             <div className="flex flex-wrap gap-x-5 gap-y-1 text-[12px] text-hb-dim hb-mono-half">

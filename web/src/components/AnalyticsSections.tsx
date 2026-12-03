@@ -19,6 +19,9 @@ interface AnalyticsProps {
   onFilterArea: (area: string) => void;
   onFilterTopic: (topic: string) => void;
   onFilterMethod: (method: string) => void;
+  onFilterEntity?: (entity: string) => void;
+  onFilterPolicy?: (policy: string) => void;
+  onFilterFramework?: (fw: string) => void;
   onFilterTag: (tag: string) => void;
   onFilterAuthor: (author: string) => void;
   onFilterYearMonth: (year: string, month: string) => void;
@@ -77,6 +80,9 @@ export function AnalyticsSections({
   onFilterArea,
   onFilterTopic,
   onFilterMethod,
+  onFilterEntity,
+  onFilterPolicy,
+  onFilterFramework,
   onFilterTag,
   onFilterAuthor,
   onFilterYearMonth,
@@ -104,6 +110,9 @@ export function AnalyticsSections({
     const areaMap = new Map<string, { total: number; subs: Map<string, number> }>();
     const subCounts = new Map<string, number>();
     const methodCounts = new Map<string, number>();
+    const policyCounts = new Map<string, number>();
+    const frameworkCounts = new Map<string, number>();
+    const entityCounts = new Map<string, number>();
     const tagCounts = new Map<string, number>();
     const matrix = new Map<string, number>();
     const monthBuckets = new Map<string, Map<string, number>>();
@@ -124,6 +133,10 @@ export function AnalyticsSections({
         if (!top.endsWith("General")) subCounts.set(top, (subCounts.get(top) || 0) + 1);
       }
       for (const m of item.methods || []) methodCounts.set(m, (methodCounts.get(m) || 0) + 1);
+      for (const p of item.policies || []) policyCounts.set(p, (policyCounts.get(p) || 0) + 1);
+      for (const fw of item.frameworks || []) frameworkCounts.set(fw, (frameworkCounts.get(fw) || 0) + 1);
+      const et = item.entity_type || "Research Finding";
+      entityCounts.set(et, (entityCounts.get(et) || 0) + 1);
       for (const t of item.tags || []) tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
       for (const a of item.areas || []) {
         for (const m of item.methods || []) {
@@ -153,6 +166,9 @@ export function AnalyticsSections({
 
     const topSubs = [...subCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
     const topMethods = [...methodCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+    const topPolicies = [...policyCounts.entries()].sort((a, b) => b[1] - a[1]);
+    const topFrameworks = [...frameworkCounts.entries()].sort((a, b) => b[1] - a[1]);
+    const sortedEntities = [...entityCounts.entries()].sort((a, b) => b[1] - a[1]);
     const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 14);
 
     const hmAreas = sortedAreas.map((x) => x[0]).filter((a) => a !== "Other").slice(0, 6);
@@ -193,6 +209,9 @@ export function AnalyticsSections({
       maxSubCount,
       topSubs,
       topMethods,
+      topPolicies,
+      topFrameworks,
+      sortedEntities,
       topTags,
       hmAreas,
       hmMethods,
@@ -385,10 +404,45 @@ export function AnalyticsSections({
         </div>
       </section>
 
-      {/* AREAS & METHODS WITH SIGNATURE COMB BARS + MATRIX */}
+      {/* AREAS & SEPARATED POLICIES VS FRAMEWORKS + IDENTITY */}
       <section id="topics" className="space-y-8">
         <div>
-          <div className="hb-kicker mb-4">Top research subtopics</div>
+          <div className="hb-kicker mb-3">What it is · Identity vs Research Findings</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 border-y border-hb-line py-4">
+            {eda.sortedEntities.map(([label, count]) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => onFilterEntity?.(label)}
+                className="group flex items-baseline justify-between gap-3 rounded-[6px] border border-hb-line bg-hb-inset px-3.5 py-2.5 text-left hover:border-hb-hot transition-colors"
+              >
+                <span className="text-[13.5px] text-hb-ink group-hover:text-hb-hot transition-colors">{label}</span>
+                <span className="text-[15px] text-hb-hot hb-mono">{count.toLocaleString()}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+          <div>
+            <div className="hb-kicker mb-4">Policies &amp; algorithms (separate)</div>
+            <CombBarList
+              rows={eda.topPolicies.map(([label, count]) => ({ label, count }))}
+              onClickRow={(p) => (onFilterPolicy ? onFilterPolicy(p) : onFilterMethod(p))}
+            />
+          </div>
+
+          <div>
+            <div className="hb-kicker mb-4">Frameworks, simulators &amp; SDKs (separate)</div>
+            <CombBarList
+              rows={eda.topFrameworks.map(([label, count]) => ({ label, count }))}
+              onClickRow={(fw) => (onFilterFramework ? onFilterFramework(fw) : onFilterMethod(fw))}
+            />
+          </div>
+        </div>
+
+        <div>
+          <div className="hb-kicker mb-4">Research findings · Top subtopics</div>
           <CombBarList
             rows={eda.topSubs.map(([full, count]) => ({
               label: full.split(" > ")[1] || full,
@@ -401,7 +455,7 @@ export function AnalyticsSections({
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <div>
-            <div className="hb-kicker mb-4">Methods &amp; paradigms</div>
+            <div className="hb-kicker mb-4">General methods &amp; paradigms</div>
             <CombBarList
               rows={eda.topMethods.map(([label, count]) => ({ label, count }))}
               onClickRow={(m) => onFilterMethod(m)}

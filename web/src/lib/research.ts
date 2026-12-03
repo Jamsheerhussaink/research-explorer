@@ -30,6 +30,12 @@ export const DOMAIN_OPTIONS = [
   "Reinforcement Learning",
 ] as const;
 
+export const ENTITY_OPTIONS = [
+  "Policy / Model",
+  "Framework / Tool",
+  "Research Finding",
+] as const;
+
 export const REGION_OPTIONS = [
   "China Research",
   "USA Research",
@@ -38,7 +44,7 @@ export const REGION_OPTIONS = [
 
 export interface ResearchStream {
   id: string;
-  group: "region" | "focus";
+  group: "region" | "policy" | "framework";
   title: string;
   subtitle: string;
 }
@@ -64,33 +70,33 @@ export const RESEARCH_STREAMS: ResearchStream[] = [
   },
   {
     id: "rl",
-    group: "focus",
-    title: "Reinforcement Learning",
+    group: "policy",
+    title: "Reinforcement Learning Policies",
     subtitle: "PPO · SAC · Offline RL (CQL, IQL, Decision Transformer) · Model-based RL",
   },
   {
     id: "vla",
-    group: "focus",
-    title: "VLA & Foundation Models",
-    subtitle: "RDT · X-VLA · OpenVLA · π0 · newer models",
+    group: "policy",
+    title: "VLA & Foundation Policies",
+    subtitle: "RDT · X-VLA · OpenVLA · π0 · GR00T · Diffusion & IMLE Policies",
   },
   {
     id: "agentic",
-    group: "focus",
-    title: "Agentic AI & Robotics",
-    subtitle: "Multi-agent workflows · Tool use · ReAct · SayCan · Voyager · Embodied agents",
+    group: "policy",
+    title: "Agentic AI & Robotic Agents",
+    subtitle: "Multi-agent planning · Tool use · ReAct · SayCan · VoxPoser",
   },
   {
     id: "sim",
-    group: "focus",
-    title: "Simulation & Sim-to-Real",
-    subtitle: "MuJoCo · Isaac Lab · domain randomisation",
+    group: "framework",
+    title: "Simulation & Physics Frameworks",
+    subtitle: "MuJoCo · Isaac Lab · rsl_rl · legged_gym · domain randomisation",
   },
   {
     id: "implementations",
-    group: "focus",
-    title: "Research Implementations",
-    subtitle: "GitHub · datasets · checkpoints · reproduction",
+    group: "framework",
+    title: "Frameworks, SDKs & Benchmarks",
+    subtitle: "LeRobot · d3rlpy · D4RL · Minari · AutoGen · LangGraph · Checkpoints",
   },
 ];
 
@@ -152,11 +158,13 @@ export function matchesStream(item: ResearchItem, streamId: string): boolean {
       );
     case "vla":
       return (
+        (item.policies || []).includes("VLA Policy") ||
         topics.some((t) => t.includes("VLA") || t.includes("VLMs")) ||
         /\b(rdt[- ]?1b|robotics diffusion transformer|x-?vla|openvla|openpi|π_?0(?:\.5)?|pi0(?:\.5)?|rt-2|gr00t|gemini robotics|vision-language-action|\bvla\b)\b/i.test(blob)
       );
     case "sim":
       return (
+        (item.frameworks || []).some((f) => f.includes("Isaac") || f.includes("MuJoCo") || f.includes("ROS")) ||
         topics.some((t) => t.includes("Sim-to-Real") || t.includes("Physics Sim")) ||
         methods.includes("Sim-to-Real") ||
         tags.some((t) => t === "MuJoCo" || t === "Isaac Lab" || t === "Sim2Real") ||
@@ -166,8 +174,9 @@ export function matchesStream(item: ResearchItem, streamId: string): boolean {
       return (
         item.kind === "repo" ||
         Boolean(item.code) ||
+        (item.frameworks || []).length > 0 ||
         tags.some((t) => ["Dataset", "Checkpoints", "Reproduction", "LeRobot"].includes(t)) ||
-        /\b(github|dataset|datasets|checkpoint|checkpoints|weights|reproduc|lerobot|openpi|openvla)\b/i.test(blob)
+        /\b(github|dataset|datasets|checkpoint|checkpoints|weights|reproduc|lerobot|openpi|openvla|d3rlpy|d4rl|minari|autogen|langgraph)\b/i.test(blob)
       );
     default:
       return true;
@@ -332,6 +341,11 @@ export function classifyClientItem(raw: ResearchItem, meta: MetaData): ResearchI
     areas: raw.areas?.length ? raw.areas : areas,
     topics: raw.topics?.length ? raw.topics : topics,
     methods: raw.methods?.length ? raw.methods : methods,
+    policies: raw.policies?.length ? raw.policies : [],
+    frameworks: raw.frameworks?.length ? raw.frameworks : [],
+    entity_type:
+      raw.entity_type ||
+      (raw.kind === "repo" ? "Framework / Tool" : /benchmark|survey|study|analysis/i.test(raw.title || "") ? "Research Finding" : "Policy / Model"),
     tracks: raw.tracks?.length ? raw.tracks : tracks,
     domains: raw.domains?.length ? raw.domains : domains,
     sources: raw.sources?.length ? raw.sources : ["Manual"],
@@ -360,6 +374,9 @@ export function prepareCorpus(baseItems: ResearchItem[], userState: UserState, m
       (item.tags || []).join(" "),
       (item.topics || []).join(" "),
       (item.methods || []).join(" "),
+      (item.policies || []).join(" "),
+      (item.frameworks || []).join(" "),
+      item.entity_type,
       (item.tracks || []).join(" "),
       (item.domains || []).join(" "),
       (item.sources || []).join(" "),
@@ -436,6 +453,9 @@ export function filterAndSortItems(
     if (state.area && !(item.areas || []).includes(state.area)) continue;
     if (state.topic && !(item.topics || []).includes(state.topic)) continue;
     if (state.method && !(item.methods || []).includes(state.method)) continue;
+    if (state.entity && (item.entity_type || "Research Finding") !== state.entity) continue;
+    if (state.policy && !(item.policies || []).includes(state.policy)) continue;
+    if (state.framework && !(item.frameworks || []).includes(state.framework)) continue;
 
     if (state.status === "new" && !item._isNew) continue;
     if (state.status === "unreviewed" && u.status) continue;

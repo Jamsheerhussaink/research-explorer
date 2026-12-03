@@ -1,6 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { DOMAIN_OPTIONS, MONTH_NAMES, formatDisplayTitle, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
+import { DOMAIN_OPTIONS, ENTITY_OPTIONS, MONTH_NAMES, formatDisplayTitle, formatMetricBadge, isRecentDate, rankingScores } from "@/lib/research";
 import type { MetaData, ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ interface DashboardHubProps {
   allItems: ResearchItem[];
   meta: MetaData;
   domain: string;
+  entity: string;
   view: string;
   year: string;
   month: string;
@@ -16,6 +17,7 @@ interface DashboardHubProps {
   stats: { total: number; rated: number; withCode: number; recent: number };
   getItemMeta: (id: string) => UserItemMeta;
   onDomainChange: (d: string) => void;
+  onEntityChange: (e: string) => void;
   onViewChange: (v: string) => void;
   onYearChange: (y: string) => void;
   onMonthChange: (m: string) => void;
@@ -35,6 +37,7 @@ export function DashboardHub({
   allItems,
   meta,
   domain,
+  entity,
   view,
   year,
   month,
@@ -43,6 +46,7 @@ export function DashboardHub({
   stats,
   getItemMeta,
   onDomainChange,
+  onEntityChange,
   onViewChange,
   onYearChange,
   onMonthChange,
@@ -50,7 +54,11 @@ export function DashboardHub({
   onSelectItem,
 }: DashboardHubProps) {
   const defaultYear = (meta.generated_date || "2026").slice(0, 4);
-  const catItems = allItems.filter((it) => !domain || (it.domains || []).includes(domain));
+  const catItems = allItems.filter(
+    (it) =>
+      (!domain || (it.domains || []).includes(domain)) &&
+      (!entity || (it.entity_type || "Research Finding") === entity)
+  );
 
   const activeMode = ["popular", "monthly_top", "yearly_top", "rated"].includes(view) ? view : "newest";
   const dynPool = catItems.filter((it) => {
@@ -144,40 +152,77 @@ export function DashboardHub({
   for (const d of DOMAIN_OPTIONS) {
     domainCounts.set(d, allItems.filter((it) => (it.domains || []).includes(d)).length);
   }
+  const entityCounts = new Map<string, number>();
+  for (const et of ENTITY_OPTIONS) {
+    entityCounts.set(et, allItems.filter((it) => (it.entity_type || "Research Finding") === et).length);
+  }
 
   return (
     <section id="dashboard" className="pb-12">
-      {/* DOMAIN CATEGORY PILL BAR */}
-      <nav aria-label="Research categories" className="flex flex-wrap items-center gap-1.5 mb-7">
-        <button
-          type="button"
-          onClick={() => onDomainChange("")}
-          className={cn(
-            "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
-            domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
-          )}
-        >
-          <span>All</span>
-          <span className="hb-mono text-[11px] opacity-75">{allItems.length}</span>
-        </button>
-        {DOMAIN_OPTIONS.map((d) => {
-          const active = domain === d;
-          return (
-            <button
-              key={d}
-              type="button"
-              onClick={() => onDomainChange(d)}
-              className={cn(
-                "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
-                active ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
-              )}
-            >
-              <span>{d}</span>
-              <span className="hb-mono text-[11px] opacity-75">{domainCounts.get(d) || 0}</span>
-            </button>
-          );
-        })}
-      </nav>
+      {/* DOMAIN CATEGORY & IDENTITY ("WHAT IT IS") PILL BARS */}
+      <div className="space-y-2 mb-7">
+        <nav aria-label="Research categories" className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => onDomainChange("")}
+            className={cn(
+              "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
+              domain === "" ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+            )}
+          >
+            <span>All Domains</span>
+            <span className="hb-mono text-[11px] opacity-75">{allItems.length}</span>
+          </button>
+          {DOMAIN_OPTIONS.map((d) => {
+            const active = domain === d;
+            return (
+              <button
+                key={d}
+                type="button"
+                onClick={() => onDomainChange(d)}
+                className={cn(
+                  "inline-flex h-7 items-center gap-1.5 rounded-[6px] px-2.5 text-[12px] transition-colors",
+                  active ? "bg-hb-ink text-hb-bg" : "bg-hb-raise text-hb-dim hover:text-hb-ink"
+                )}
+              >
+                <span>{d}</span>
+                <span className="hb-mono text-[11px] opacity-75">{domainCounts.get(d) || 0}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <nav aria-label="Artifact identity filter" className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] text-hb-dim hb-mono-half mr-1">What it is:</span>
+          <button
+            type="button"
+            onClick={() => onEntityChange("")}
+            className={cn(
+              "inline-flex h-6 items-center gap-1 rounded-[5px] border px-2 text-[11.5px] transition-colors",
+              entity === "" ? "border-hb-hot bg-hb-hot text-hb-bg" : "border-hb-line text-hb-dim hover:text-hb-ink"
+            )}
+          >
+            All types
+          </button>
+          {ENTITY_OPTIONS.map((et) => {
+            const active = entity === et;
+            return (
+              <button
+                key={et}
+                type="button"
+                onClick={() => onEntityChange(active ? "" : et)}
+                className={cn(
+                  "inline-flex h-6 items-center gap-1.5 rounded-[5px] border px-2 text-[11.5px] transition-colors",
+                  active ? "border-hb-hot bg-hb-hot text-hb-bg" : "border-hb-line text-hb-dim hover:text-hb-ink"
+                )}
+              >
+                <span>{et}</span>
+                <span className="hb-mono text-[10.5px] opacity-75">{entityCounts.get(et) || 0}</span>
+              </button>
+            );
+          })}
+        </nav>
+      </div>
 
       {/* EDITORIAL H1 + LEDE */}
       <div className="max-w-[700px]">
@@ -307,6 +352,9 @@ export function DashboardHub({
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="text-[13.5px] font-normal text-hb-ink group-hover:text-hb-hot truncate transition-colors">
+                      <span className="mr-1.5 text-[10px] uppercase tracking-wider text-hb-dim hb-mono">
+                        {it.entity_type === "Framework / Tool" ? "[FW]" : it.entity_type === "Policy / Model" ? "[POL]" : "[FND]"}
+                      </span>
                       {formatDisplayTitle(it.title)}
                     </span>
                     <span className="text-[11.5px] text-hb-dim hb-mono whitespace-nowrap">

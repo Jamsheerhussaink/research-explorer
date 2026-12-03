@@ -185,6 +185,72 @@ METHODS: dict[str, list[str]] = {
     ],
 }
 
+# Clean separation: Policy Architectures vs Frameworks & Simulators
+POLICY_RULES: dict[str, list[str]] = {
+    "VLA Policy": [
+        r"\bvla\b", r"\bvision[- ]language[- ]action\b", r"\bopenvla\b", r"\bpi0(?:\.5)?\b",
+        r"\bπ_?0(?:\.5)?\b", r"\bopenpi\b", r"\brdt[- ]?1b\b", r"\brobotics diffusion transformer\b",
+        r"\bx-?vla\b", r"\bocto\b", r"\brt-2\b", r"\bgr00t\b", r"\bgemini robotics\b",
+    ],
+    "Diffusion / Flow Policy": [
+        r"\bdiffusion polic", r"\bflow matching\b", r"\brectified flow\b",
+        r"\bscore[- ]based polic", r"\bconsistency polic", r"\bgenerative polic",
+    ],
+    "IMLE Policy": [
+        r"\bimle\b", r"\bimplicit maximum likelihood\b",
+    ],
+    "Action Chunking / ACT": [
+        r"\baction chunk", r"\baloha\b", r"\bvisuomotor polic", r"\bbehavior cloning\b", r"\bimitation learning\b",
+    ],
+    "Online RL (PPO / SAC / GRPO)": [
+        r"\bppo\b", r"\bproximal policy optimization\b", r"\bsac\b", r"\bsoft actor[- ]critic\b",
+        r"\btd3\b", r"\bgrpo\b", r"\brlhf\b", r"\bdpo\b", r"\bpolicy gradient\b", r"\bactor[- ]critic\b",
+    ],
+    "Offline RL (CQL / IQL / Cal-QL)": [
+        r"\boffline rl\b", r"\boffline reinforcement\b", r"\boffline[- ]to[- ]online\b",
+        r"\bconservative q[- ]learning\b", r"\bcql\b", r"\bimplicit q[- ]learning\b", r"\biql\b",
+        r"\bdecision transformer\b", r"\btd3\+bc\b", r"\bcal[- ]ql\b", r"\bawac\b",
+    ],
+    "World Model Policy": [
+        r"\bworld model\b", r"\bdreamer\b", r"\blatent dynamics\b", r"\baction[- ]conditioned video\b",
+    ],
+    "Whole-Body & Control Policy": [
+        r"\bwhole[- ]body\b", r"\bloco[- ]manipulation\b", r"\bmodel predictive control\b", r"\bmpc\b",
+        r"\bresidual polic", r"\bsafe rl\b", r"\bcontrol barrier\b",
+    ],
+    "Agentic & Planner Policy": [
+        r"\bagentic\b", r"\bembodied agent\b", r"\brobot(?:ic)? agent\b", r"\breact\b",
+        r"\bcode as polic", r"\bsaycan\b", r"\bvoxposer\b", r"\binner monologue\b", r"\breflexion\b",
+    ],
+}
+
+FRAMEWORK_RULES: dict[str, list[str]] = {
+    "LeRobot": [
+        r"\blerobot\b", r"huggingface/lerobot",
+    ],
+    "Isaac Lab / Sim": [
+        r"\bisaac\s?(?:lab|sim|gym)\b", r"isaac-sim/isaaclab",
+    ],
+    "MuJoCo / dm_control": [
+        r"\bmujoco\b", r"\bdm_control\b", r"\bmjx\b", r"google-deepmind/mujoco",
+    ],
+    "d3rlpy / OfflineRL-Kit": [
+        r"\bd3rlpy\b", r"\bofflinerl-kit\b", r"offlinerl",
+    ],
+    "D4RL / Minari": [
+        r"\bd4rl\b", r"\bminari\b", r"farama-foundation",
+    ],
+    "rsl_rl / legged_gym": [
+        r"\brsl_rl\b", r"\blegged_gym\b", r"\bunitree_rl\b", r"\blfmc_gym\b",
+    ],
+    "AutoGen / LangGraph": [
+        r"\bautogen\b", r"\blanggraph\b", r"\bcrewai\b", r"\bvoyager\b", r"\bmulti[- ]?agent framework\b",
+    ],
+    "ROS / Simulation Stack": [
+        r"\bros2?\b", r"\bgazebo\b", r"\bpybullet\b", r"\bgenesis\b", r"\bdigital twin\b", r"\burdf\b",
+    ],
+}
+
 TAG_RULES: dict[str, list[str]] = {
     "VLA": [r"\bvla\b", r"\bvision[- ]language[- ]action\b"],
     "Diffusion": [r"\bdiffusion\b"],
@@ -431,6 +497,63 @@ def detect_domains(item: dict[str, Any], combined: str, matched_tracks: list[str
     return domains
 
 
+def detect_entity_type(
+    item: dict[str, Any],
+    title: str,
+    combined: str,
+    policies: list[str],
+    frameworks: list[str],
+) -> str:
+    """Separate WHAT the artifact is (Framework/Tool vs Policy/Model vs Research Finding)."""
+    kind = (item.get("kind") or "paper").lower()
+    low_title = title.lower()
+    is_fw_title = any(
+        re.search(pat, low_title, re.I)
+        for pat in (
+            r"\bframework\b", r"\bsimulator\b", r"\btoolkit\b", r"\blibrary\b", r"\bplatform\b",
+            r"\bsdk\b", r"\bengine\b", r"\blerobot\b", r"\bisaac ?lab\b", r"\bmujoco\b",
+            r"\bd3rlpy\b", r"\bd4rl\b", r"\bminari\b", r"\bautogen\b", r"\blanggraph\b",
+            r"\bofflinerl-kit\b", r"\brsl_rl\b", r"\blegged_gym\b", r"\bopenpi\b",
+        )
+    )
+    is_benchmark_or_finding = any(
+        re.search(pat, low_title, re.I)
+        for pat in (
+            r"\bbenchmark\b", r"\bevaluat", r"\bsurvey\b", r"\bstudy\b", r"\banalysis\b",
+            r"\bscaling law\b", r"\bunderstanding\b", r"\bfinding", r"\btowards\b",
+            r"\bten years\b", r"\bempirical\b", r"\breworldbench\b", r"\blibero\b", r"\brobocasa\b", r"\bcalvin\b",
+        )
+    )
+    is_policy_title = any(
+        re.search(pat, low_title, re.I)
+        for pat in (
+            r"\bpolic(?:y|ies)\b", r"\bvla\b", r"\btransformer\b", r"\bq-learning\b", r"\bppo\b",
+            r"\bsac\b", r"\btd3\b", r"\bcal-ql\b", r"\bdiffusion\b", r"\bflow\b", r"\bimle\b",
+            r"\bworld model\b", r"\breact\b", r"\bsaycan\b", r"\bvoxposer\b", r"\bopenpi\b",
+            r"\bopenvla\b", r"\bpi0\b", r"\bπ0\b", r"\bgr00t\b", r"\brdt\b", r"\bx-vla\b",
+            r"\bcontrol\b", r"\bplanner\b", r"\bagent(?:ic)?\b",
+        )
+    )
+
+    if kind == "repo":
+        # Open-source policy release repos vs infrastructure/SDK frameworks
+        if is_fw_title or (frameworks and not is_policy_title):
+            return "Framework / Tool"
+        if is_policy_title or policies:
+            return "Policy / Model"
+        return "Framework / Tool"
+
+    if is_fw_title and not is_policy_title:
+        return "Framework / Tool"
+    if is_benchmark_or_finding and not is_policy_title:
+        return "Research Finding"
+    if is_policy_title or (policies and not is_benchmark_or_finding):
+        return "Policy / Model"
+    if frameworks and not policies:
+        return "Framework / Tool"
+    return "Research Finding"
+
+
 def detect_venue(text: str, existing: str = "") -> str:
     """Detect or normalize conference/journal mention from comment, journal_ref, or existing venue."""
     combined = f"{existing or ''} {text or ''}"
@@ -479,7 +602,7 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
         selected_areas = ["Other"]
         selected_topics = ["Other > General"]
 
-    # 2. Methods
+    # 2. Methods + separated Policies & Frameworks
     method_scores: list[tuple[int, str]] = []
     for method, pats in METHODS.items():
         sc = _score_patterns(pats, title, body, extra)
@@ -487,6 +610,22 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
             method_scores.append((sc, method))
     method_scores.sort(key=lambda x: (-x[0], x[1]))
     methods = [m for _, m in method_scores[:4]]
+
+    policy_scores: list[tuple[int, str]] = []
+    for pname, pats in POLICY_RULES.items():
+        sc = _score_patterns(pats, title, body, extra)
+        if sc > 0:
+            policy_scores.append((sc, pname))
+    policy_scores.sort(key=lambda x: (-x[0], x[1]))
+    policies = [p for _, p in policy_scores[:4]]
+
+    fw_scores: list[tuple[int, str]] = []
+    for fname, pats in FRAMEWORK_RULES.items():
+        sc = _score_patterns(pats, title, body, extra)
+        if sc > 0:
+            fw_scores.append((sc, fname))
+    fw_scores.sort(key=lambda x: (-x[0], x[1]))
+    frameworks = [f for _, f in fw_scores[:4]]
 
     # 3. Tags
     tag_scores: list[tuple[int, str]] = []
@@ -527,6 +666,9 @@ def classify_item(item: dict[str, Any], tracks_cfg: list[dict[str, Any]]) -> dic
     item["areas"] = selected_areas
     item["topics"] = selected_topics
     item["methods"] = methods
+    item["policies"] = policies
+    item["frameworks"] = frameworks
+    item["entity_type"] = detect_entity_type(item, title, combined, policies, frameworks)
     item["tags"] = tags
     item["tracks"] = matched_tracks
     item["domains"] = detect_domains(item, combined, matched_tracks)

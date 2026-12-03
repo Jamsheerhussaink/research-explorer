@@ -5,7 +5,7 @@ import type { ResearchItem, UserItemMeta } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import type { AppView } from "@/components/HexChrome";
 
-export type MapLens = "topics" | "labs" | "years";
+export type MapLens = "topics" | "policies" | "frameworks" | "labs" | "years";
 
 interface SubGroupNode {
   id: string;
@@ -36,7 +36,7 @@ interface ClusterNode {
   r: number;
   tipR: number;
   subgroups: SubGroupNode[];
-  filterPatch: { area?: string; topic?: string; method?: string; stream?: string; q?: string; year?: string };
+  filterPatch: { area?: string; topic?: string; method?: string; policy?: string; framework?: string; entity?: string; stream?: string; q?: string; year?: string };
 }
 
 interface EdgeLink {
@@ -335,6 +335,46 @@ export function RadialResearchMap({
           items: rec.items,
           subField: "method",
           filterPatch: { topic: rec.full },
+        });
+      }
+    } else if (lens === "policies") {
+      const pMap = new Map<string, ResearchItem[]>();
+      for (const it of allItems) {
+        for (const p of it.policies || []) {
+          if (!pMap.has(p)) pMap.set(p, []);
+          pMap.get(p)!.push(it);
+        }
+      }
+      const sorted = [...pMap.entries()].sort((a, b) => b[1].length - a[1].length);
+      for (const [label, items] of sorted) {
+        rawBuckets.push({
+          id: `policy:${label}`,
+          label,
+          code: label.slice(0, 4).toUpperCase().replace(/[^A-Z0-9]/g, ""),
+          groupTag: "Policy Architecture",
+          items,
+          subField: "topic",
+          filterPatch: { policy: label },
+        });
+      }
+    } else if (lens === "frameworks") {
+      const fMap = new Map<string, ResearchItem[]>();
+      for (const it of allItems) {
+        for (const f of it.frameworks || []) {
+          if (!fMap.has(f)) fMap.set(f, []);
+          fMap.get(f)!.push(it);
+        }
+      }
+      const sorted = [...fMap.entries()].sort((a, b) => b[1].length - a[1].length);
+      for (const [label, items] of sorted) {
+        rawBuckets.push({
+          id: `framework:${label}`,
+          label,
+          code: label.slice(0, 4).toUpperCase().replace(/[^A-Z0-9]/g, ""),
+          groupTag: "Framework / Simulator",
+          items,
+          subField: "topic",
+          filterPatch: { framework: label },
         });
       }
     } else if (lens === "labs") {
@@ -1946,10 +1986,10 @@ export function RadialResearchMap({
         </div>
       )}
 
-      {/* TOP-LEFT LENS SWITCHER MATCHING SCREENCAT 00:00 (`Topics | Global Labs | Years`) */}
+      {/* TOP-LEFT LENS SWITCHER (`Topics | Policies | Frameworks | Labs | Years`) */}
       <div
         className={cn(
-          "pointer-events-auto absolute z-20 inline-flex items-center gap-0.5 rounded-[7px] bg-hb-raise p-[2px] transition-opacity duration-300",
+          "pointer-events-auto absolute z-20 inline-flex max-w-[calc(100vw-2rem)] overflow-x-auto items-center gap-0.5 rounded-[7px] bg-hb-raise p-[2px] transition-opacity duration-300",
           "left-1/2 -translate-x-1/2 top-[134px] lg:left-9 lg:translate-x-0 lg:top-[76px]",
           activeCluster && "opacity-0 pointer-events-none"
         )}
@@ -1957,7 +1997,9 @@ export function RadialResearchMap({
         {(
           [
             { id: "topics", label: "Topics" },
-            { id: "labs", label: "Global Labs" },
+            { id: "policies", label: "Policies" },
+            { id: "frameworks", label: "Frameworks" },
+            { id: "labs", label: "Labs" },
             { id: "years", label: "Years" },
           ] as const
         ).map((opt) => (
