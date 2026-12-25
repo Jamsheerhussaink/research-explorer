@@ -258,19 +258,19 @@
     "Sim-to-Real & Lab",
     "Implement Next"
   ],
-  "generated_at": "2026-12-24 13:38 UTC",
-  "generated_date": "2026-12-24",
-  "total_items": 4009,
+  "generated_at": "2026-12-25 13:29 UTC",
+  "generated_date": "2026-12-25",
+  "total_items": 4060,
   "source_counts": {
-    "HF Daily": 1035,
-    "arXiv": 2113,
+    "HF Daily": 1080,
+    "arXiv": 2158,
+    "GitHub": 415,
     "Conference / Index": 2637,
-    "GitHub": 409,
     "Manual": 41
   },
   "kind_counts": {
-    "paper": 3581,
-    "repo": 409,
+    "paper": 3626,
+    "repo": 415,
     "book": 19
   }
 }
